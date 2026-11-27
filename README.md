@@ -25,3 +25,6 @@ flutter pub get
 flutter run
 ```
 Android emulator uses `http://10.0.2.2:8000`; web/desktop uses `http://127.0.0.1:8000`.
+
+## Web store
+`web/index.html` — animated storefront (line-art hero, moving lookbook, AI stylist demo, cart). No build step: open the file in a browser. Checkout is a demo; payments are not connected yet.
