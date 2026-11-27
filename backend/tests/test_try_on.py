@@ -74,3 +74,10 @@ def test_provider_rate_limit(monkeypatch) -> None:
     use_service(monkeypatch, lambda r: httpx.Response(429, json={}))
     response = client.post("/api/v1/try-on", json={"look_id": "rose", "photo": PHOTO})
     assert response.status_code == 429
+
+
+def test_provider_quota(monkeypatch) -> None:
+    use_service(monkeypatch, lambda r: httpx.Response(429, json={"error": {"message": "You exceeded your current quota"}}))
+    response = client.post("/api/v1/try-on", json={"look_id": "rose", "photo": PHOTO})
+    assert response.status_code == 429
+    assert response.json()["code"] == "quota_exceeded"

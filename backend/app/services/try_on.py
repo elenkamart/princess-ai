@@ -135,6 +135,8 @@ class TryOnService:
         except httpx.HTTPError as exc:
             raise TryOnError(502, "provider_unreachable", "Could not reach the image model.") from exc
         if response.status_code == 429:
+            if "quota" in response.text.lower():
+                raise TryOnError(429, "quota_exceeded", "Image model quota is used up; check billing for the Gemini API key.")
             raise TryOnError(429, "rate_limited", "Too many requests, try again in a minute.")
         if response.status_code >= 400:
             raise TryOnError(502, "provider_error", f"Image model error {response.status_code}.")
