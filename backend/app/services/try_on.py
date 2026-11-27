@@ -38,8 +38,11 @@ PROMPT = (
     "Image 1 is a photo of a real person. Image 2 is a fashion photo showing an outfit. "
     "Create one photorealistic full-body fashion photo of the person from Image 1 wearing "
     "the complete outfit from Image 2: every garment, its colour, fabric and fit, the shoes "
-    "and the accessories. Keep the person's face, skin tone, hair, body shape and identity "
-    "exactly as in Image 1. Use the setting, light and camera framing of Image 2, with a "
+    "and the accessories. Keep the person's face, skin tone, hair, age and identity exactly as "
+    "in Image 1. Keep their real body exactly as it is: the same height, weight, proportions, "
+    "bust, waist, hips, belly and legs. Never slim, reshape or idealise the body; fit and drape "
+    "every garment naturally on this body, sized for it. Use the setting, light and camera "
+    "framing of Image 2, with a "
     "natural walking or standing pose. Vertical 9:16 frame, head to toe in view. Replace any "
     "brand logos on bags or clothing with plain unbranded hardware. No text, no watermark."
 )
