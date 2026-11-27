@@ -227,15 +227,15 @@ footer p{margin:6px 0 0;color:var(--ink-soft)}
         <video src="assets/lace-walk.mp4" poster="assets/lace-walk.jpg" autoplay muted loop playsinline aria-label="Модель в чёрной кружевной блузе и белой кружевной юбке идёт по мраморной галерее"></video>
       </div>
       <div class="frame side">
-        <video src="assets/budapest.mp4" poster="assets/budapest.jpg" autoplay muted loop playsinline aria-label="Модель в кожаном блейзере и синем джемпере на мосту в Будапеште"></video>
-        <span class="tag">Будапешт</span>
+        <video src="assets/emerald.mp4" poster="assets/emerald.jpg" autoplay muted loop playsinline aria-label="Модель в изумрудном пальто и сливочно-жёлтом костюме идёт по зимней улице"></video>
+        <span class="tag">Зима 2026</span>
       </div>
     </div>
     <div class="hero-copy">
-      <span class="lbl">Коллекция осень 2026</span>
+      <span class="lbl">Коллекция осень–зима 2026</span>
       <h1>Princess AI</h1>
       <span class="sub">Тихая роскошь на каждый день</span>
-      <p>Кружево, кожа, кашемир и тренчи. Наш AI-стилист соберёт из коллекции образ под вашу погоду и планы.</p>
+      <p>Кружево, мех, кашемир и пальто в цвет. Наш AI-стилист соберёт из коллекции образ под вашу погоду и планы.</p>
       <a class="pill" href="#shop">Смотреть коллекцию <span class="arr">→</span></a>
     </div>
   </div>
@@ -254,7 +254,7 @@ footer p{margin:6px 0 0;color:var(--ink-soft)}
       <div class="stage" id="stage" aria-label="Лукбук">
         <div class="dots" id="dots"></div>
         <div class="stage-copy">
-          <span class="lbl">Коллекция осень 2026</span>
+          <span class="lbl">Коллекция осень–зима 2026</span>
           <h3 id="lookTitle">Кружево и кожа</h3>
           <span class="lbl" id="lookSub"></span>
         </div>
@@ -338,7 +338,7 @@ const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const rub = n => n.toLocaleString("ru-RU") + " ₽";
 
 /* ---------- media ---------- */
-const IMG = {lace:"assets/lace.jpg", navy:"assets/navy.jpg", burgundy:"assets/burgundy.jpg", trench:"assets/trench.jpg", budapest:"assets/budapest.jpg"};
+const IMG = {lace:"assets/lace.jpg", navy:"assets/navy.jpg", burgundy:"assets/burgundy.jpg", trench:"assets/trench.jpg", budapest:"assets/budapest.jpg", olive:"assets/olive.jpg", shopping:"assets/shopping.jpg", rose:"assets/rose.jpg", emerald:"assets/emerald.jpg"};
 
 /* ---------- products: each photo crop = img, x%, y%, zoom ---------- */
 const PRODUCTS = [
@@ -346,6 +346,18 @@ const PRODUCTS = [
   {id:"skirt", name:"Юбка-миди «Айвори»", price:9800, crop:["lace",50,78,2.1], desc:"Кружево цвета слоновой кости, асимметричный запах, длина миди.", sizes:["XS","S","M","L"]},
   {id:"corset", name:"Пояс-корсет кожаный", price:6400, crop:["lace",50,36,4.2], desc:"Мягкая кожа, двойная пряжка под золото. Подчёркивает талию поверх блуз и платьев.", sizes:["S","M"]},
   {id:"gloves", name:"Перчатки «Опера»", price:5200, crop:["lace",30,52,3.6], desc:"Длинные кожаные перчатки выше локтя, подкладка из шёлка.", sizes:["6.5","7","7.5"]},
+  {id:"fur", name:"Шуба «Олива»", price:19900, crop:["olive",64,36,2.0], desc:"Искусственный мех с длинным ворсом, широкие лацканы, длина до середины бедра.", sizes:["XS","S","M","L"]},
+  {id:"bow", name:"Блуза «Пудра» с бантом", price:8900, crop:["olive",52,22,3.2], desc:"Шёлковый атлас пудрового оттенка, пышный бант у горла.", sizes:["XS","S","M","L"]},
+  {id:"shorts", name:"Шорты «Олива»", price:6400, crop:["olive",55,44,3.6], desc:"Высокая посадка, складки спереди, плотная костюмная ткань.", sizes:["XS","S","M","L"]},
+  {id:"otk", name:"Ботфорты «Олива»", price:15900, crop:["olive",56,88,3.0], desc:"Глянцевая кожа, острый мыс, тонкий каблук 9 см.", sizes:["36","37","38","39","40"]},
+  {id:"emcoat", name:"Пальто «Изумруд»", price:24900, crop:["emerald",50,55,2.0], desc:"Длинное шерстяное пальто глубокого зелёного цвета, кожаный пояс.", sizes:["XS","S","M","L"]},
+  {id:"butter", name:"Водолазка «Масло»", price:5900, crop:["emerald",50,33,5.0], desc:"Тонкий кашемир сливочно-жёлтого оттенка, плотное горло.", sizes:["XS","S","M","L"]},
+  {id:"buttpants", name:"Брюки «Масло»", price:8900, crop:["emerald",50,80,3.2], desc:"Широкие брюки в тон водолазке, высокая посадка, стрелки.", sizes:["XS","S","M","L"]},
+  {id:"rosecoat", name:"Пальто «Роза»", price:23900, crop:["rose",50,50,2.0], desc:"Пудрово-розовое пальто из шерсти, длина макси, накладные карманы.", sizes:["XS","S","M","L"]},
+  {id:"roseskirt", name:"Юбка-миди «Роза»", price:8400, crop:["rose",50,62,3.6], desc:"Юбка-карандаш с запахом и разрезом, в тон пальто.", sizes:["XS","S","M","L"]},
+  {id:"emturtle", name:"Водолазка «Изумруд»", price:5900, crop:["rose",50,32,5.0], desc:"Мериносовая шерсть, изумрудный цвет, облегающий силуэт.", sizes:["XS","S","M","L"]},
+  {id:"creamcoat", name:"Пальто «Крем»", price:22900, crop:["shopping",50,45,2.2], desc:"Мягкий букле кремового цвета, свободный крой, носится нараспашку.", sizes:["XS","S","M","L"]},
+  {id:"mini", name:"Мини-юбка кожаная «Шоколад»", price:7900, crop:["shopping",50,50,4.5], desc:"Гладкая кожа, запах, высокая талия.", sizes:["XS","S","M","L"]},
   {id:"leather", name:"Кожаный блейзер «Шоколад»", price:24900, crop:["budapest",48,42,2.1], desc:"Мягкая кожа, свободный крой, двубортная застёжка.", sizes:["XS","S","M","L"]},
   {id:"cobalt", name:"Джемпер «Кобальт»", price:7900, crop:["budapest",49,34,3.6], desc:"Тонкая шерсть мериноса в рубчик, насыщенный синий.", sizes:["XS","S","M","L"]},
   {id:"choco", name:"Брюки широкие «Шоколад»", price:8900, crop:["budapest",48,72,2.0], desc:"Высокая посадка, стрелки, длина в пол.", sizes:["XS","S","M","L"]},
@@ -379,6 +391,10 @@ $("#rail").addEventListener("click", e => {
 
 /* ---------- lookbook ---------- */
 const LOOKS = [
+  {title:"Изумруд и масло", sub:"Шерсть · кашемир · зимний город", video:"assets/emerald.mp4", poster:"assets/emerald.jpg", items:["emcoat","butter","buttpants"]},
+  {title:"Олива и пудра", sub:"Мех · атлас · ботфорты", video:"assets/olive-walk.mp4", poster:"assets/olive-walk.jpg", items:["fur","bow","shorts","otk"]},
+  {title:"Розовый и изумруд", sub:"Пальто в тон · контрастный верх", video:"assets/rose.mp4", poster:"assets/rose.jpg", items:["rosecoat","roseskirt","emturtle"]},
+  {title:"Праздничный шопинг", sub:"Крем · шоколад · кожа", video:"assets/shopping.mp4", poster:"assets/shopping.jpg", items:["creamcoat","mini"]},
   {title:"Кружево и кожа", sub:"Чёрное кружево · айвори · корсет", video:"assets/lace-arcade.mp4", poster:"assets/lace-arcade.jpg", items:["blouse","skirt","corset","gloves"]},
   {title:"Осень в Будапеште", sub:"Шоколад · кобальт · кожа", video:"assets/budapest.mp4", poster:"assets/budapest.jpg", items:["leather","cobalt","choco"]},
   {title:"Нэви на каждый день", sub:"Блейзер · кашемир · кроссовки", img:"assets/navy.jpg", items:["navy","cream"]},
@@ -417,9 +433,10 @@ place(); restart();
 $("#buyLook").onclick = () => { LOOKS[cur].items.forEach(id => addToCart(id, chosen[id])); toast(LOOKS[cur].title + " — в корзине"); };
 
 /* ---------- marquee + strip ---------- */
-const words = ["Коллекция осень 2026", "Доставка 1–2 дня", "AI-стилист бесплатно", "Примерка перед оплатой", "Кружево · кожа · кашемир", "Возврат 14 дней"];
+const words = ["Коллекция осень–зима 2026", "Доставка 1–2 дня", "AI-стилист бесплатно", "Примерка перед оплатой", "Кружево · мех · кашемир", "Возврат 14 дней"];
 $("#mq").innerHTML = [...words, ...words, ...words, ...words].map(w => `<span>${w}</span>`).join("");
 const shots = [
+  ["video","assets/olive-walk.mp4","assets/olive-walk.jpg"], ["img","assets/olive.jpg"], ["video","assets/rose.mp4","assets/rose.jpg"], ["video","assets/shopping.mp4","assets/shopping.jpg"],
   ["video","assets/lace-crowd.mp4","assets/lace-crowd.jpg"], ["img","assets/navy.jpg"], ["video","assets/budapest.mp4","assets/budapest.jpg"],
   ["img","assets/trench.jpg"], ["video","assets/lace-walk.mp4","assets/lace-walk.jpg"], ["img","assets/burgundy.jpg"], ["img","assets/lace.jpg"], ["video","assets/lace-arcade.mp4","assets/lace-arcade.jpg"]
 ];
@@ -436,20 +453,21 @@ if (!reduce){
 } else document.querySelectorAll("video").forEach(v => { v.removeAttribute("autoplay"); v.pause(); });
 
 /* ---------- AI stylist demo ---------- */
-const OCC = {office:"Офис", date:"Свидание", walk:"Прогулка", event:"Выход в свет"};
+const OCC = {office:"Офис", date:"Свидание", walk:"Прогулка", event:"Выход в свет", holiday:"Новогодний вечер"};
 const WEA = {mild:"Солнце +16°", rain:"Дождь +10°", cold:"Мороз −8°"};
 const BASE = {
   office:{top:"Джемпер «Сливки»", bottom:"Брюки широкие «Шоколад»", acc:"Кожаная сумка с ручкой и золотые серьги-кольца", img:"navy"},
   date:{top:"Блуза «Шантильи»", bottom:"Юбка-миди «Айвори»", acc:"Пояс-корсет и перчатки «Опера»", img:"lace"},
   walk:{top:"Джемпер «Кобальт»", bottom:"Брюки широкие «Шоколад»", acc:"Синяя сумка-хобо и кофе с собой", img:"budapest"},
+  holiday:{top:"Блуза «Пудра» с бантом", bottom:"Шорты «Олива» и плотные колготки", acc:"Ботфорты «Олива», пудровая сумка и золотые серьги", img:"olive"},
   event:{top:"Блуза «Шантильи» с поясом-корсетом", bottom:"Юбка-миди «Айвори»", acc:"Чёрная сумка с ручкой и лодочки", img:"lace"}
 };
-const LAYER = {mild:"Кожаный блейзер «Шоколад»", rain:"Тренч «Песок»", cold:"Пуховик «Бордо»"};
+const LAYER = {mild:"Кожаный блейзер «Шоколад»", rain:"Тренч «Песок»", cold:"Пальто «Изумруд» или пуховик «Бордо»"};
 const SHOES = {mild:"Лодочки или белые кроссовки", rain:"Сапоги «Айвори» на устойчивом каблуке", cold:"Утеплённые кожаные ботинки"};
 const TIP = {
   mild:"Шоколад и кобальт стоят напротив друг друга на цветовом круге, поэтому каждый делает другой богаче.",
   rain:"Песочный тренч поверх светлых вещей не утяжеляет образ, а высокие сапоги защищают от брызг.",
-  cold:"Бордо и кэмел — тёплая пара: держите низ спокойным, а цвет отдайте верхней одежде."
+  cold:"Изумруд и сливочно-жёлтый — зимняя пара: тёмное пальто делает светлый костюм ещё ярче."
 };
 let occ = "walk", wea = "mild";
 const chipRow = (box, map, get, set) => {
@@ -463,7 +481,7 @@ function renderOutfit(){
   const rows = [["Верх", B.top], ["Низ", B.bottom], ["Слой", LAYER[wea]], ["Обувь", SHOES[wea]], ["Детали", B.acc]];
   $("#resTitle").textContent = `${OCC[occ]} · ${WEA[wea]}`;
   $("#resList").innerHTML = rows.map((r, i) => `<li style="animation-delay:${i*80}ms"><span>${r[0]}</span><span>${r[1]}</span></li>`).join("");
-  const img = wea === "cold" ? "burgundy" : wea === "rain" ? "trench" : B.img;
+  const img = occ === "holiday" ? "olive" : wea === "cold" ? "emerald" : wea === "rain" ? "trench" : B.img;
   $("#resImg").src = IMG[img];
   const h = [...(occ+wea)].reduce((a, ch) => a + ch.charCodeAt(0), 0);
   $("#resScore").textContent = 84 + h % 14;
