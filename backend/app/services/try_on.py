@@ -29,6 +29,7 @@ LOOKS = {
     "taupe": "taupe.jpg",
     "teddy": "teddy.jpg",
     "denim": "denim.jpg",
+    "tweed": "tweed.jpg",
 }
 ALLOWED_TYPES = {"image/jpeg", "image/png", "image/webp"}
 MAX_PHOTO_BYTES = 8 * 1024 * 1024

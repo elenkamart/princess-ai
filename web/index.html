@@ -119,6 +119,17 @@ header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:va
 .picker button[aria-pressed="true"]{border-color:var(--ink);background:var(--paper)}
 .picker button span{font:500 10px/1.2 var(--label);letter-spacing:.08em;text-transform:uppercase;padding:0 3px 4px}
 
+/* fit section */
+.fit{padding-block:24px 64px}
+.fit .wrap{display:grid;grid-template-columns:1fr 1.1fr;gap:40px;align-items:center}
+.fit-copy{display:grid;gap:16px;justify-items:start;min-width:0}
+.fit-copy p{margin:0;color:var(--ink-soft);max-width:44ch}
+.vs{display:flex;align-items:center;gap:14px;font:600 22px/1 var(--label);text-transform:uppercase}
+.vs b{font:400 44px/1 var(--display);color:var(--wine);text-transform:none}
+.fit-media{position:relative;display:grid;grid-template-columns:1fr .55fr;align-items:end;min-width:0}
+.fit-media .big{aspect-ratio:9/16;border:1.5px solid var(--ink);max-width:100%}
+.fit-media .small{aspect-ratio:9/16;margin-left:-18%;margin-bottom:-20px;border:1.5px solid var(--ink);box-shadow:10px 10px 0 var(--ink);animation:float 6s ease-in-out infinite;z-index:2;max-width:100%}
+
 /* try-on studio */
 .studio{background:var(--ink);color:var(--paper);padding-block:64px}
 .studio .sec-title{color:var(--mustard)}
@@ -180,6 +191,7 @@ footer p{margin:6px 0 0;color:var(--ink-soft)}
   .panel.result{grid-column:1 / -1}
   .panel.result .slot{max-width:360px;width:100%;justify-self:center}
   .steps{grid-template-columns:1fr}
+  .fit .wrap{grid-template-columns:1fr}
 }
 @media (max-width:480px){
   .logo{font-size:30px}
@@ -255,6 +267,22 @@ footer p{margin:6px 0 0;color:var(--ink-soft)}
       </div>
     </div>
     <div class="picker" id="picker" role="group"></div>
+  </div>
+</section>
+
+<section class="fit" id="fit">
+  <div class="wrap">
+    <div class="fit-copy">
+      <span class="lbl" data-t="fit_eyebrow">Твоя фигура</span>
+      <h2 class="sec-title" data-t="fit_title">Тот же образ — на любой фигуре</h2>
+      <p data-t="fit_p"></p>
+      <div class="vs"><span data-t="fit_model">Модель</span><b>vs</b><span data-t="fit_you">Ты</span></div>
+      <a class="pill" href="#try" id="fitTry"><span data-t="try_this">Примерить этот образ</span> <span class="arr">→</span></a>
+    </div>
+    <div class="fit-media">
+      <div class="frame big"><video src="assets/duo-tweed.mp4" poster="assets/duo-tweed.jpg" muted loop playsinline autoplay></video></div>
+      <div class="frame small"><video src="assets/tweed-home.mp4" poster="assets/tweed-home.jpg" muted loop playsinline autoplay></video></div>
+    </div>
   </div>
 </section>
 
@@ -367,6 +395,11 @@ const UI = {
   how2p:["Подойдёт фото в полный рост, где хорошо видно лицо и фигуру.","Najlepiej zdjęcie całej sylwetki z wyraźną twarzą.","A full-length photo with your face and figure clearly visible works best.","Am besten ein Ganzkörperfoto mit gut sichtbarem Gesicht.","Найкраще фото на повний зріст, де добре видно обличчя і фігуру.","Idéalement une photo en pied, visage et silhouette bien visibles.","Lo mejor es una foto de cuerpo entero con la cara bien visible.","Ideale una foto a figura intera con viso e silhouette ben visibili."],
   how3:["Получите своё фото","Odbierz swoje zdjęcie","Get your photo","Erhalte dein Foto","Отримайте своє фото","Recevez votre photo","Recibe tu foto","Ricevi la tua foto"],
   how3p:["AI переносит образ на вас: та же одежда, обувь и аксессуары. Сохраните результат.","AI przenosi stylizację na ciebie: te same ubrania, buty i dodatki. Zapisz wynik.","AI puts the look on you: the same clothes, shoes and accessories. Save the result.","Die KI überträgt den Look auf dich: gleiche Kleidung, Schuhe und Accessoires. Speichere das Ergebnis.","AI переносить образ на вас: той самий одяг, взуття й аксесуари. Збережіть результат.","L'IA vous habille du look : mêmes vêtements, chaussures et accessoires. Enregistrez le résultat.","La IA te pone el look: la misma ropa, calzado y accesorios. Guarda el resultado.","L'IA ti veste con il look: stessi capi, scarpe e accessori. Salva il risultato."],
+  fit_eyebrow:["Твоя фигура","Twoja sylwetka","Your body","Deine Figur","Твоя фігура","Votre silhouette","Tu cuerpo","La tua figura"],
+  fit_title:["Тот же образ — на любой фигуре","Ta sama stylizacja — na każdej sylwetce","The same look — on any body","Derselbe Look — an jeder Figur","Той самий образ — на будь-якій фігурі","Le même look — sur toutes les silhouettes","El mismo look — en cualquier cuerpo","Lo stesso look — su ogni figura"],
+  fit_p:["Модели в рекламе почти всегда худые. В Princess AI вы видите образ на своей фигуре: с вашим ростом, размером и пропорциями, без «улучшений».","Modelki w reklamach są prawie zawsze szczupłe. W Princess AI widzisz stylizację na swojej sylwetce: z twoim wzrostem, rozmiarem i proporcjami, bez „poprawek”.","Models in ads are almost always slim. In Princess AI you see the look on your own body: your height, your size, your proportions, with no “retouching”.","Models in der Werbung sind fast immer schlank. In Princess AI siehst du den Look an deiner Figur: deine Größe, deine Konfektion, deine Proportionen, ohne „Verschönerung“.","Моделі в рекламі майже завжди худі. У Princess AI ви бачите образ на своїй фігурі: з вашим зростом, розміром і пропорціями, без «покращень».","Les mannequins des publicités sont presque toujours minces. Avec Princess AI, vous voyez le look sur votre silhouette : votre taille, vos mensurations, vos proportions, sans retouche.","Las modelos de los anuncios casi siempre son delgadas. En Princess AI ves el look en tu cuerpo: tu altura, tu talla y tus proporciones, sin retoques.","Le modelle nelle pubblicità sono quasi sempre magre. Con Princess AI vedi il look sulla tua figura: la tua altezza, la tua taglia, le tue proporzioni, senza ritocchi."],
+  fit_model:["Модель","Modelka","Model","Model","Модель","Mannequin","Modelo","Modella"],
+  fit_you:["Ты","Ty","You","Du","Ти","Vous","Tú","Tu"],
   footer:["Виртуальная примерочная.","Wirtualna przymierzalnia.","Virtual fitting room.","Virtuelle Anprobe.","Віртуальна примірочна.","Cabine d'essayage virtuelle.","Probador virtual.","Camerino virtuale."],
   top:["Наверх","Do góry","Top","Nach oben","Нагору","Haut","Arriba","Su"],
   marquee:[
@@ -382,8 +415,14 @@ const UI = {
 };
 
 /* ---------- items: crop [img, x%, y%, zoom] + names in LANGS order ---------- */
-const IMG = {lace:"assets/lace.jpg", navy:"assets/navy.jpg", burgundy:"assets/burgundy.jpg", trench:"assets/trench.jpg", budapest:"assets/budapest.jpg", olive:"assets/olive.jpg", shopping:"assets/shopping.jpg", rose:"assets/rose.jpg", emerald:"assets/emerald.jpg", golden:"assets/golden.jpg", check:"assets/check.jpg", taupe:"assets/taupe.jpg", teddy:"assets/teddy.jpg", denim:"assets/denim.jpg"};
+const IMG = {lace:"assets/lace.jpg", navy:"assets/navy.jpg", burgundy:"assets/burgundy.jpg", trench:"assets/trench.jpg", budapest:"assets/budapest.jpg", olive:"assets/olive.jpg", shopping:"assets/shopping.jpg", rose:"assets/rose.jpg", emerald:"assets/emerald.jpg", golden:"assets/golden.jpg", check:"assets/check.jpg", taupe:"assets/taupe.jpg", teddy:"assets/teddy.jpg", denim:"assets/denim.jpg", tweed:"assets/tweed.jpg"};
 const ITEMS = {
+  tweedblazer:[["tweed",50,30,2.4],"Твидовый жакет","Tweedowy żakiet","Tweed blazer","Tweed-Blazer","Твідовий жакет","Veste en tweed","Chaqueta de tweed","Giacca in tweed"],
+  tweedskirt:[["tweed",50,46,3.0],"Твидовая мини-юбка","Tweedowa spódnica mini","Tweed mini skirt","Tweed-Minirock","Твідова міні-спідниця","Mini-jupe en tweed","Minifalda de tweed","Minigonna in tweed"],
+  tweedturtle:[["tweed",50,22,5.0],"Шоколадная водолазка","Czekoladowy golf","Chocolate turtleneck","Schokobrauner Rollkragenpullover","Шоколадна водолазка","Col roulé chocolat","Jersey de cuello alto chocolate","Dolcevita cioccolato"],
+  operagloves:[["tweed",62,40,3.6],"Длинные кожаные перчатки","Długie skórzane rękawiczki","Long leather gloves","Lange Lederhandschuhe","Довгі шкіряні рукавички","Longs gants en cuir","Guantes largos de piel","Guanti lunghi in pelle"],
+  tweedboots:[["tweed",52,76,2.8],"Коричневые кожаные сапоги","Brązowe skórzane kozaki","Brown leather knee boots","Braune Lederstiefel","Коричневі шкіряні чоботи","Bottes en cuir marron","Botas de piel marrones","Stivali in pelle marroni"],
+  tophandle:[["tweed",30,58,5.0],"Коричневая сумка с ручкой","Brązowa torebka do ręki","Brown top-handle bag","Braune Henkeltasche","Коричнева сумка з ручкою","Sac à main marron","Bolso de mano marrón","Borsa a mano marrone"],
   bikerjacket:[["denim",50,31,3.4],"Чёрная кожаная куртка с поясом","Czarna skórzana kurtka z paskiem","Black belted leather jacket","Schwarze Lederjacke mit Gürtel","Чорна шкіряна куртка з поясом","Veste en cuir noir ceinturée","Chaqueta de piel negra con cinturón","Giacca in pelle nera con cintura"],
   jeans:[["denim",50,62,2.6],"Широкие рваные джинсы","Szerokie jeansy z przetarciami","Wide-leg ripped jeans","Weite Jeans im Destroyed-Look","Широкі рвані джинси","Jean large déchiré","Vaqueros anchos rotos","Jeans ampi strappati"],
   clutch:[["denim",38,57,6.0],"Чёрный кожаный клатч","Czarna skórzana kopertówka","Black leather clutch","Schwarze Leder-Clutch","Чорний шкіряний клатч","Pochette en cuir noir","Clutch de piel negro","Pochette in pelle nera"],
@@ -442,6 +481,9 @@ const ITEMS = {
 
 /* ---------- looks ---------- */
 const LOOKS = [
+  {id:"tweed", video:"assets/tweed.mp4", poster:"assets/tweed.jpg", items:["tweedblazer","tweedskirt","tweedturtle","operagloves","tweedboots","tophandle"],
+   t:["Твид и шоколад","Tweed i czekolada","Tweed & Chocolate","Tweed & Schoko","Твід і шоколад","Tweed & chocolat","Tweed y chocolate","Tweed e cioccolato"],
+   s:["Твидовый костюм, перчатки и сапоги","Tweedowy komplet, rękawiczki i kozaki","Tweed suit, gloves and boots","Tweed-Kostüm, Handschuhe und Stiefel","Твідовий костюм, рукавички й чоботи","Tailleur en tweed, gants et bottes","Traje de tweed, guantes y botas","Completo in tweed, guanti e stivali"]},
   {id:"denim", video:"assets/denim.mp4", poster:"assets/denim.jpg", items:["bikerjacket","jeans","clutch"],
    t:["Кожа и деним","Skóra i denim","Leather & Denim","Leder & Denim","Шкіра і денім","Cuir & denim","Piel y denim","Pelle e denim"],
    s:["Осенний парк и рваные джинсы","Jesienny park i jeansy z dziurami","An autumn park and ripped jeans","Herbstpark und Destroyed-Jeans","Осінній парк і рвані джинси","Parc d'automne et jean déchiré","Parque otoñal y vaqueros rotos","Parco d'autunno e jeans strappati"]},
@@ -554,13 +596,14 @@ looks.forEach(f => f.addEventListener("click", () => { const p = +f.dataset.pos;
 $("#picker").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; select(+b.dataset.i); hold(); });
 $("#stage").addEventListener("mouseenter", hold);
 $("#stage").addEventListener("mouseleave", restart);
+$("#fitTry").onclick = () => { select(LOOKS.findIndex(l => l.id === "tweed")); hold(); };
 $("#tryThis").onclick = () => { hold(); $("#try").scrollIntoView({behavior: reduce ? "auto" : "smooth"}); };
 
 /* play videos only while on screen */
 if (!reduce){
   new IntersectionObserver(es => { stageOnScreen = es[0].isIntersecting; syncVideos(); }, {threshold:.15}).observe($("#stage"));
   const io = new IntersectionObserver(es => es.forEach(e => { e.isIntersecting ? e.target.play().catch(() => {}) : e.target.pause(); }), {threshold:.15});
-  document.querySelectorAll(".hero video").forEach(v => io.observe(v));
+  document.querySelectorAll(".hero video, .fit video").forEach(v => io.observe(v));
   window.__pai_io = io;
 } else document.querySelectorAll("video").forEach(v => { v.removeAttribute("autoplay"); v.pause(); });
 
