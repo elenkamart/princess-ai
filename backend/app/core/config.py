@@ -6,6 +6,9 @@ class Settings(BaseSettings):
     app_env: str = "development"
     api_v1_prefix: str = "/api/v1"
     database_url: str = "postgresql://postgres:postgres@localhost:5432/princess_ai"
+    gemini_api_key: str = ""
+    try_on_model: str = "gemini-2.5-flash-image"
+    web_dir: str = ""
 
     model_config = SettingsConfigDict(
         env_file=".env",

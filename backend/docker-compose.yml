@@ -6,6 +6,10 @@ services:
     environment:
       APP_ENV: development
       DATABASE_URL: postgresql://postgres:postgres@db:5432/princess_ai
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      WEB_DIR: /web
+    volumes:
+      - ../web:/web:ro
     depends_on:
       db:
         condition: service_healthy

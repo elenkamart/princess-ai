@@ -4,13 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <!-- ARTIFACT-START -->
-<title>Princess AI Store</title>
+<title>Princess AI Fitting Room</title>
 <meta name="claude:viewport-fit-sides" content="cover">
+<meta name="princess-api" content="">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Oswald:wght@400;500;600&family=Manrope:wght@400;500;700&display=swap">
 <style>
-/* Layout: mustard editorial storefront — real campaign video left, script type right; shop = product rail + moving lookbook stage */
+/* Layout: mustard editorial fitting room — look details rail + moving video lookbook, then a 3-panel try-on studio */
 :root{
   --mustard:#EFC458;
   --paper:#F8E6AE;
@@ -28,10 +29,14 @@ html{scroll-behavior:smooth}
 body{margin:0;background:var(--mustard);color:var(--ink);font:15px/1.6 var(--body);overflow-x:hidden}
 a{color:inherit}
 button{font:inherit;color:inherit;cursor:pointer}
+button:disabled{cursor:default;opacity:.55}
 img,video{max-width:100%;display:block}
 :focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 .wrap{max-width:1240px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 .lbl{font:500 12px/1.2 var(--label);letter-spacing:.14em;text-transform:uppercase}
+.sec-title{margin:0;font:600 clamp(30px,4vw,48px)/1 var(--label);text-transform:uppercase;text-wrap:balance}
+section[id]{scroll-margin-top:70px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 
 /* header */
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--mustard)}
@@ -41,31 +46,26 @@ header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:va
 .bar nav a{text-decoration:none}
 .bar nav a:hover{text-decoration:underline;text-underline-offset:4px}
 .logo{font:400 34px/1 var(--display);color:var(--wine);text-decoration:none;white-space:nowrap}
-.bar .right{display:flex;justify-content:flex-end;gap:18px;align-items:center}
-.cart-btn{background:none;border:0;padding:4px 0}
-.cart-btn b{display:inline-block;min-width:1.6em;text-align:center}
-.cart-btn.bump b{animation:bump .5s}
-@keyframes bump{40%{transform:scale(1.6)}}
+.bar .right{display:flex;justify-content:flex-end;align-items:center;gap:8px}
+.lang{appearance:none;-webkit-appearance:none;background-color:transparent;border:1.5px solid var(--ink);border-radius:999px;padding:7px 30px 7px 14px;font:500 12px/1 var(--label);letter-spacing:.1em;text-transform:uppercase;color:var(--ink);background-image:linear-gradient(45deg,transparent 50%,var(--ink) 50%),linear-gradient(135deg,var(--ink) 50%,transparent 50%);background-position:calc(100% - 15px) 52%,calc(100% - 10px) 52%;background-size:5px 5px;background-repeat:no-repeat;cursor:pointer}
 
 /* hero */
 .hero{position:relative;overflow:hidden}
 .hero .wrap{display:grid;grid-template-columns:1.2fr 1fr;gap:32px;align-items:center;padding-block:32px 40px}
 .ghost-word{position:absolute;inset:auto 0 14%;font:600 clamp(90px,17vw,260px)/1 var(--label);color:transparent;-webkit-text-stroke:1.5px rgba(29,24,19,.13);white-space:nowrap;pointer-events:none;animation:drift 40s linear infinite}
 @keyframes drift{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-.duo{position:relative;display:grid;grid-template-columns:1fr .62fr;align-items:end;gap:0;min-width:0}
+.duo{position:relative;display:grid;grid-template-columns:1fr .62fr;align-items:end;min-width:0}
 .frame{position:relative;overflow:hidden;background:var(--ink)}
 .frame video,.frame img{width:100%;height:100%;object-fit:cover}
 .arch{border-radius:999px 999px 0 0;aspect-ratio:9/14;border:1.5px solid var(--ink);max-width:100%}
-.duo .arch{z-index:2}
 .duo .side{aspect-ratio:9/16;margin-left:-14%;margin-bottom:-24px;border:1.5px solid var(--ink);z-index:3;box-shadow:12px 12px 0 var(--ink);animation:float 6s ease-in-out infinite;max-width:100%}
 @keyframes float{50%{transform:translateY(-14px)}}
-.tag{position:absolute;left:12px;bottom:12px;background:var(--mustard);padding:6px 10px;font:500 11px/1 var(--label);letter-spacing:.12em;text-transform:uppercase;z-index:4}
 .hero-copy{position:relative;text-align:right;display:grid;gap:14px;justify-items:end}
 .hero-copy h1{margin:0;font:400 clamp(60px,9vw,128px)/.9 var(--display);color:var(--wine);text-wrap:balance}
-.hero-copy .sub{font:600 clamp(20px,2.4vw,30px)/1.1 var(--label);text-transform:uppercase;letter-spacing:.04em}
-.hero-copy p{margin:0;max-width:34ch;color:var(--ink-soft)}
-.pill{display:inline-flex;align-items:center;gap:10px;background:var(--ink);color:var(--mustard);border:0;border-radius:999px;padding:12px 22px;font:500 13px/1 var(--label);letter-spacing:.14em;text-transform:uppercase;text-decoration:none;transition:transform .2s}
-.pill:hover{transform:translateY(-2px)}
+.hero-copy .sub{font:600 clamp(20px,2.4vw,30px)/1.1 var(--label);text-transform:uppercase;letter-spacing:.04em;text-wrap:balance}
+.hero-copy p{margin:0;max-width:36ch;color:var(--ink-soft)}
+.pill{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--ink);color:var(--mustard);border:0;border-radius:999px;padding:12px 22px;font:500 13px/1.1 var(--label);letter-spacing:.14em;text-transform:uppercase;text-decoration:none;transition:transform .2s}
+.pill:hover:not(:disabled){transform:translateY(-2px)}
 .pill .arr{display:inline-block;transition:transform .3s}
 .pill:hover .arr{transform:translateX(5px)}
 
@@ -75,42 +75,36 @@ header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:va
 .marquee span{font:500 15px/1 var(--label);letter-spacing:.18em;text-transform:uppercase;padding-inline:22px;white-space:nowrap}
 .marquee span::after{content:"♛";margin-left:44px}
 
-/* shop */
-.shop{padding-block:56px}
-.shop-head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:20px}
-.shop-head h2,.sec-title{margin:0;font:600 clamp(30px,4vw,48px)/1 var(--label);text-transform:uppercase}
-.shop-grid{display:grid;grid-template-columns:360px 1fr;border:1.5px solid var(--ink)}
-.rail{border-right:1.5px solid var(--ink);max-height:720px;overflow-y:auto;background:var(--paper)}
-.card{display:grid;grid-template-columns:110px 1fr;gap:14px;padding:16px;border-bottom:1px solid rgba(29,24,19,.3);min-width:0}
+/* looks */
+.looks{padding-block:56px 40px}
+.head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+.look-grid{display:grid;grid-template-columns:340px 1fr;border:1.5px solid var(--ink)}
+.details{border-right:1.5px solid var(--ink);background:var(--paper);display:grid;grid-template-rows:auto 1fr auto;max-height:700px;min-width:0}
+.details-head{padding:18px 18px 12px;border-bottom:1px solid rgba(29,24,19,.3);display:grid;gap:4px}
+.details-head h3{margin:0;font:600 24px/1.1 var(--label);text-transform:uppercase}
+.details-head p{margin:0;font-size:13px;color:var(--ink-soft)}
+.items{list-style:none;margin:0;padding:0;overflow-y:auto}
+.items li{display:grid;grid-template-columns:76px 1fr;gap:14px;align-items:center;padding:12px 18px;border-bottom:1px solid rgba(29,24,19,.2);animation:slideIn .45s both}
+.items li span{font:500 14px/1.3 var(--label);text-transform:uppercase;letter-spacing:.05em}
+@keyframes slideIn{from{opacity:.2;transform:translateX(-12px)}}
 .crop{aspect-ratio:3/4;max-width:100%;background-color:var(--cream);background-image:var(--img);background-repeat:no-repeat;background-size:calc(var(--z) * 100%) auto;background-position:var(--x) var(--y);transition:background-size .6s ease}
-.card:hover .crop{background-size:calc(var(--z) * 112%) auto}
-.card .info{display:grid;gap:6px;align-content:start;min-width:0}
-.card h3{margin:0;font:500 14px/1.2 var(--label);text-transform:uppercase;letter-spacing:.06em}
-.card .price{font:600 15px/1 var(--label);font-variant-numeric:tabular-nums}
-.card .desc{font-size:12.5px;line-height:1.45;color:var(--ink-soft);margin:0}
-.sizes{display:flex;gap:6px;flex-wrap:wrap}
-.sizes button{border:1px solid var(--ink);background:transparent;border-radius:3px;padding:3px 7px;font:500 11px/1 var(--label);letter-spacing:.08em}
-.sizes button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
-.add{justify-self:start;background:none;border:0;border-bottom:1.5px solid var(--ink);padding:2px 0;font:500 12px/1.2 var(--label);letter-spacing:.12em;text-transform:uppercase}
-.add:hover{color:var(--wine);border-color:var(--wine)}
+.items li:hover .crop{background-size:calc(var(--z) * 112%) auto}
+.details-foot{padding:16px 18px;border-top:1.5px solid var(--ink)}
+.details-foot .pill{width:100%}
 
 .stage{position:relative;min-height:660px;overflow:hidden;background:repeating-linear-gradient(90deg,transparent 0 46px,rgba(29,24,19,.05) 46px 48px),var(--mustard)}
-.stage-copy{position:absolute;top:22px;right:24px;text-align:right;z-index:6;display:grid;gap:6px;justify-items:end}
-.stage-copy .lbl{color:var(--ink-soft)}
-.stage-copy h3{margin:0;font:600 clamp(22px,3vw,36px)/1 var(--label);text-transform:uppercase}
-.look-meta{position:absolute;right:24px;bottom:22px;z-index:6;text-align:right;display:grid;gap:8px;justify-items:end}
-.look-meta .num{font:600 clamp(34px,5vw,58px)/1 var(--label)}
-.look-meta .items{background:var(--mustard);padding:4px 8px;font:500 12px/1.4 var(--label);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft);max-width:32ch}
+.stage-num{position:absolute;right:24px;top:20px;z-index:6;font:600 clamp(34px,5vw,58px)/1 var(--label)}
 .arrows{position:absolute;left:22px;bottom:22px;z-index:6;display:flex;gap:8px}
 .arrows button{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--ink);background:var(--mustard);font-size:18px}
 .arrows button:hover{background:var(--ink);color:var(--mustard)}
 .dots{position:absolute;left:22px;top:24px;z-index:6;display:flex;gap:6px}
 .dots i{width:22px;height:3px;background:rgba(29,24,19,.25);overflow:hidden;position:relative}
 .dots i.on::after{content:"";position:absolute;inset:0;background:var(--ink);transform-origin:left;animation:prog 6s linear forwards}
+.stage.paused .dots i.on::after{animation:none}
 @keyframes prog{from{transform:scaleX(0)}}
-.look{position:absolute;bottom:40px;left:0;width:min(36%,270px);aspect-ratio:9/16;transition:transform 1.1s cubic-bezier(.6,.05,.3,1),opacity 1.1s,filter 1.1s;transform-origin:50% 100%;border:1.5px solid var(--ink);overflow:hidden;background:var(--ink)}
+.look{position:absolute;bottom:40px;left:0;width:min(36%,270px);aspect-ratio:9/16;transition:transform 1.1s cubic-bezier(.6,.05,.3,1),opacity 1.1s,filter 1.1s;transform-origin:50% 100%;border:1.5px solid var(--ink);overflow:hidden;background:var(--ink);cursor:pointer}
 .look video,.look img{width:100%;height:100%;object-fit:cover}
-.look img{animation:kb 9s ease-in-out infinite alternate}
+.look img,.kb{animation:kb 9s ease-in-out infinite alternate}
 @keyframes kb{from{transform:scale(1)}to{transform:scale(1.09) translateY(-2%)}}
 .look[data-pos="0"]{transform:translateX(16%) scale(1);z-index:4;opacity:1;filter:none}
 .look[data-pos="1"]{transform:translateX(132%) scale(.7);z-index:3;opacity:1;filter:none}
@@ -118,87 +112,80 @@ header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:va
 .look[data-pos="3"]{transform:translateX(255%) scale(.4);z-index:1;opacity:0;filter:blur(3px)}
 .look[data-pos="4"]{transform:translateX(-120%) scale(1);z-index:1;opacity:0}
 
-/* stylist */
-.stylist{background:var(--ink);color:var(--paper);padding-block:64px}
-.stylist .wrap{display:grid;grid-template-columns:1fr 1.1fr;gap:40px;align-items:start}
-.stylist .sec-title{color:var(--mustard)}
-.stylist p{color:#D9CBA4;max-width:46ch}
-.chips{display:grid;gap:14px;margin-top:22px}
-.chips .row{display:flex;gap:8px;flex-wrap:wrap}
-.chip{border:1.5px solid var(--mustard);background:transparent;color:var(--mustard);border-radius:999px;padding:8px 14px;font:500 12px/1 var(--label);letter-spacing:.12em;text-transform:uppercase}
-.chip[aria-pressed="true"]{background:var(--mustard);color:var(--ink)}
-.result{background:var(--mustard);color:var(--ink);border-radius:4px;padding:22px;display:grid;grid-template-columns:150px 1fr;gap:20px;min-width:0}
-.result .frame{aspect-ratio:9/16;border:1.5px solid var(--ink);align-self:start}
-.result .frame img{animation:kb 9s ease-in-out infinite alternate}
-.result .body{display:grid;gap:12px;align-content:start;min-width:0}
-.result ol{margin:0;padding:0;list-style:none;display:grid;gap:8px}
-.result li{display:grid;grid-template-columns:80px 1fr;gap:12px;border-bottom:1px solid rgba(29,24,19,.25);padding-bottom:8px;animation:slideIn .5s both}
-.result li span:first-child{font:500 11px/1.6 var(--label);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft)}
-@keyframes slideIn{from{opacity:.2;transform:translateX(16px)}}
-.score{display:flex;align-items:baseline;gap:10px}
-.score b{font:600 44px/1 var(--label);font-variant-numeric:tabular-nums}
-.result .tip{font-size:13.5px;color:var(--ink-soft);margin:0}
+.picker{display:flex;gap:10px;overflow-x:auto;padding:14px 2px 4px;scroll-snap-type:x mandatory}
+.picker button{flex:none;width:80px;padding:0;border:1.5px solid transparent;background:none;scroll-snap-align:start;display:grid;gap:4px;text-align:left}
+.picker button .thumb{aspect-ratio:9/16;background:var(--ink) center/cover no-repeat;transition:transform .3s}
+.picker button:hover .thumb{transform:translateY(-3px)}
+.picker button[aria-pressed="true"]{border-color:var(--ink);background:var(--paper)}
+.picker button span{font:500 10px/1.2 var(--label);letter-spacing:.08em;text-transform:uppercase;padding:0 3px 4px}
 
-/* gallery strip */
-.strip{padding-block:56px 0;overflow:hidden}
-.strip .row{display:flex;gap:14px;width:max-content;animation:drift 50s linear infinite}
-.strip .row:hover{animation-play-state:paused}
-.strip .frame{width:200px;aspect-ratio:9/16;border:1.5px solid var(--ink);flex:none}
+/* try-on studio */
+.studio{background:var(--ink);color:var(--paper);padding-block:64px}
+.studio .sec-title{color:var(--mustard)}
+.studio .intro{color:#D9CBA4;max-width:56ch;margin:10px 0 28px}
+.panels{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;max-width:1000px;margin-inline:auto}
+.panel{display:grid;gap:10px;align-content:start;min-width:0}
+.panel>.lbl{color:var(--mustard)}
+.slot{position:relative;aspect-ratio:9/16;max-width:100%;border:1.5px solid var(--mustard);overflow:hidden;background:#2A231B;display:grid;place-items:center}
+.slot>img,.slot>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.drop{display:grid;place-items:center;align-content:center;gap:12px;text-align:center;padding:20px;color:#D9CBA4;font-size:13.5px;cursor:pointer;width:100%;height:100%;border:0;background:transparent}
+.drop strong{color:var(--mustard);font:500 14px/1.2 var(--label);letter-spacing:.12em;text-transform:uppercase}
+.drop svg{width:48px;height:48px}
+.drop.over{background:rgba(239,196,88,.12)}
+.slot .hint{max-width:26ch}
+.slot .tag{position:absolute;left:10px;bottom:10px;background:var(--mustard);color:var(--ink);padding:6px 10px;font:500 11px/1.2 var(--label);letter-spacing:.12em;text-transform:uppercase;z-index:2;max-width:calc(100% - 20px)}
+.empty-res{display:grid;gap:12px;justify-items:center;text-align:center;padding:20px;color:#D9CBA4;font-size:13.5px}
+.empty-res svg{width:56px;opacity:.85;animation:float 4s ease-in-out infinite}
+.loading{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:20px;background:linear-gradient(110deg,rgba(29,24,19,.55) 30%,rgba(239,196,88,.35) 50%,rgba(29,24,19,.55) 70%);background-size:250% 100%;animation:shine 1.6s linear infinite;color:var(--paper);font:500 13px/1.4 var(--label);letter-spacing:.1em;text-transform:uppercase;z-index:3}
+@keyframes shine{from{background-position:100% 0}to{background-position:-150% 0}}
+.reveal{animation:reveal .9s ease both}
+@keyframes reveal{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 0 0)}}
+.row-btns{display:flex;gap:8px;flex-wrap:wrap}
+.pill.light{background:var(--mustard);color:var(--ink)}
+.pill.outline{background:transparent;color:var(--mustard);box-shadow:inset 0 0 0 1.5px var(--mustard)}
+.actions{margin-top:24px;display:grid;justify-items:center;gap:12px;text-align:center}
+.actions .pill{font-size:15px;padding:16px 32px}
+.msg{min-height:1.5em;color:#F2B8A8;font-size:14px;max-width:60ch;margin:0}
+.privacy{color:#B9AC8C;font-size:12.5px;max-width:60ch;margin:0}
 
-/* info strip */
-.info-strip{padding-block:56px}
-.info-strip .wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
-.info-strip h3{margin:0 0 6px;font:600 20px/1.1 var(--label);text-transform:uppercase}
-.info-strip p{margin:0;color:var(--ink-soft);max-width:36ch}
+/* how */
+.how{padding-block:56px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:22px;counter-reset:s}
+.steps div{border-top:1.5px solid var(--ink);padding-top:14px}
+.steps div::before{counter-increment:s;content:counter(s,decimal-leading-zero);font:600 28px/1 var(--label);display:block;margin-bottom:8px}
+.steps h3{margin:0 0 6px;font:600 20px/1.1 var(--label);text-transform:uppercase}
+.steps p{margin:0;color:var(--ink-soft);max-width:36ch}
 
 footer{border-top:1.5px solid var(--ink);padding-block:40px 28px}
 footer .wrap{display:flex;justify-content:space-between;gap:24px;align-items:end;flex-wrap:wrap}
 footer .logo{font-size:56px}
 footer p{margin:6px 0 0;color:var(--ink-soft)}
 
-/* cart drawer */
-.drawer{position:fixed;top:0;right:0;bottom:0;width:min(400px,100%);background:var(--paper);border-left:1.5px solid var(--ink);z-index:50;transform:translateX(102%);transition:transform .45s cubic-bezier(.6,.05,.3,1);display:grid;grid-template-rows:auto 1fr auto;padding:calc(env(safe-area-inset-top,0px) + 18px) max(20px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 18px) 20px}
-.drawer.open{transform:none}
-.scrim{position:fixed;inset:0;background:rgba(29,24,19,.35);z-index:40;opacity:0;pointer-events:none;transition:opacity .3s}
-.scrim.open{opacity:1;pointer-events:auto}
-.drawer h2{margin:0;font:600 24px var(--label);text-transform:uppercase;display:flex;justify-content:space-between;align-items:center}
-.drawer h2 button{background:none;border:0;font-size:26px;line-height:1}
-.lines{overflow-y:auto;display:grid;align-content:start;gap:10px;padding-block:16px}
-.line{display:grid;grid-template-columns:54px 1fr auto;gap:10px;align-items:center;border-bottom:1px solid rgba(29,24,19,.2);padding-bottom:10px}
-.line .nm{font:500 13px/1.3 var(--label);text-transform:uppercase;letter-spacing:.05em}
-.line small{color:var(--ink-soft)}
-.qty{display:flex;align-items:center;gap:6px}
-.qty button{width:26px;height:26px;border:1px solid var(--ink);background:none;border-radius:50%}
-.empty{color:var(--ink-soft);text-align:center;padding-top:30px}
-.total{display:flex;justify-content:space-between;font:600 18px var(--label);margin-bottom:12px;font-variant-numeric:tabular-nums}
-.note{font-size:12.5px;color:var(--ink-soft);margin:10px 0 0;min-height:1.4em}
-.toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 20px);transform:translate(-50%,calc(100% + 60px));visibility:hidden;background:var(--ink);color:var(--mustard);padding:12px 20px;border-radius:999px;font:500 13px/1 var(--label);letter-spacing:.1em;text-transform:uppercase;z-index:60;transition:transform .35s;white-space:nowrap}
-.toast.show{transform:translate(-50%,0);visibility:visible}
-
 @media (max-width:900px){
   .bar{grid-template-columns:auto 1fr}
   .bar nav{display:none}
   .hero .wrap{grid-template-columns:1fr}
   .hero-copy{order:-1;text-align:left;justify-items:start}
-  .shop-grid{grid-template-columns:1fr}
-  .rail{border-right:0;border-bottom:1.5px solid var(--ink);max-height:none;display:flex;overflow-x:auto;scroll-snap-type:x mandatory}
-  .card{grid-template-columns:96px 1fr;min-width:290px;max-width:290px;border-bottom:0;border-right:1px solid rgba(29,24,19,.3);scroll-snap-align:start}
-  .stage{min-height:690px}
-  .look{width:min(46%,230px);bottom:210px}
+  .look-grid{grid-template-columns:1fr}
+  .details{border-right:0;border-top:1.5px solid var(--ink);max-height:none;order:2}
+  .items{display:flex;overflow-x:auto}
+  .items li{grid-template-columns:1fr;min-width:130px;max-width:130px;border-bottom:0;border-right:1px solid rgba(29,24,19,.2);align-content:start}
+  .items li span{font-size:12px}
+  .stage{min-height:470px}
+  .look{width:min(46%,230px)}
   .look[data-pos="0"]{transform:translateX(6%) scale(1)}
   .look[data-pos="1"]{transform:translateX(112%) scale(.7)}
   .look[data-pos="2"]{transform:translateX(160%) scale(.52)}
-  .look-meta{left:16px;right:16px;bottom:16px}
-  .arrows{left:auto;right:16px;bottom:auto;top:128px}
-  .stylist .wrap,.info-strip .wrap{grid-template-columns:1fr}
+  .panels{grid-template-columns:1fr 1fr}
+  .panel.result{grid-column:1 / -1}
+  .panel.result .slot{max-width:360px;width:100%;justify-self:center}
+  .steps{grid-template-columns:1fr}
 }
 @media (max-width:480px){
-  .bar .right .login{display:none}
   .logo{font-size:30px}
-  .stage-copy h3{font-size:20px}
-  .result{grid-template-columns:1fr}
-  .result .frame{width:150px}
-  .result li{grid-template-columns:1fr;gap:2px}
+  .panels{gap:10px}
+  .drop{font-size:12px;padding:10px}
+  .slot .hint{display:none}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
@@ -207,104 +194,118 @@ footer p{margin:6px 0 0;color:var(--ink-soft)}
 
 <header>
   <div class="wrap bar">
-    <nav class="lbl" aria-label="Разделы">
-      <a href="#about">О нас</a><a href="#shop">Магазин</a><a href="#delivery">Доставка</a><a href="#contacts">Контакты</a>
+    <nav class="lbl" aria-label="Menu">
+      <a href="#looks" data-t="nav_looks">Образы</a><a href="#try" data-t="nav_try">Примерочная</a><a href="#how" data-t="nav_how">Как это работает</a>
     </nav>
-    <a class="logo" href="#top" aria-label="Princess AI, на главную">Princess AI</a>
+    <a class="logo" href="#top" aria-label="Princess AI">Princess AI</a>
     <div class="right">
-      <a class="lbl login" href="#contacts">Войти</a>
-      <button class="lbl cart-btn" id="cartBtn" aria-haspopup="dialog">Корзина (<b id="cartCount">0</b>)</button>
+      <label class="sr" for="lang">Language</label>
+      <select class="lang" id="lang">
+        <option value="ru">RU · Русский</option><option value="pl">PL · Polski</option><option value="en">EN · English</option><option value="de">DE · Deutsch</option>
+        <option value="uk">UK · Українська</option><option value="fr">FR · Français</option><option value="es">ES · Español</option><option value="it">IT · Italiano</option>
+      </select>
     </div>
   </div>
 </header>
 
 <main id="top">
-<section class="hero" id="about">
+<section class="hero">
   <div class="ghost-word" aria-hidden="true">PRINCESS · PRINCESS · PRINCESS · PRINCESS · </div>
   <div class="wrap">
     <div class="duo">
-      <div class="frame arch">
-        <video src="assets/lace-walk.mp4" poster="assets/lace-walk.jpg" autoplay muted loop playsinline aria-label="Модель в чёрной кружевной блузе и белой кружевной юбке идёт по мраморной галерее"></video>
-      </div>
-      <div class="frame side">
-        <video src="assets/emerald.mp4" poster="assets/emerald.jpg" autoplay muted loop playsinline aria-label="Модель в изумрудном пальто и сливочно-жёлтом костюме идёт по зимней улице"></video>
-        <span class="tag">Зима 2026</span>
-      </div>
+      <div class="frame arch"><video src="assets/lace-walk.mp4" poster="assets/lace-walk.jpg" autoplay muted loop playsinline></video></div>
+      <div class="frame side"><video src="assets/emerald.mp4" poster="assets/emerald.jpg" autoplay muted loop playsinline></video></div>
     </div>
     <div class="hero-copy">
-      <span class="lbl">Коллекция осень–зима 2026</span>
+      <span class="lbl" data-t="hero_eyebrow">Виртуальная примерочная · осень–зима 2026</span>
       <h1>Princess AI</h1>
-      <span class="sub">Тихая роскошь на каждый день</span>
-      <p>Кружево, мех, кашемир и пальто в цвет. Наш AI-стилист соберёт из коллекции образ под вашу погоду и планы.</p>
-      <a class="pill" href="#shop">Смотреть коллекцию <span class="arr">→</span></a>
+      <span class="sub" data-t="hero_sub">Примерь образ на себя</span>
+      <p data-t="hero_p">Выберите образ из наших съёмок, загрузите своё фото, и AI покажет вас в этом образе.</p>
+      <a class="pill" href="#looks"><span data-t="cta">Выбрать образ</span> <span class="arr">→</span></a>
     </div>
   </div>
 </section>
 
 <div class="marquee" aria-hidden="true"><div class="track" id="mq"></div></div>
 
-<section class="shop" id="shop">
+<section class="looks" id="looks">
   <div class="wrap">
-    <div class="shop-head">
-      <h2>Магазин</h2>
-      <span class="lbl">Выберите размер и добавьте в корзину</span>
+    <div class="head">
+      <h2 class="sec-title" data-t="looks_title">Образы</h2>
+      <span class="lbl" data-t="looks_hint">Выберите образ, который хотите примерить</span>
     </div>
-    <div class="shop-grid">
-      <div class="rail" id="rail" aria-label="Товары"></div>
-      <div class="stage" id="stage" aria-label="Лукбук">
+    <div class="look-grid">
+      <aside class="details" aria-live="polite">
+        <div class="details-head">
+          <span class="lbl" data-t="details">Детали образа</span>
+          <h3 id="lookTitle"></h3>
+          <p id="lookSub"></p>
+        </div>
+        <ul class="items" id="items"></ul>
+        <div class="details-foot"><button class="pill" id="tryThis"><span data-t="try_this">Примерить этот образ</span> <span class="arr">→</span></button></div>
+      </aside>
+      <div class="stage" id="stage">
         <div class="dots" id="dots"></div>
-        <div class="stage-copy">
-          <span class="lbl">Коллекция осень–зима 2026</span>
-          <h3 id="lookTitle">Кружево и кожа</h3>
-          <span class="lbl" id="lookSub"></span>
-        </div>
-        <div id="looks"></div>
+        <span class="stage-num" id="lookNum">01</span>
+        <div id="looksBox"></div>
         <div class="arrows">
-          <button id="prev" aria-label="Предыдущий образ">←</button>
-          <button id="next" aria-label="Следующий образ">→</button>
-        </div>
-        <div class="look-meta">
-          <span class="items" id="lookItems"></span>
-          <span class="num" id="lookNum">Образ 01</span>
-          <button class="pill" id="buyLook">Купить образ <span class="arr">→</span></button>
+          <button id="prev" aria-label="Previous">←</button>
+          <button id="next" aria-label="Next">→</button>
         </div>
       </div>
+    </div>
+    <div class="picker" id="picker" role="group"></div>
+  </div>
+</section>
+
+<section class="studio" id="try">
+  <div class="wrap">
+    <span class="lbl" style="color:var(--mustard)" data-t="try_eyebrow">AI-примерочная</span>
+    <h2 class="sec-title" data-t="try_title">Примерьте на себя</h2>
+    <p class="intro" data-t="try_intro">Загрузите фото, проверьте выбранный образ и нажмите «Создать моё фото».</p>
+    <div class="panels">
+      <div class="panel">
+        <span class="lbl" data-t="step1">1 · Ваше фото</span>
+        <div class="slot" id="photoSlot">
+          <button class="drop" id="drop" type="button">
+            <svg viewBox="0 0 48 48" fill="none" stroke="#EFC458" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="16" r="7"/><path d="M10 42c1-9 7-14 14-14s13 5 14 14"/><path d="M38 6v10M33 11h10"/></svg>
+            <strong data-t="upload">Загрузить фото</strong>
+            <span class="hint" data-t="step1_hint">Фото в полный рост при хорошем свете, лицо хорошо видно.</span>
+          </button>
+          <input type="file" id="file" accept="image/jpeg,image/png,image/webp" hidden>
+        </div>
+        <div class="row-btns"><button class="pill outline" id="change" hidden><span data-t="change">Другое фото</span></button></div>
+      </div>
+      <div class="panel">
+        <span class="lbl" data-t="step2">2 · Образ</span>
+        <div class="slot" id="lookSlot"></div>
+        <div class="row-btns"><a class="pill outline" href="#looks"><span data-t="change_look">Сменить образ</span></a></div>
+      </div>
+      <div class="panel result">
+        <span class="lbl" data-t="step3">3 · Результат</span>
+        <div class="slot" id="resSlot"></div>
+        <div class="row-btns" id="resBtns" hidden>
+          <a class="pill light" id="save" download="princess-ai.png"><span data-t="download">Сохранить фото</span></a>
+          <a class="pill outline" href="#looks"><span data-t="again">Другой образ</span></a>
+        </div>
+      </div>
+    </div>
+    <div class="actions">
+      <button class="pill light" id="generate"><span data-t="generate">Создать моё фото</span> <span class="arr">✦</span></button>
+      <p class="msg" id="msg" role="alert"></p>
+      <p class="privacy" data-t="privacy">Фото используется только для создания образа, мы его не храним.</p>
     </div>
   </div>
 </section>
 
-<section class="stylist" id="stylist">
+<section class="how" id="how">
   <div class="wrap">
-    <div>
-      <span class="lbl" style="color:var(--mustard)">AI-стилист</span>
-      <h2 class="sec-title">Что надеть сегодня?</h2>
-      <p>Выберите повод и погоду. Стилист соберёт образ из вещей коллекции и объяснит, почему они работают вместе.</p>
-      <div class="chips">
-        <div class="row" role="group" aria-label="Повод" id="occ"></div>
-        <div class="row" role="group" aria-label="Погода" id="wea"></div>
-      </div>
+    <h2 class="sec-title" data-t="how_title">Как это работает</h2>
+    <div class="steps">
+      <div><h3 data-t="how1">Выберите образ</h3><p data-t="how1p">Листайте видео со съёмок и смотрите все детали образа слева.</p></div>
+      <div><h3 data-t="how2">Загрузите фото</h3><p data-t="how2p">Подойдёт фото в полный рост, где хорошо видно лицо и фигуру.</p></div>
+      <div><h3 data-t="how3">Получите своё фото</h3><p data-t="how3p">AI переносит образ на вас: та же одежда, обувь и аксессуары. Сохраните результат.</p></div>
     </div>
-    <div class="result" aria-live="polite">
-      <div class="frame"><img id="resImg" src="assets/navy.jpg" alt=""></div>
-      <div class="body">
-        <span class="lbl" id="resTitle">Образ</span>
-        <ol id="resList"></ol>
-        <div class="score"><b id="resScore">92</b><span class="lbl">стиль-скор из 100</span></div>
-        <p class="tip" id="resTip"></p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="strip" aria-label="Съёмки коллекции">
-  <div class="row" id="strip"></div>
-</section>
-
-<section class="info-strip" id="delivery">
-  <div class="wrap">
-    <div><h3>Доставка</h3><p>Курьером по Москве за 1–2 дня, по России пунктами выдачи за 3–7 дней. Примерка перед оплатой.</p></div>
-    <div><h3>Возврат</h3><p>14 дней на возврат без объяснения причин. Вещь можно обменять на другой размер бесплатно.</p></div>
-    <div id="contacts"><h3>Контакты</h3><p>Новинки и съёмки — в Instagram <a href="https://www.instagram.com/princessai.style/" target="_blank" rel="noopener">@princessai.style</a>. Ответим в директ ежедневно с 10:00 до 21:00.</p></div>
   </div>
 </section>
 </main>
@@ -313,211 +314,321 @@ footer p{margin:6px 0 0;color:var(--ink-soft)}
   <div class="wrap">
     <div>
       <a class="logo" href="#top">Princess AI</a>
-      <p>© 2026 Princess AI. Одежда и AI-стилист на каждый день.</p>
+      <p><span data-t="footer">Виртуальная примерочная.</span> Instagram <a href="https://www.instagram.com/princessai.style/" target="_blank" rel="noopener">@princessai.style</a></p>
     </div>
-    <a class="pill" href="#top">Наверх <span class="arr">↑</span></a>
+    <a class="pill" href="#top"><span data-t="top">Наверх</span> <span class="arr">↑</span></a>
   </div>
 </footer>
-
-<div class="scrim" id="scrim"></div>
-<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Корзина" aria-hidden="true">
-  <h2>Корзина <button id="closeCart" aria-label="Закрыть корзину">×</button></h2>
-  <div class="lines" id="lines"></div>
-  <div>
-    <div class="total"><span>Итого</span><span id="total">0 ₽</span></div>
-    <button class="pill" id="checkout" style="width:100%;justify-content:center">Оформить заказ <span class="arr">→</span></button>
-    <p class="note" id="note"></p>
-  </div>
-</aside>
-<div class="toast" id="toast" role="status"></div>
 
 <script>
 (() => {
 const $ = s => document.querySelector(s);
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-const rub = n => n.toLocaleString("ru-RU") + " ₽";
+const LANGS = ["ru","pl","en","de","uk","fr","es","it"];
 
-/* ---------- media ---------- */
-const IMG = {lace:"assets/lace.jpg", navy:"assets/navy.jpg", burgundy:"assets/burgundy.jpg", trench:"assets/trench.jpg", budapest:"assets/budapest.jpg", olive:"assets/olive.jpg", shopping:"assets/shopping.jpg", rose:"assets/rose.jpg", emerald:"assets/emerald.jpg"};
+/* ---------- UI strings: [ru, pl, en, de, uk, fr, es, it] ---------- */
+const UI = {
+  nav_looks:["Образы","Stylizacje","Looks","Looks","Образи","Looks","Looks","Look"],
+  nav_try:["Примерочная","Przymierzalnia","Fitting room","Anprobe","Примірочна","Cabine d'essayage","Probador","Camerino"],
+  nav_how:["Как это работает","Jak to działa","How it works","So funktioniert's","Як це працює","Comment ça marche","Cómo funciona","Come funziona"],
+  hero_eyebrow:["Виртуальная примерочная · осень–зима 2026","Wirtualna przymierzalnia · jesień–zima 2026","Virtual fitting room · Autumn–Winter 2026","Virtuelle Anprobe · Herbst–Winter 2026","Віртуальна примірочна · осінь–зима 2026","Cabine d'essayage virtuelle · automne–hiver 2026","Probador virtual · otoño–invierno 2026","Camerino virtuale · autunno–inverno 2026"],
+  hero_sub:["Примерь образ на себя","Przymierz stylizację na sobie","Try the look on yourself","Probier den Look an dir selbst","Приміряй образ на себе","Essayez le look sur vous","Pruébate el look","Prova il look su di te"],
+  hero_p:["Выберите образ из наших съёмок, загрузите своё фото, и AI покажет вас в этом образе.","Wybierz stylizację z naszych sesji, dodaj swoje zdjęcie, a AI pokaże cię w tym looku.","Pick a look from our shoots, upload your photo, and AI will show you wearing it.","Wähle einen Look aus unseren Shootings, lade dein Foto hoch, und die KI zeigt dich darin.","Оберіть образ із наших зйомок, завантажте своє фото, і AI покаже вас у цьому образі.","Choisissez un look de nos shootings, ajoutez votre photo, et l'IA vous montre dans ce look.","Elige un look de nuestras sesiones, sube tu foto y la IA te mostrará con él.","Scegli un look dai nostri shooting, carica la tua foto e l'IA ti mostrerà con quel look."],
+  cta:["Выбрать образ","Wybierz stylizację","Choose a look","Look wählen","Обрати образ","Choisir un look","Elegir un look","Scegli un look"],
+  looks_title:["Образы","Stylizacje","Looks","Looks","Образи","Looks","Looks","Look"],
+  looks_hint:["Выберите образ, который хотите примерить","Wybierz stylizację do przymierzenia","Choose the look you want to try on","Wähle den Look, den du anprobieren möchtest","Оберіть образ, який хочете приміряти","Choisissez le look à essayer","Elige el look que quieres probarte","Scegli il look da provare"],
+  details:["Детали образа","Elementy stylizacji","Look details","Details des Looks","Деталі образу","Détails du look","Detalles del look","Dettagli del look"],
+  try_this:["Примерить этот образ","Przymierz tę stylizację","Try this look on","Diesen Look anprobieren","Приміряти цей образ","Essayer ce look","Probarme este look","Prova questo look"],
+  try_eyebrow:["AI-примерочная","Przymierzalnia AI","AI fitting room","KI-Anprobe","AI-примірочна","Cabine IA","Probador con IA","Camerino IA"],
+  try_title:["Примерьте на себя","Przymierz na sobie","Try it on yourself","Probier es an","Приміряйте на себе","Essayez sur vous","Pruébatelo","Provalo su di te"],
+  try_intro:["Загрузите фото, проверьте выбранный образ и нажмите «Создать моё фото».","Dodaj zdjęcie, sprawdź wybraną stylizację i kliknij „Utwórz moje zdjęcie”.","Upload a photo, check the chosen look and press “Create my photo”.","Lade ein Foto hoch, prüfe den Look und tippe auf „Mein Foto erstellen“.","Завантажте фото, перевірте обраний образ і натисніть «Створити моє фото».","Ajoutez une photo, vérifiez le look choisi et appuyez sur « Créer ma photo ».","Sube una foto, revisa el look elegido y pulsa «Crear mi foto».","Carica una foto, controlla il look scelto e premi «Crea la mia foto»."],
+  step1:["1 · Ваше фото","1 · Twoje zdjęcie","1 · Your photo","1 · Dein Foto","1 · Ваше фото","1 · Votre photo","1 · Tu foto","1 · La tua foto"],
+  step1_hint:["Фото в полный рост при хорошем свете, лицо хорошо видно.","Zdjęcie całej sylwetki w dobrym świetle, z wyraźną twarzą.","A full-length photo in good light with your face clearly visible.","Ganzkörperfoto bei gutem Licht, Gesicht gut sichtbar.","Фото на повний зріст при доброму світлі, обличчя добре видно.","Photo en pied, bien éclairée, visage bien visible.","Foto de cuerpo entero, con buena luz y la cara visible.","Foto a figura intera, con buona luce e viso ben visibile."],
+  upload:["Загрузить фото","Dodaj zdjęcie","Upload photo","Foto hochladen","Завантажити фото","Ajouter une photo","Subir foto","Carica foto"],
+  change:["Другое фото","Inne zdjęcie","Another photo","Anderes Foto","Інше фото","Autre photo","Otra foto","Altra foto"],
+  step2:["2 · Образ","2 · Stylizacja","2 · Look","2 · Look","2 · Образ","2 · Look","2 · Look","2 · Look"],
+  change_look:["Сменить образ","Zmień stylizację","Change look","Look ändern","Змінити образ","Changer de look","Cambiar look","Cambia look"],
+  step3:["3 · Результат","3 · Wynik","3 · Result","3 · Ergebnis","3 · Результат","3 · Résultat","3 · Resultado","3 · Risultato"],
+  result_empty:["Здесь появится ваше фото в выбранном образе.","Tu pojawi się twoje zdjęcie w wybranej stylizacji.","Your photo in the chosen look will appear here.","Hier erscheint dein Foto im gewählten Look.","Тут з'явиться ваше фото в обраному образі.","Votre photo dans le look choisi apparaîtra ici.","Aquí aparecerá tu foto con el look elegido.","Qui apparirà la tua foto con il look scelto."],
+  generate:["Создать моё фото","Utwórz moje zdjęcie","Create my photo","Mein Foto erstellen","Створити моє фото","Créer ma photo","Crear mi foto","Crea la mia foto"],
+  generating:["Создаём ваше фото… до минуты","Tworzymy twoje zdjęcie… do minuty","Creating your photo… up to a minute","Dein Foto entsteht … bis zu einer Minute","Створюємо ваше фото… до хвилини","Création de votre photo… jusqu'à une minute","Creando tu foto… hasta un minuto","Creiamo la tua foto… fino a un minuto"],
+  download:["Сохранить фото","Zapisz zdjęcie","Save photo","Foto speichern","Зберегти фото","Enregistrer","Guardar foto","Salva foto"],
+  again:["Другой образ","Inna stylizacja","Another look","Anderer Look","Інший образ","Autre look","Otro look","Altro look"],
+  need_photo:["Сначала загрузите своё фото.","Najpierw dodaj swoje zdjęcie.","Upload your photo first.","Lade zuerst dein Foto hoch.","Спершу завантажте своє фото.","Ajoutez d'abord votre photo.","Primero sube tu foto.","Prima carica la tua foto."],
+  err_offline:["Генерация пока не подключена: этой странице нужен сервер Princess AI с ключом модели изображений.","Generowanie nie jest jeszcze podłączone: ta strona potrzebuje serwera Princess AI z kluczem modelu obrazów.","Generation isn't connected yet: this page needs the Princess AI server with an image-model key.","Die Erstellung ist noch nicht verbunden: Diese Seite braucht den Princess-AI-Server mit einem Bildmodell-Schlüssel.","Генерацію ще не підключено: цій сторінці потрібен сервер Princess AI з ключем моделі зображень.","La génération n'est pas encore connectée : cette page a besoin du serveur Princess AI avec une clé de modèle d'image.","La generación aún no está conectada: esta página necesita el servidor de Princess AI con una clave del modelo de imágenes.","La generazione non è ancora collegata: questa pagina richiede il server Princess AI con una chiave del modello di immagini."],
+  err_generic:["Не получилось создать фото. Попробуйте другое фото или повторите позже.","Nie udało się utworzyć zdjęcia. Spróbuj innego zdjęcia lub później.","Couldn't create the photo. Try another photo or again later.","Das Foto konnte nicht erstellt werden. Versuch ein anderes Foto oder später.","Не вдалося створити фото. Спробуйте інше фото або пізніше.","Impossible de créer la photo. Essayez une autre photo ou réessayez plus tard.","No se pudo crear la foto. Prueba otra foto o inténtalo más tarde.","Impossibile creare la foto. Prova un'altra foto o riprova più tardi."],
+  err_rate:["Слишком много запросов. Подождите минуту и попробуйте снова.","Zbyt wiele prób. Odczekaj minutę i spróbuj ponownie.","Too many requests. Wait a minute and try again.","Zu viele Anfragen. Warte eine Minute und versuch es erneut.","Забагато запитів. Зачекайте хвилину й спробуйте знову.","Trop de demandes. Attendez une minute et réessayez.","Demasiadas solicitudes. Espera un minuto y vuelve a intentarlo.","Troppe richieste. Attendi un minuto e riprova."],
+  err_photo:["Это фото не подходит: нужен JPEG, PNG или WebP до 8 МБ.","To zdjęcie nie pasuje: potrzebny JPEG, PNG lub WebP do 8 MB.","This photo won't work: use a JPEG, PNG or WebP up to 8 MB.","Dieses Foto passt nicht: JPEG, PNG oder WebP bis 8 MB.","Це фото не підходить: потрібен JPEG, PNG або WebP до 8 МБ.","Cette photo ne convient pas : JPEG, PNG ou WebP jusqu'à 8 Mo.","Esta foto no sirve: usa JPEG, PNG o WebP de hasta 8 MB.","Questa foto non va bene: usa JPEG, PNG o WebP fino a 8 MB."],
+  privacy:["Фото используется только для создания образа, мы его не храним.","Zdjęcie służy tylko do stworzenia stylizacji, nie przechowujemy go.","Your photo is used only to create the look. We don't store it.","Dein Foto wird nur für den Look verwendet. Wir speichern es nicht.","Фото використовується лише для створення образу, ми його не зберігаємо.","Votre photo sert uniquement à créer le look. Nous ne la conservons pas.","Tu foto se usa solo para crear el look. No la guardamos.","La tua foto serve solo a creare il look. Non la conserviamo."],
+  how_title:["Как это работает","Jak to działa","How it works","So funktioniert's","Як це працює","Comment ça marche","Cómo funciona","Come funziona"],
+  how1:["Выберите образ","Wybierz stylizację","Choose a look","Look wählen","Оберіть образ","Choisissez un look","Elige un look","Scegli un look"],
+  how1p:["Листайте видео со съёмок и смотрите все детали образа слева.","Przeglądaj filmy z sesji i zobacz wszystkie elementy stylizacji po lewej.","Browse the shoot videos and see every piece of the look on the left.","Blättere durch die Shooting-Videos und sieh links alle Teile des Looks.","Гортайте відео зі зйомок і дивіться всі деталі образу ліворуч.","Parcourez les vidéos des shootings et voyez chaque pièce du look à gauche.","Mira los vídeos de las sesiones y todas las prendas del look a la izquierda.","Sfoglia i video degli shooting e guarda a sinistra tutti i capi del look."],
+  how2:["Загрузите фото","Dodaj zdjęcie","Upload your photo","Foto hochladen","Завантажте фото","Ajoutez votre photo","Sube tu foto","Carica la tua foto"],
+  how2p:["Подойдёт фото в полный рост, где хорошо видно лицо и фигуру.","Najlepiej zdjęcie całej sylwetki z wyraźną twarzą.","A full-length photo with your face and figure clearly visible works best.","Am besten ein Ganzkörperfoto mit gut sichtbarem Gesicht.","Найкраще фото на повний зріст, де добре видно обличчя і фігуру.","Idéalement une photo en pied, visage et silhouette bien visibles.","Lo mejor es una foto de cuerpo entero con la cara bien visible.","Ideale una foto a figura intera con viso e silhouette ben visibili."],
+  how3:["Получите своё фото","Odbierz swoje zdjęcie","Get your photo","Erhalte dein Foto","Отримайте своє фото","Recevez votre photo","Recibe tu foto","Ricevi la tua foto"],
+  how3p:["AI переносит образ на вас: та же одежда, обувь и аксессуары. Сохраните результат.","AI przenosi stylizację na ciebie: te same ubrania, buty i dodatki. Zapisz wynik.","AI puts the look on you: the same clothes, shoes and accessories. Save the result.","Die KI überträgt den Look auf dich: gleiche Kleidung, Schuhe und Accessoires. Speichere das Ergebnis.","AI переносить образ на вас: той самий одяг, взуття й аксесуари. Збережіть результат.","L'IA vous habille du look : mêmes vêtements, chaussures et accessoires. Enregistrez le résultat.","La IA te pone el look: la misma ropa, calzado y accesorios. Guarda el resultado.","L'IA ti veste con il look: stessi capi, scarpe e accessori. Salva il risultato."],
+  footer:["Виртуальная примерочная.","Wirtualna przymierzalnia.","Virtual fitting room.","Virtuelle Anprobe.","Віртуальна примірочна.","Cabine d'essayage virtuelle.","Probador virtual.","Camerino virtuale."],
+  top:["Наверх","Do góry","Top","Nach oben","Нагору","Haut","Arriba","Su"],
+  marquee:[
+    ["Примерь на себя","8 языков","Осень–зима 2026","Видео со съёмок","Результат за минуту"],
+    ["Przymierz na sobie","8 języków","Jesień–zima 2026","Filmy z sesji","Wynik w minutę"],
+    ["Try it on yourself","8 languages","Autumn–Winter 2026","Real shoot videos","Result in a minute"],
+    ["Probier es an","8 Sprachen","Herbst–Winter 2026","Videos vom Shooting","Ergebnis in einer Minute"],
+    ["Приміряй на себе","8 мов","Осінь–зима 2026","Відео зі зйомок","Результат за хвилину"],
+    ["Essayez sur vous","8 langues","Automne–hiver 2026","Vidéos des shootings","Résultat en une minute"],
+    ["Pruébatelo","8 idiomas","Otoño–invierno 2026","Vídeos de las sesiones","Resultado en un minuto"],
+    ["Provalo su di te","8 lingue","Autunno–inverno 2026","Video degli shooting","Risultato in un minuto"]
+  ]
+};
 
-/* ---------- products: each photo crop = img, x%, y%, zoom ---------- */
-const PRODUCTS = [
-  {id:"blouse", name:"Блуза «Шантильи»", price:12900, crop:["lace",50,24,2.6], desc:"Чёрное кружево, объёмные рукава-фонарики, воротник с длинными завязками.", sizes:["XS","S","M","L"]},
-  {id:"skirt", name:"Юбка-миди «Айвори»", price:9800, crop:["lace",50,78,2.1], desc:"Кружево цвета слоновой кости, асимметричный запах, длина миди.", sizes:["XS","S","M","L"]},
-  {id:"corset", name:"Пояс-корсет кожаный", price:6400, crop:["lace",50,36,4.2], desc:"Мягкая кожа, двойная пряжка под золото. Подчёркивает талию поверх блуз и платьев.", sizes:["S","M"]},
-  {id:"gloves", name:"Перчатки «Опера»", price:5200, crop:["lace",30,52,3.6], desc:"Длинные кожаные перчатки выше локтя, подкладка из шёлка.", sizes:["6.5","7","7.5"]},
-  {id:"fur", name:"Шуба «Олива»", price:19900, crop:["olive",64,36,2.0], desc:"Искусственный мех с длинным ворсом, широкие лацканы, длина до середины бедра.", sizes:["XS","S","M","L"]},
-  {id:"bow", name:"Блуза «Пудра» с бантом", price:8900, crop:["olive",52,22,3.2], desc:"Шёлковый атлас пудрового оттенка, пышный бант у горла.", sizes:["XS","S","M","L"]},
-  {id:"shorts", name:"Шорты «Олива»", price:6400, crop:["olive",55,44,3.6], desc:"Высокая посадка, складки спереди, плотная костюмная ткань.", sizes:["XS","S","M","L"]},
-  {id:"otk", name:"Ботфорты «Олива»", price:15900, crop:["olive",56,88,3.0], desc:"Глянцевая кожа, острый мыс, тонкий каблук 9 см.", sizes:["36","37","38","39","40"]},
-  {id:"emcoat", name:"Пальто «Изумруд»", price:24900, crop:["emerald",50,55,2.0], desc:"Длинное шерстяное пальто глубокого зелёного цвета, кожаный пояс.", sizes:["XS","S","M","L"]},
-  {id:"butter", name:"Водолазка «Масло»", price:5900, crop:["emerald",50,33,5.0], desc:"Тонкий кашемир сливочно-жёлтого оттенка, плотное горло.", sizes:["XS","S","M","L"]},
-  {id:"buttpants", name:"Брюки «Масло»", price:8900, crop:["emerald",50,80,3.2], desc:"Широкие брюки в тон водолазке, высокая посадка, стрелки.", sizes:["XS","S","M","L"]},
-  {id:"rosecoat", name:"Пальто «Роза»", price:23900, crop:["rose",50,50,2.0], desc:"Пудрово-розовое пальто из шерсти, длина макси, накладные карманы.", sizes:["XS","S","M","L"]},
-  {id:"roseskirt", name:"Юбка-миди «Роза»", price:8400, crop:["rose",50,62,3.6], desc:"Юбка-карандаш с запахом и разрезом, в тон пальто.", sizes:["XS","S","M","L"]},
-  {id:"emturtle", name:"Водолазка «Изумруд»", price:5900, crop:["rose",50,32,5.0], desc:"Мериносовая шерсть, изумрудный цвет, облегающий силуэт.", sizes:["XS","S","M","L"]},
-  {id:"creamcoat", name:"Пальто «Крем»", price:22900, crop:["shopping",50,45,2.2], desc:"Мягкий букле кремового цвета, свободный крой, носится нараспашку.", sizes:["XS","S","M","L"]},
-  {id:"mini", name:"Мини-юбка кожаная «Шоколад»", price:7900, crop:["shopping",50,50,4.5], desc:"Гладкая кожа, запах, высокая талия.", sizes:["XS","S","M","L"]},
-  {id:"leather", name:"Кожаный блейзер «Шоколад»", price:24900, crop:["budapest",48,42,2.1], desc:"Мягкая кожа, свободный крой, двубортная застёжка.", sizes:["XS","S","M","L"]},
-  {id:"cobalt", name:"Джемпер «Кобальт»", price:7900, crop:["budapest",49,34,3.6], desc:"Тонкая шерсть мериноса в рубчик, насыщенный синий.", sizes:["XS","S","M","L"]},
-  {id:"choco", name:"Брюки широкие «Шоколад»", price:8900, crop:["budapest",48,72,2.0], desc:"Высокая посадка, стрелки, длина в пол.", sizes:["XS","S","M","L"]},
-  {id:"navy", name:"Блейзер «Нэви»", price:15900, crop:["navy",48,38,1.9], desc:"Тёмно-синий оверсайз-блейзер из шерсти, широкие лацканы.", sizes:["XS","S","M","L"]},
-  {id:"cream", name:"Джемпер «Сливки»", price:7400, crop:["navy",49,30,3.8], desc:"Кашемир с шерстью, круглый вырез, мягкий меланж.", sizes:["XS","S","M","L"]},
-  {id:"puffer", name:"Пуховик «Бордо»", price:21900, crop:["burgundy",50,45,1.6], desc:"Длинный лаковый пуховик со стойкой, тёплый до −20°.", sizes:["S","M","L"]},
-  {id:"camel", name:"Брюки «Кэмел»", price:8400, crop:["burgundy",55,75,2.4], desc:"Широкие брюки со складками, плотная шерстяная ткань.", sizes:["XS","S","M","L"]},
-  {id:"trench", name:"Тренч «Песок»", price:18900, crop:["trench",50,42,1.6], desc:"Классический двубортный тренч длиной макси, пояс и погоны.", sizes:["XS","S","M","L"]},
-  {id:"vest", name:"Жилет с косами", price:6900, crop:["trench",50,34,3.6], desc:"Объёмная вязка, V-образный вырез, носится поверх рубашки.", sizes:["S/M","L/XL"]},
-  {id:"boots", name:"Сапоги «Айвори»", price:14900, crop:["trench",50,86,2.6], desc:"Гладкая кожа, острый мыс, каблук 9 см, высота до колена.", sizes:["36","37","38","39","40"]}
-];
-const byId = Object.fromEntries(PRODUCTS.map(p => [p.id, p]));
-const cropStyle = ([k,x,y,z]) => `--img:url(${IMG[k]});--x:${x}%;--y:${y}%;--z:${z}`;
-const chosen = {};
-$("#rail").innerHTML = PRODUCTS.map(p => {
-  chosen[p.id] = p.sizes[Math.min(1, p.sizes.length-1)];
-  return `<article class="card">
-    <div class="crop" style="${cropStyle(p.crop)}" role="img" aria-label="${p.name}"></div>
-    <div class="info">
-      <h3>${p.name}</h3><span class="price">${rub(p.price)}</span>
-      <p class="desc">${p.desc}</p>
-      <div class="sizes" role="group" aria-label="Размер">${p.sizes.map(s => `<button data-p="${p.id}" data-s="${s}" aria-pressed="${s===chosen[p.id]}">${s}</button>`).join("")}</div>
-      <button class="add" data-add="${p.id}">В корзину +</button>
-    </div></article>`;
-}).join("");
-$("#rail").addEventListener("click", e => {
-  const b = e.target.closest("button"); if (!b) return;
-  if (b.dataset.s){ chosen[b.dataset.p] = b.dataset.s; b.parentElement.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); }
-  if (b.dataset.add){ addToCart(b.dataset.add, chosen[b.dataset.add]); toast("Добавлено: " + byId[b.dataset.add].name); }
-});
+/* ---------- items: crop [img, x%, y%, zoom] + names in LANGS order ---------- */
+const IMG = {lace:"assets/lace.jpg", navy:"assets/navy.jpg", burgundy:"assets/burgundy.jpg", trench:"assets/trench.jpg", budapest:"assets/budapest.jpg", olive:"assets/olive.jpg", shopping:"assets/shopping.jpg", rose:"assets/rose.jpg", emerald:"assets/emerald.jpg", golden:"assets/golden.jpg", check:"assets/check.jpg", taupe:"assets/taupe.jpg", teddy:"assets/teddy.jpg"};
+const ITEMS = {
+  laceblouse:[["golden",50,22,4.0],"Белая кружевная блуза","Biała koronkowa bluzka","White lace blouse","Weiße Spitzenbluse","Біла мереживна блуза","Blouse en dentelle blanche","Blusa de encaje blanco","Camicetta in pizzo bianco"],
+  shorts2:[["golden",50,41,5.0],"Чёрные кожаные шорты с поясом","Czarne skórzane szorty z paskiem","Black leather shorts with belt","Schwarze Ledershorts mit Gürtel","Чорні шкіряні шорти з поясом","Short en cuir noir ceinturé","Shorts de piel negros con cinturón","Shorts in pelle nera con cintura"],
+  laceboots:[["golden",50,76,3.6],"Сапоги на шнуровке","Kozaki sznurowane","Lace-up knee boots","Schnürstiefel","Чоботи на шнурівці","Bottes à lacets","Botas con cordones","Stivali stringati"],
+  blackbag:[["golden",64,60,5.0],"Чёрная сумка-тоут","Czarna torba tote","Black tote bag","Schwarze Tote Bag","Чорна сумка-тоут","Cabas noir","Bolso tote negro","Borsa tote nera"],
+  checkblazer:[["check",50,38,3.6],"Клетчатый блейзер с поясом","Marynarka w kratę z paskiem","Belted check blazer","Karierter Blazer mit Gürtel","Картатий блейзер з поясом","Blazer à carreaux ceinturé","Blazer de cuadros con cinturón","Blazer a quadri con cintura"],
+  brownturtle:[["check",50,29,6.0],"Шоколадная водолазка","Czekoladowy golf","Chocolate turtleneck","Schokobrauner Rollkragenpullover","Шоколадна водолазка","Col roulé chocolat","Jersey de cuello alto chocolate","Dolcevita cioccolato"],
+  kneeboots:[["check",50,72,4.0],"Коричневые замшевые сапоги","Brązowe zamszowe kozaki","Brown suede knee boots","Braune Wildlederstiefel","Коричневі замшеві чоботи","Bottes en daim marron","Botas de ante marrones","Stivali in camoscio marroni"],
+  glasses:[["check",50,20,7.0],"Солнцезащитные очки","Okulary przeciwsłoneczne","Sunglasses","Sonnenbrille","Сонцезахисні окуляри","Lunettes de soleil","Gafas de sol","Occhiali da sole"],
+  taupecoat:[["taupe",50,40,1.6],"Пальто цвета тауп","Płaszcz w kolorze taupe","Taupe coat","Mantel in Taupe","Пальто кольору тауп","Manteau taupe","Abrigo color topo","Cappotto tortora"],
+  scarf:[["taupe",40,24,3.2],"Клетчатый шарф с бахромой","Szal w kratę z frędzlami","Fringed check scarf","Karierter Schal mit Fransen","Картатий шарф з бахромою","Écharpe à carreaux frangée","Bufanda de cuadros con flecos","Sciarpa a quadri con frange"],
+  cardigan:[["taupe",50,26,4.0],"Серый вязаный кардиган","Szary dzianinowy kardigan","Grey knit cardigan","Grauer Strickcardigan","Сірий в'язаний кардиган","Cardigan gris en maille","Cárdigan gris de punto","Cardigan grigio in maglia"],
+  leatherskirt:[["taupe",50,46,4.5],"Кожаная мини-юбка","Skórzana spódnica mini","Leather mini skirt","Leder-Minirock","Шкіряна міні-спідниця","Mini-jupe en cuir","Minifalda de piel","Minigonna in pelle"],
+  brownotk:[["taupe",50,80,2.8],"Коричневые кожаные ботфорты","Brązowe skórzane kozaki za kolano","Brown leather over-the-knee boots","Braune Overknee-Stiefel aus Leder","Коричневі шкіряні ботфорти","Cuissardes en cuir marron","Botas mosqueteras de piel marrones","Stivali sopra il ginocchio in pelle marrone"],
+  teddy:[["teddy",50,42,2.0],"Кремовое пальто-тедди","Kremowy płaszcz teddy","Cream teddy coat","Cremefarbener Teddymantel","Кремове пальто-теді","Manteau teddy crème","Abrigo teddy crema","Cappotto teddy crema"],
+  greyturtle:[["teddy",50,28,5.0],"Серая водолазка","Szary golf","Grey turtleneck","Grauer Rollkragenpullover","Сіра водолазка","Col roulé gris","Jersey de cuello alto gris","Dolcevita grigio"],
+  greyskirt:[["teddy",50,44,5.0],"Серая мини-юбка","Szara spódnica mini","Grey mini skirt","Grauer Minirock","Сіра міні-спідниця","Mini-jupe grise","Minifalda gris","Minigonna grigia"],
+  greyotk:[["teddy",50,80,3.0],"Серые замшевые ботфорты","Szare zamszowe kozaki za kolano","Grey suede over-the-knee boots","Graue Wildleder-Overknees","Сірі замшеві ботфорти","Cuissardes en daim gris","Botas mosqueteras de ante gris","Stivali sopra il ginocchio in camoscio grigio"],
+  emcoat:[["emerald",50,55,2.0],"Изумрудное шерстяное пальто","Szmaragdowy wełniany płaszcz","Emerald wool coat","Smaragdgrüner Wollmantel","Смарагдове вовняне пальто","Manteau en laine émeraude","Abrigo de lana esmeralda","Cappotto in lana smeraldo"],
+  butterturtle:[["emerald",50,33,5.0],"Водолазка сливочно-жёлтая","Golf w kolorze masła","Butter-yellow turtleneck","Rollkragenpullover in Buttergelb","Водолазка вершково-жовта","Col roulé jaune beurre","Jersey de cuello alto amarillo mantequilla","Dolcevita giallo burro"],
+  butterpants:[["emerald",50,80,3.2],"Широкие брюки сливочно-жёлтые","Szerokie spodnie w kolorze masła","Butter-yellow wide-leg trousers","Weite Hose in Buttergelb","Широкі штани вершково-жовті","Pantalon large jaune beurre","Pantalón ancho amarillo mantequilla","Pantaloni ampi giallo burro"],
+  fur:[["olive",64,36,2.0],"Оливковая шуба из искусственного меха","Oliwkowe futro ze sztucznego włosia","Olive faux-fur coat","Olivgrüner Kunstpelzmantel","Оливкова шуба зі штучного хутра","Manteau en fausse fourrure olive","Abrigo de pelo sintético oliva","Pelliccia ecologica verde oliva"],
+  bow:[["olive",52,22,3.2],"Пудровая атласная блуза с бантом","Pudrowa satynowa bluzka z kokardą","Powder-pink satin bow blouse","Puderrosa Satinbluse mit Schleife","Пудрова атласна блуза з бантом","Blouse en satin rose poudré à nœud","Blusa de satén rosa empolvado con lazo","Camicetta in raso rosa cipria con fiocco"],
+  shorts:[["olive",55,44,3.6],"Оливковые шорты с высокой посадкой","Oliwkowe szorty z wysokim stanem","Olive high-waisted shorts","Olivgrüne Shorts mit hoher Taille","Оливкові шорти з високою посадкою","Short taille haute olive","Shorts de tiro alto oliva","Shorts a vita alta verde oliva"],
+  otk:[["olive",56,88,3.0],"Оливковые ботфорты","Oliwkowe kozaki za kolano","Olive over-the-knee boots","Olivgrüne Overknee-Stiefel","Оливкові ботфорти","Cuissardes olive","Botas mosqueteras oliva","Stivali sopra il ginocchio verde oliva"],
+  rosecoat:[["rose",50,50,2.0],"Пудрово-розовое пальто макси","Pudroworóżowy płaszcz maxi","Rose-pink maxi coat","Rosafarbener Maximantel","Пудрово-рожеве пальто максі","Manteau long rose poudré","Abrigo largo rosa empolvado","Cappotto lungo rosa cipria"],
+  roseskirt:[["rose",50,62,3.6],"Розовая юбка-миди с запахом","Różowa spódnica midi na zakładkę","Rose-pink wrap midi skirt","Rosa Midi-Wickelrock","Рожева спідниця-міді на запах","Jupe midi portefeuille rose","Falda midi cruzada rosa","Gonna midi a portafoglio rosa"],
+  emturtle:[["rose",50,32,5.0],"Изумрудная водолазка","Szmaragdowy golf","Emerald turtleneck","Smaragdgrüner Rollkragenpullover","Смарагдова водолазка","Col roulé émeraude","Jersey de cuello alto esmeralda","Dolcevita smeraldo"],
+  greenboots:[["rose",50,92,3.6],"Изумрудные сапоги","Szmaragdowe kozaki","Emerald knee boots","Smaragdgrüne Stiefel","Смарагдові чоботи","Bottes émeraude","Botas esmeralda","Stivali smeraldo"],
+  creamcoat:[["shopping",50,45,2.2],"Кремовое пальто","Kremowy płaszcz","Cream coat","Cremefarbener Mantel","Кремове пальто","Manteau crème","Abrigo color crema","Cappotto color crema"],
+  bandeau:[["shopping",50,38,5.0],"Кремовый топ-бандо","Kremowy top bandeau","Cream bandeau top","Cremefarbenes Bandeau-Top","Кремовий топ-бандо","Top bandeau crème","Top bandeau crema","Top a fascia crema"],
+  mini:[["shopping",50,50,4.5],"Кожаная мини-юбка цвета шоколада","Czekoladowa skórzana spódnica mini","Chocolate leather mini skirt","Schokobrauner Leder-Minirock","Шкіряна міні-спідниця кольору шоколаду","Mini-jupe en cuir chocolat","Minifalda de piel chocolate","Minigonna in pelle cioccolato"],
+  brownboots:[["shopping",50,84,3.6],"Коричневые сапоги","Brązowe kozaki","Brown knee boots","Braune Stiefel","Коричневі чоботи","Bottes marron","Botas marrones","Stivali marroni"],
+  blouse:[["lace",50,24,2.6],"Чёрная кружевная блуза","Czarna koronkowa bluzka","Black lace blouse","Schwarze Spitzenbluse","Чорна мереживна блуза","Blouse en dentelle noire","Blusa de encaje negro","Camicetta in pizzo nero"],
+  skirt:[["lace",50,78,2.1],"Кружевная юбка-миди айвори","Koronkowa spódnica midi ecru","Ivory lace midi skirt","Elfenbeinfarbener Spitzen-Midirock","Мереживна спідниця-міді айворі","Jupe midi en dentelle ivoire","Falda midi de encaje marfil","Gonna midi in pizzo avorio"],
+  corset:[["lace",50,36,4.2],"Кожаный пояс-корсет","Skórzany pas gorsetowy","Leather corset belt","Korsettgürtel aus Leder","Шкіряний пояс-корсет","Ceinture corset en cuir","Cinturón corsé de piel","Cintura corsetto in pelle"],
+  gloves:[["lace",30,52,3.6],"Длинные кожаные перчатки","Długie skórzane rękawiczki","Long leather gloves","Lange Lederhandschuhe","Довгі шкіряні рукавички","Longs gants en cuir","Guantes largos de piel","Guanti lunghi in pelle"],
+  pumps:[["lace",50,96,3.6],"Чёрные лодочки","Czarne szpilki","Black pumps","Schwarze Pumps","Чорні човники","Escarpins noirs","Zapatos de salón negros","Décolleté neri"],
+  leather:[["budapest",48,42,2.1],"Кожаный блейзер цвета шоколада","Czekoladowa skórzana marynarka","Chocolate leather blazer","Schokobrauner Lederblazer","Шкіряний блейзер кольору шоколаду","Blazer en cuir chocolat","Blazer de piel chocolate","Blazer in pelle cioccolato"],
+  cobalt:[["budapest",49,34,3.6],"Кобальтовый джемпер","Kobaltowy sweter","Cobalt-blue jumper","Kobaltblauer Pullover","Кобальтовий джемпер","Pull bleu cobalt","Jersey azul cobalto","Maglione blu cobalto"],
+  choco:[["budapest",48,72,2.0],"Широкие брюки цвета шоколада","Szerokie czekoladowe spodnie","Chocolate wide-leg trousers","Weite Hose in Schokobraun","Широкі штани кольору шоколаду","Pantalon large chocolat","Pantalón ancho chocolate","Pantaloni ampi cioccolato"],
+  navy:[["navy",48,38,1.9],"Тёмно-синий блейзер","Granatowa marynarka","Navy blazer","Marineblauer Blazer","Темно-синій блейзер","Blazer bleu marine","Blazer azul marino","Blazer blu navy"],
+  cream:[["navy",49,30,3.8],"Кремовый джемпер","Kremowy sweter","Cream jumper","Cremefarbener Pullover","Кремовий джемпер","Pull crème","Jersey crema","Maglione crema"],
+  leggings:[["navy",50,70,2.6],"Тёмно-синие леггинсы","Granatowe legginsy","Navy leggings","Marineblaue Leggings","Темно-сині легінси","Legging bleu marine","Leggings azul marino","Leggings blu navy"],
+  sneakers:[["navy",47,96,3.4],"Бежевые кроссовки","Beżowe sneakersy","Beige trainers","Beige Sneaker","Бежеві кросівки","Baskets beiges","Zapatillas beige","Sneakers beige"],
+  puffer:[["burgundy",50,45,1.6],"Бордовый пуховик макси","Bordowa kurtka puchowa maxi","Burgundy long puffer coat","Langer Daunenmantel in Bordeaux","Бордовий пуховик максі","Doudoune longue bordeaux","Plumífero largo burdeos","Piumino lungo bordeaux"],
+  camelturtle:[["burgundy",52,28,3.6],"Водолазка цвета кэмел","Golf w kolorze camel","Camel turtleneck","Rollkragenpullover in Camel","Водолазка кольору кемел","Col roulé camel","Jersey de cuello alto camel","Dolcevita cammello"],
+  camel:[["burgundy",55,75,2.4],"Широкие брюки цвета кэмел","Szerokie spodnie camel","Camel wide-leg trousers","Weite Hose in Camel","Широкі штани кольору кемел","Pantalon large camel","Pantalón ancho camel","Pantaloni ampi cammello"],
+  trench:[["trench",50,42,1.6],"Песочный тренч","Piaskowy trencz","Sand trench coat","Sandfarbener Trenchcoat","Пісочний тренч","Trench sable","Gabardina color arena","Trench color sabbia"],
+  vest:[["trench",50,34,3.6],"Вязаный жилет с косами","Kamizelka w warkocze","Cable-knit vest","Zopfstrick-Pullunder","В'язаний жилет з косами","Gilet en maille torsadée","Chaleco de punto trenzado","Gilet in maglia a trecce"],
+  shirt:[["trench",48,47,4.0],"Белая рубашка","Biała koszula","White shirt","Weißes Hemd","Біла сорочка","Chemise blanche","Camisa blanca","Camicia bianca"],
+  boots:[["trench",50,86,2.6],"Сапоги цвета айвори","Kozaki w kolorze ecru","Ivory knee boots","Elfenbeinfarbene Stiefel","Чоботи кольору айворі","Bottes ivoire","Botas marfil","Stivali avorio"]
+};
 
-/* ---------- lookbook ---------- */
+/* ---------- looks ---------- */
 const LOOKS = [
-  {title:"Изумруд и масло", sub:"Шерсть · кашемир · зимний город", video:"assets/emerald.mp4", poster:"assets/emerald.jpg", items:["emcoat","butter","buttpants"]},
-  {title:"Олива и пудра", sub:"Мех · атлас · ботфорты", video:"assets/olive-walk.mp4", poster:"assets/olive-walk.jpg", items:["fur","bow","shorts","otk"]},
-  {title:"Розовый и изумруд", sub:"Пальто в тон · контрастный верх", video:"assets/rose.mp4", poster:"assets/rose.jpg", items:["rosecoat","roseskirt","emturtle"]},
-  {title:"Праздничный шопинг", sub:"Крем · шоколад · кожа", video:"assets/shopping.mp4", poster:"assets/shopping.jpg", items:["creamcoat","mini"]},
-  {title:"Кружево и кожа", sub:"Чёрное кружево · айвори · корсет", video:"assets/lace-arcade.mp4", poster:"assets/lace-arcade.jpg", items:["blouse","skirt","corset","gloves"]},
-  {title:"Осень в Будапеште", sub:"Шоколад · кобальт · кожа", video:"assets/budapest.mp4", poster:"assets/budapest.jpg", items:["leather","cobalt","choco"]},
-  {title:"Нэви на каждый день", sub:"Блейзер · кашемир · кроссовки", img:"assets/navy.jpg", items:["navy","cream"]},
-  {title:"Бордо и кэмел", sub:"Тепло · элегантно · вне времени", img:"assets/burgundy.jpg", items:["puffer","camel"]},
-  {title:"Парижский тренч", sub:"Песок · косы · айвори", img:"assets/trench.jpg", items:["trench","vest","boots"]}
+  {id:"golden", video:"assets/golden.mp4", poster:"assets/golden.jpg", items:["laceblouse","shorts2","laceboots","blackbag"],
+   t:["Золотой час","Złota godzina","Golden Hour","Goldene Stunde","Золота година","Heure dorée","Hora dorada","Ora d'oro"],
+   s:["Белое кружево и чёрная кожа","Biała koronka i czarna skóra","White lace and black leather","Weiße Spitze und schwarzes Leder","Біле мереживо й чорна шкіра","Dentelle blanche et cuir noir","Encaje blanco y piel negra","Pizzo bianco e pelle nera"]},
+  {id:"check", video:"assets/check.mp4", poster:"assets/check.jpg", items:["checkblazer","brownturtle","kneeboots","glasses"],
+   t:["Клетка и шоколад","Krata i czekolada","Check & Chocolate","Karo & Schoko","Клітинка і шоколад","Carreaux & chocolat","Cuadros y chocolate","Quadri e cioccolato"],
+   s:["Блейзер-платье, замша и очки","Marynarka-sukienka, zamsz i okulary","Blazer dress, suede and sunglasses","Blazerkleid, Wildleder und Sonnenbrille","Блейзер-сукня, замша й окуляри","Robe blazer, daim et lunettes","Vestido blazer, ante y gafas","Abito blazer, camoscio e occhiali"]},
+  {id:"taupe", video:"assets/taupe.mp4", poster:"assets/taupe.jpg", items:["taupecoat","scarf","cardigan","leatherskirt","brownotk"],
+   t:["Тауп и шарф","Taupe i szal","Taupe & Scarf","Taupe & Schal","Тауп і шарф","Taupe & écharpe","Topo y bufanda","Tortora e sciarpa"],
+   s:["Многослойность в тёплых нейтральных","Warstwy w ciepłych neutralach","Layers in warm neutrals","Lagen in warmen Neutraltönen","Багатошаровість у теплих нейтральних","Superpositions en neutres chauds","Capas en neutros cálidos","Strati in neutri caldi"]},
+  {id:"teddy", video:"assets/teddy.mp4", poster:"assets/teddy.jpg", items:["teddy","greyturtle","greyskirt","greyotk"],
+   t:["Тедди и серый","Teddy i szarość","Teddy & Grey","Teddy & Grau","Теді і сірий","Teddy & gris","Teddy y gris","Teddy e grigio"],
+   s:["Уютный мех и монохром","Przytulne futerko i monochrom","Cosy fleece and monochrome","Kuscheliger Teddy und Monochrom","Затишне хутро й монохром","Fourrure douce et monochrome","Pelo acogedor y monocromo","Pelliccia morbida e monocromo"]},
+  {id:"emerald", video:"assets/emerald.mp4", poster:"assets/emerald.jpg", items:["emcoat","butterturtle","butterpants"],
+   t:["Изумруд и масло","Szmaragd i masło","Emerald & Butter","Smaragd & Butter","Смарагд і масло","Émeraude & beurre","Esmeralda y mantequilla","Smeraldo e burro"],
+   s:["Шерсть, кашемир и зимний город","Wełna, kaszmir i zimowe miasto","Wool, cashmere and a winter city","Wolle, Kaschmir und Winterstadt","Вовна, кашемір і зимове місто","Laine, cachemire et ville d'hiver","Lana, cachemir y ciudad en invierno","Lana, cashmere e città d'inverno"]},
+  {id:"olive", video:"assets/olive-walk.mp4", poster:"assets/olive-walk.jpg", items:["fur","bow","shorts","otk"],
+   t:["Олива и пудра","Oliwka i puder","Olive & Powder","Oliv & Puder","Олива і пудра","Olive & poudre","Oliva y polvo","Oliva e cipria"],
+   s:["Мех, атлас и ботфорты","Futro, satyna i kozaki za kolano","Fur, satin and tall boots","Pelz, Satin und Overknees","Хутро, атлас і ботфорти","Fourrure, satin et cuissardes","Pelo, satén y botas altas","Pelliccia, raso e stivali alti"]},
+  {id:"rose", video:"assets/rose.mp4", poster:"assets/rose.jpg", items:["rosecoat","roseskirt","emturtle","greenboots"],
+   t:["Розовый и изумруд","Róż i szmaragd","Rose & Emerald","Rosa & Smaragd","Рожевий і смарагд","Rose & émeraude","Rosa y esmeralda","Rosa e smeraldo"],
+   s:["Пальто в тон и контрастный верх","Płaszcz w tonie i kontrastowa góra","Tonal coat, contrast top","Ton-in-Ton-Mantel, Kontrast-Oberteil","Пальто в тон і контрастний верх","Manteau ton sur ton, haut contrasté","Abrigo a tono y top en contraste","Cappotto tono su tono, top a contrasto"]},
+  {id:"shopping", video:"assets/shopping.mp4", poster:"assets/shopping.jpg", items:["creamcoat","bandeau","mini","brownboots"],
+   t:["Праздничный шопинг","Świąteczne zakupy","Holiday Shopping","Weihnachtsshopping","Святковий шопінг","Shopping des fêtes","Compras navideñas","Shopping natalizio"],
+   s:["Крем, шоколад и кожа","Krem, czekolada i skóra","Cream, chocolate and leather","Creme, Schoko und Leder","Крем, шоколад і шкіра","Crème, chocolat et cuir","Crema, chocolate y piel","Crema, cioccolato e pelle"]},
+  {id:"lace", video:"assets/lace-arcade.mp4", poster:"assets/lace-arcade.jpg", items:["blouse","skirt","corset","gloves","pumps"],
+   t:["Кружево и кожа","Koronka i skóra","Lace & Leather","Spitze & Leder","Мереживо і шкіра","Dentelle & cuir","Encaje y piel","Pizzo e pelle"],
+   s:["Чёрное кружево, айвори и корсет","Czarna koronka, ecru i gorset","Black lace, ivory and a corset belt","Schwarze Spitze, Elfenbein und Korsett","Чорне мереживо, айворі й корсет","Dentelle noire, ivoire et corset","Encaje negro, marfil y corsé","Pizzo nero, avorio e corsetto"]},
+  {id:"budapest", video:"assets/budapest.mp4", poster:"assets/budapest.jpg", items:["leather","cobalt","choco"],
+   t:["Осень в Будапеште","Jesień w Budapeszcie","Autumn in Budapest","Herbst in Budapest","Осінь у Будапешті","Automne à Budapest","Otoño en Budapest","Autunno a Budapest"],
+   s:["Шоколад, кобальт и кожа","Czekolada, kobalt i skóra","Chocolate, cobalt and leather","Schoko, Kobalt und Leder","Шоколад, кобальт і шкіра","Chocolat, cobalt et cuir","Chocolate, cobalto y piel","Cioccolato, cobalto e pelle"]},
+  {id:"navy", img:"assets/navy.jpg", items:["navy","cream","leggings","sneakers"],
+   t:["Нэви на каждый день","Granat na co dzień","Everyday Navy","Navy für jeden Tag","Неві на щодень","Marine au quotidien","Azul marino diario","Navy di tutti i giorni"],
+   s:["Блейзер, кашемир и кроссовки","Marynarka, kaszmir i sneakersy","Blazer, cashmere and trainers","Blazer, Kaschmir und Sneaker","Блейзер, кашемір і кросівки","Blazer, cachemire et baskets","Blazer, cachemir y zapatillas","Blazer, cashmere e sneakers"]},
+  {id:"burgundy", img:"assets/burgundy.jpg", items:["puffer","camelturtle","camel"],
+   t:["Бордо и кэмел","Bordo i camel","Burgundy & Camel","Bordeaux & Camel","Бордо і кемел","Bordeaux & camel","Burdeos y camel","Bordeaux e cammello"],
+   s:["Тепло, элегантно, вне времени","Ciepło, elegancko, ponadczasowo","Warm, elegant, timeless","Warm, elegant, zeitlos","Тепло, елегантно, поза часом","Chaud, élégant, intemporel","Cálido, elegante, atemporal","Caldo, elegante, senza tempo"]},
+  {id:"trench", img:"assets/trench.jpg", items:["trench","vest","shirt","boots"],
+   t:["Парижский тренч","Paryski trencz","Parisian Trench","Pariser Trench","Паризький тренч","Trench parisien","Gabardina parisina","Trench parigino"],
+   s:["Песок, косы и айвори","Piasek, warkocze i ecru","Sand, cable knit and ivory","Sand, Zopfstrick und Elfenbein","Пісок, коси й айворі","Sable, torsades et ivoire","Arena, ochos y marfil","Sabbia, trecce e avorio"]}
 ];
-$("#looks").innerHTML = LOOKS.map((L, i) => `<div class="look" data-i="${i}">${L.video
-  ? `<video src="${L.video}" poster="${L.poster}" muted loop playsinline preload="metadata" aria-label="${L.title}"></video>`
-  : `<img src="${L.img}" alt="${L.title}" loading="lazy">`}</div>`).join("");
+
+/* ---------- language ---------- */
+let lang = "ru";
+let savedLang = null;
+try { savedLang = localStorage.getItem("pai-lang"); } catch(e) {}
+if (LANGS.includes(savedLang)) lang = savedLang;
+else for (const l of (navigator.languages || [navigator.language || ""])){ const c = (l || "").slice(0,2).toLowerCase(); if (LANGS.includes(c)){ lang = c; break; } }
+const L = () => LANGS.indexOf(lang);
+const t = k => UI[k][L()];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+let cur = 0, auto, photoUrl = null, resultUrl = null, busy = false, msgKey = null;
+
+function applyLang(){
+  document.documentElement.lang = lang;
+  $("#lang").value = lang;
+  document.querySelectorAll("[data-t]").forEach(el => { el.textContent = t(el.dataset.t); });
+  const words = UI.marquee[L()];
+  $("#mq").innerHTML = [...words, ...words, ...words, ...words].map(w => `<span>${esc(w)}</span>`).join("");
+  renderPicker(); renderDetails(); renderLookSlot();
+  if (!resultUrl && !busy) renderResEmpty();
+  if (msgKey) $("#msg").textContent = t(msgKey);
+}
+$("#lang").addEventListener("change", e => { lang = e.target.value; try { localStorage.setItem("pai-lang", lang); } catch(err) {} applyLang(); });
+
+/* ---------- lookbook stage ---------- */
+const cropStyle = ([k,x,y,z]) => `--img:url(${IMG[k]});--x:${x}%;--y:${y}%;--z:${z}`;
+$("#looksBox").innerHTML = LOOKS.map((lk, i) => `<div class="look" data-i="${i}">${lk.video
+  ? `<video src="${lk.video}" poster="${lk.poster}" muted loop playsinline preload="metadata"></video>`
+  : `<img src="${lk.img}" alt="" loading="lazy">`}</div>`).join("");
 $("#dots").innerHTML = LOOKS.map(() => "<i></i>").join("");
 const looks = [...document.querySelectorAll(".look")], dots = [...document.querySelectorAll("#dots i")];
-let cur = 0, auto;
+let stageOnScreen = false;
+
+function renderDetails(){
+  const lk = LOOKS[cur];
+  $("#lookTitle").textContent = lk.t[L()];
+  $("#lookSub").textContent = lk.s[L()];
+  $("#items").innerHTML = lk.items.map((id, i) => { const it = ITEMS[id]; const nm = esc(it[1 + L()]); return `<li style="animation-delay:${i*70}ms"><div class="crop" style="${cropStyle(it[0])}" role="img" aria-label="${nm}"></div><span>${nm}</span></li>`; }).join("");
+}
+function renderPicker(){
+  $("#picker").setAttribute("aria-label", t("looks_title"));
+  $("#picker").innerHTML = LOOKS.map((lk, i) => `<button data-i="${i}" aria-pressed="${i===cur}"><div class="thumb" style="background-image:url(${lk.poster || lk.img})"></div><span>${esc(lk.t[L()])}</span></button>`).join("");
+}
+function syncVideos(){
+  looks.forEach(f => { const v = f.querySelector("video"); if (!v) return;
+    if (f.dataset.pos === "0" && stageOnScreen && !reduce) v.play().catch(() => {}); else v.pause(); });
+}
 function place(){
   looks.forEach((f, i) => {
     const pos = (i - cur + LOOKS.length) % LOOKS.length;
     f.dataset.pos = pos === LOOKS.length - 1 ? 4 : Math.min(pos, 3);
-    const v = f.querySelector("video");
-    if (v){ if (pos === 0 && !reduce){ v.play().catch(() => {}); } else if (pos > 1){ v.pause(); } }
+    f.setAttribute("aria-label", LOOKS[i].t[L()]);
   });
+  syncVideos();
   dots.forEach((d, i) => { d.classList.remove("on"); if (i === cur){ void d.offsetWidth; d.classList.add("on"); } });
-  const L = LOOKS[cur];
-  $("#lookNum").textContent = "Образ " + String(cur + 1).padStart(2, "0");
-  $("#lookTitle").textContent = L.title;
-  $("#lookSub").textContent = L.sub;
-  const sum = L.items.reduce((a, id) => a + byId[id].price, 0);
-  $("#lookItems").textContent = L.items.map(id => byId[id].name.replace(/[«»]/g, "")).join(" · ") + " — " + rub(sum);
+  $("#lookNum").textContent = String(cur + 1).padStart(2, "0");
+  $("#picker").querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", +b.dataset.i === cur));
+  renderDetails(); renderLookSlot();
 }
-function go(d){ cur = (cur + d + LOOKS.length) % LOOKS.length; place(); }
-function restart(){ clearInterval(auto); if (!reduce) auto = setInterval(() => go(1), 6000); }
-$("#next").onclick = () => { go(1); restart(); };
-$("#prev").onclick = () => { go(-1); restart(); };
-looks.forEach(f => f.addEventListener("click", () => { const p = +f.dataset.pos; if (p === 1 || p === 2){ go(p); restart(); } }));
-$("#stage").addEventListener("mouseenter", () => clearInterval(auto));
+function select(i){ cur = (i + LOOKS.length) % LOOKS.length; place(); }
+function restart(){ clearInterval(auto); $("#stage").classList.toggle("paused", reduce); if (!reduce) auto = setInterval(() => select(cur + 1), 6000); }
+function hold(){ clearInterval(auto); $("#stage").classList.add("paused"); }
+$("#next").onclick = () => { select(cur + 1); restart(); };
+$("#prev").onclick = () => { select(cur - 1); restart(); };
+looks.forEach(f => f.addEventListener("click", () => { const p = +f.dataset.pos; if (p === 1 || p === 2){ select(cur + p); restart(); } }));
+$("#picker").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; select(+b.dataset.i); hold(); });
+$("#stage").addEventListener("mouseenter", hold);
 $("#stage").addEventListener("mouseleave", restart);
-place(); restart();
-$("#buyLook").onclick = () => { LOOKS[cur].items.forEach(id => addToCart(id, chosen[id])); toast(LOOKS[cur].title + " — в корзине"); };
-
-/* ---------- marquee + strip ---------- */
-const words = ["Коллекция осень–зима 2026", "Доставка 1–2 дня", "AI-стилист бесплатно", "Примерка перед оплатой", "Кружево · мех · кашемир", "Возврат 14 дней"];
-$("#mq").innerHTML = [...words, ...words, ...words, ...words].map(w => `<span>${w}</span>`).join("");
-const shots = [
-  ["video","assets/olive-walk.mp4","assets/olive-walk.jpg"], ["img","assets/olive.jpg"], ["video","assets/rose.mp4","assets/rose.jpg"], ["video","assets/shopping.mp4","assets/shopping.jpg"],
-  ["video","assets/lace-crowd.mp4","assets/lace-crowd.jpg"], ["img","assets/navy.jpg"], ["video","assets/budapest.mp4","assets/budapest.jpg"],
-  ["img","assets/trench.jpg"], ["video","assets/lace-walk.mp4","assets/lace-walk.jpg"], ["img","assets/burgundy.jpg"], ["img","assets/lace.jpg"], ["video","assets/lace-arcade.mp4","assets/lace-arcade.jpg"]
-];
-const shotHtml = shots.map(s => `<div class="frame">${s[0]==="video" ? `<video src="${s[1]}" poster="${s[2]}" muted loop playsinline preload="none"></video>` : `<img src="${s[1]}" alt="" loading="lazy">`}</div>`).join("");
-$("#strip").innerHTML = shotHtml + shotHtml;
+$("#tryThis").onclick = () => { hold(); $("#try").scrollIntoView({behavior: reduce ? "auto" : "smooth"}); };
 
 /* play videos only while on screen */
 if (!reduce){
-  const io = new IntersectionObserver(es => es.forEach(e => {
-    const v = e.target; if (v.closest(".look")) return;
-    e.isIntersecting ? v.play().catch(() => {}) : v.pause();
-  }), {threshold:.15});
-  document.querySelectorAll("video").forEach(v => io.observe(v));
+  new IntersectionObserver(es => { stageOnScreen = es[0].isIntersecting; syncVideos(); }, {threshold:.15}).observe($("#stage"));
+  const io = new IntersectionObserver(es => es.forEach(e => { e.isIntersecting ? e.target.play().catch(() => {}) : e.target.pause(); }), {threshold:.15});
+  document.querySelectorAll(".hero video").forEach(v => io.observe(v));
+  window.__pai_io = io;
 } else document.querySelectorAll("video").forEach(v => { v.removeAttribute("autoplay"); v.pause(); });
 
-/* ---------- AI stylist demo ---------- */
-const OCC = {office:"Офис", date:"Свидание", walk:"Прогулка", event:"Выход в свет", holiday:"Новогодний вечер"};
-const WEA = {mild:"Солнце +16°", rain:"Дождь +10°", cold:"Мороз −8°"};
-const BASE = {
-  office:{top:"Джемпер «Сливки»", bottom:"Брюки широкие «Шоколад»", acc:"Кожаная сумка с ручкой и золотые серьги-кольца", img:"navy"},
-  date:{top:"Блуза «Шантильи»", bottom:"Юбка-миди «Айвори»", acc:"Пояс-корсет и перчатки «Опера»", img:"lace"},
-  walk:{top:"Джемпер «Кобальт»", bottom:"Брюки широкие «Шоколад»", acc:"Синяя сумка-хобо и кофе с собой", img:"budapest"},
-  holiday:{top:"Блуза «Пудра» с бантом", bottom:"Шорты «Олива» и плотные колготки", acc:"Ботфорты «Олива», пудровая сумка и золотые серьги", img:"olive"},
-  event:{top:"Блуза «Шантильи» с поясом-корсетом", bottom:"Юбка-миди «Айвори»", acc:"Чёрная сумка с ручкой и лодочки", img:"lace"}
-};
-const LAYER = {mild:"Кожаный блейзер «Шоколад»", rain:"Тренч «Песок»", cold:"Пальто «Изумруд» или пуховик «Бордо»"};
-const SHOES = {mild:"Лодочки или белые кроссовки", rain:"Сапоги «Айвори» на устойчивом каблуке", cold:"Утеплённые кожаные ботинки"};
-const TIP = {
-  mild:"Шоколад и кобальт стоят напротив друг друга на цветовом круге, поэтому каждый делает другой богаче.",
-  rain:"Песочный тренч поверх светлых вещей не утяжеляет образ, а высокие сапоги защищают от брызг.",
-  cold:"Изумруд и сливочно-жёлтый — зимняя пара: тёмное пальто делает светлый костюм ещё ярче."
-};
-let occ = "walk", wea = "mild";
-const chipRow = (box, map, get, set) => {
-  box.innerHTML = Object.entries(map).map(([k, v]) => `<button class="chip" data-k="${k}" aria-pressed="${k===get()}">${v}</button>`).join("");
-  box.onclick = e => { const b = e.target.closest("button"); if (!b) return; set(b.dataset.k); box.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); renderOutfit(); };
-};
-chipRow($("#occ"), OCC, () => occ, v => occ = v);
-chipRow($("#wea"), WEA, () => wea, v => wea = v);
-function renderOutfit(){
-  const B = BASE[occ];
-  const rows = [["Верх", B.top], ["Низ", B.bottom], ["Слой", LAYER[wea]], ["Обувь", SHOES[wea]], ["Детали", B.acc]];
-  $("#resTitle").textContent = `${OCC[occ]} · ${WEA[wea]}`;
-  $("#resList").innerHTML = rows.map((r, i) => `<li style="animation-delay:${i*80}ms"><span>${r[0]}</span><span>${r[1]}</span></li>`).join("");
-  const img = occ === "holiday" ? "olive" : wea === "cold" ? "emerald" : wea === "rain" ? "trench" : B.img;
-  $("#resImg").src = IMG[img];
-  const h = [...(occ+wea)].reduce((a, ch) => a + ch.charCodeAt(0), 0);
-  $("#resScore").textContent = 84 + h % 14;
-  $("#resTip").textContent = TIP[wea];
-}
-renderOutfit();
+/* ---------- try-on studio ---------- */
+const metaApi = document.querySelector('meta[name="princess-api"]').content.trim();
+const API = metaApi || (/^https?:$/.test(location.protocol) && location.pathname.startsWith("/studio") ? location.origin + "/api/v1" : null);
 
-/* ---------- cart ---------- */
-let cart = [];
-try { cart = JSON.parse(localStorage.getItem("pai-cart-v2") || "[]").filter(l => byId[l.id]); } catch(e) { cart = []; }
-function save(){ try { localStorage.setItem("pai-cart-v2", JSON.stringify(cart)); } catch(e) {} }
-function addToCart(id, size){
-  const l = cart.find(x => x.id === id && x.size === size);
-  l ? l.qty++ : cart.push({id, size, qty:1});
-  save(); renderCart();
-  const b = $("#cartBtn"); b.classList.remove("bump"); void b.offsetWidth; b.classList.add("bump");
+function renderLookSlot(){
+  const lk = LOOKS[cur];
+  $("#lookSlot").innerHTML = (lk.video
+    ? `<video src="${lk.video}" poster="${lk.poster}" muted loop playsinline${reduce ? "" : " autoplay"}></video>`
+    : `<img class="kb" src="${lk.img}" alt="">`) + `<span class="tag">${esc(lk.t[L()])}</span>`;
 }
-function renderCart(){
-  $("#cartCount").textContent = cart.reduce((a, l) => a + l.qty, 0);
-  $("#total").textContent = rub(cart.reduce((a, l) => a + l.qty * byId[l.id].price, 0));
-  $("#lines").innerHTML = cart.length ? cart.map((l, i) => { const p = byId[l.id]; return `<div class="line">
-      <div class="crop" style="${cropStyle(p.crop)}"></div>
-      <div><div class="nm">${p.name}</div><small>Размер ${l.size} · ${rub(p.price)}</small></div>
-      <div class="qty"><button data-q="${i}" data-d="-1" aria-label="Убрать одну">−</button><span>${l.qty}</span><button data-q="${i}" data-d="1" aria-label="Добавить ещё одну">+</button></div></div>`; }).join("")
-    : `<p class="empty">Корзина пуста. Загляните в магазин или купите образ целиком.</p>`;
-  $("#note").textContent = "";
+function renderResEmpty(){
+  $("#resSlot").innerHTML = `<div class="empty-res"><svg viewBox="0 0 56 40" aria-hidden="true"><path d="M4 34 L8 6 L20 20 L28 2 L36 20 L48 6 L52 34 Z" fill="#EFC458" stroke="#EFC458" stroke-width="2" stroke-linejoin="round"/><circle cx="28" cy="26" r="3.5" fill="#8C2A1E"/></svg><span>${esc(t("result_empty"))}</span></div>`;
+  $("#resBtns").hidden = true;
 }
-$("#lines").onclick = e => { const b = e.target.closest("button[data-q]"); if (!b) return; const l = cart[b.dataset.q]; l.qty += +b.dataset.d; if (l.qty <= 0) cart.splice(b.dataset.q, 1); save(); renderCart(); };
-function openCart(o){ $("#drawer").classList.toggle("open", o); $("#scrim").classList.toggle("open", o); $("#drawer").setAttribute("aria-hidden", !o); if (o) $("#closeCart").focus(); }
-$("#cartBtn").onclick = () => openCart(true);
-$("#closeCart").onclick = $("#scrim").onclick = () => openCart(false);
-addEventListener("keydown", e => { if (e.key === "Escape") openCart(false); });
-$("#checkout").onclick = () => { $("#note").textContent = cart.length ? "Это демо-версия: оплата ещё не подключена, заказ не отправлен." : "Сначала добавьте вещи в корзину."; };
-renderCart();
+function say(key){ msgKey = key; $("#msg").textContent = key ? t(key) : ""; }
 
-let tt; function toast(m){ const t = $("#toast"); t.textContent = m; t.classList.add("show"); clearTimeout(tt); tt = setTimeout(() => t.classList.remove("show"), 1800); }
+/* read the photo and shrink it to a JPEG data URL (max 1280px) */
+function loadPhoto(file){
+  if (!file) return;
+  if (!/^image\/(jpeg|png|webp)$/.test(file.type) || file.size > 15 * 1024 * 1024){ say("err_photo"); return; }
+  const url = URL.createObjectURL(file);
+  const img = new Image();
+  img.onload = () => {
+    const k = Math.min(1, 1280 / Math.max(img.naturalWidth, img.naturalHeight));
+    const c = document.createElement("canvas");
+    c.width = Math.round(img.naturalWidth * k); c.height = Math.round(img.naturalHeight * k);
+    c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+    photoUrl = c.toDataURL("image/jpeg", 0.9);
+    URL.revokeObjectURL(url);
+    $("#photoSlot").querySelectorAll("img").forEach(n => n.remove());
+    const shown = new Image(); shown.src = photoUrl; shown.alt = ""; shown.className = "reveal";
+    $("#photoSlot").appendChild(shown);
+    $("#drop").hidden = true; $("#change").hidden = false;
+    say(null);
+  };
+  img.onerror = () => { URL.revokeObjectURL(url); say("err_photo"); };
+  img.src = url;
+}
+$("#drop").onclick = () => $("#file").click();
+$("#change").onclick = () => $("#file").click();
+$("#file").onchange = e => { loadPhoto(e.target.files[0]); e.target.value = ""; };
+const slot = $("#photoSlot");
+["dragenter","dragover"].forEach(ev => slot.addEventListener(ev, e => { e.preventDefault(); $("#drop").classList.add("over"); }));
+["dragleave","drop"].forEach(ev => slot.addEventListener(ev, e => { e.preventDefault(); $("#drop").classList.remove("over"); }));
+slot.addEventListener("drop", e => loadPhoto(e.dataTransfer.files[0]));
+
+$("#generate").onclick = async () => {
+  if (busy) return;
+  if (!photoUrl){ say("need_photo"); return; }
+  if (!API){ say("err_offline"); return; }
+  busy = true; say(null); $("#generate").disabled = true; $("#resBtns").hidden = true;
+  const lk = LOOKS[cur];
+  $("#resSlot").innerHTML = `<img src="${lk.poster || lk.img}" alt="" style="filter:blur(6px) brightness(.7)"><div class="loading">${esc(t("generating"))}</div>`;
+  try {
+    const res = await fetch(API + "/try-on", {method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify({look_id: lk.id, photo: photoUrl})});
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) throw res.status === 429 ? "err_rate" : res.status === 503 ? "err_offline" : (res.status === 400 || res.status === 413) ? "err_photo" : "err_generic";
+    if (typeof data.image !== "string" || !data.image.startsWith("data:image/")) throw "err_generic";
+    resultUrl = data.image;
+    $("#resSlot").innerHTML = "";
+    const out = new Image(); out.src = resultUrl; out.alt = lk.t[L()]; out.className = "reveal";
+    $("#resSlot").appendChild(out);
+    $("#save").href = resultUrl; $("#save").download = `princess-ai-${lk.id}.png`;
+    $("#resBtns").hidden = false;
+  } catch(err){
+    resultUrl = null; renderResEmpty();
+    say(typeof err === "string" ? err : "err_offline");
+  } finally { busy = false; $("#generate").disabled = false; }
+};
+
+applyLang(); place(); restart();
 })();
 </script>
 <!-- ARTIFACT-END -->
