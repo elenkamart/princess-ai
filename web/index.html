@@ -382,8 +382,11 @@ const UI = {
 };
 
 /* ---------- items: crop [img, x%, y%, zoom] + names in LANGS order ---------- */
-const IMG = {lace:"assets/lace.jpg", navy:"assets/navy.jpg", burgundy:"assets/burgundy.jpg", trench:"assets/trench.jpg", budapest:"assets/budapest.jpg", olive:"assets/olive.jpg", shopping:"assets/shopping.jpg", rose:"assets/rose.jpg", emerald:"assets/emerald.jpg", golden:"assets/golden.jpg", check:"assets/check.jpg", taupe:"assets/taupe.jpg", teddy:"assets/teddy.jpg"};
+const IMG = {lace:"assets/lace.jpg", navy:"assets/navy.jpg", burgundy:"assets/burgundy.jpg", trench:"assets/trench.jpg", budapest:"assets/budapest.jpg", olive:"assets/olive.jpg", shopping:"assets/shopping.jpg", rose:"assets/rose.jpg", emerald:"assets/emerald.jpg", golden:"assets/golden.jpg", check:"assets/check.jpg", taupe:"assets/taupe.jpg", teddy:"assets/teddy.jpg", denim:"assets/denim.jpg"};
 const ITEMS = {
+  bikerjacket:[["denim",50,31,3.4],"Чёрная кожаная куртка с поясом","Czarna skórzana kurtka z paskiem","Black belted leather jacket","Schwarze Lederjacke mit Gürtel","Чорна шкіряна куртка з поясом","Veste en cuir noir ceinturée","Chaqueta de piel negra con cinturón","Giacca in pelle nera con cintura"],
+  jeans:[["denim",50,62,2.6],"Широкие рваные джинсы","Szerokie jeansy z przetarciami","Wide-leg ripped jeans","Weite Jeans im Destroyed-Look","Широкі рвані джинси","Jean large déchiré","Vaqueros anchos rotos","Jeans ampi strappati"],
+  clutch:[["denim",38,57,6.0],"Чёрный кожаный клатч","Czarna skórzana kopertówka","Black leather clutch","Schwarze Leder-Clutch","Чорний шкіряний клатч","Pochette en cuir noir","Clutch de piel negro","Pochette in pelle nera"],
   laceblouse:[["golden",50,22,4.0],"Белая кружевная блуза","Biała koronkowa bluzka","White lace blouse","Weiße Spitzenbluse","Біла мереживна блуза","Blouse en dentelle blanche","Blusa de encaje blanco","Camicetta in pizzo bianco"],
   shorts2:[["golden",50,41,5.0],"Чёрные кожаные шорты с поясом","Czarne skórzane szorty z paskiem","Black leather shorts with belt","Schwarze Ledershorts mit Gürtel","Чорні шкіряні шорти з поясом","Short en cuir noir ceinturé","Shorts de piel negros con cinturón","Shorts in pelle nera con cintura"],
   laceboots:[["golden",50,76,3.6],"Сапоги на шнуровке","Kozaki sznurowane","Lace-up knee boots","Schnürstiefel","Чоботи на шнурівці","Bottes à lacets","Botas con cordones","Stivali stringati"],
@@ -439,6 +442,9 @@ const ITEMS = {
 
 /* ---------- looks ---------- */
 const LOOKS = [
+  {id:"denim", video:"assets/denim.mp4", poster:"assets/denim.jpg", items:["bikerjacket","jeans","clutch"],
+   t:["Кожа и деним","Skóra i denim","Leather & Denim","Leder & Denim","Шкіра і денім","Cuir & denim","Piel y denim","Pelle e denim"],
+   s:["Осенний парк и рваные джинсы","Jesienny park i jeansy z dziurami","An autumn park and ripped jeans","Herbstpark und Destroyed-Jeans","Осінній парк і рвані джинси","Parc d'automne et jean déchiré","Parque otoñal y vaqueros rotos","Parco d'autunno e jeans strappati"]},
   {id:"golden", video:"assets/golden.mp4", poster:"assets/golden.jpg", items:["laceblouse","shorts2","laceboots","blackbag"],
    t:["Золотой час","Złota godzina","Golden Hour","Goldene Stunde","Золота година","Heure dorée","Hora dorada","Ora d'oro"],
    s:["Белое кружево и чёрная кожа","Biała koronka i czarna skóra","White lace and black leather","Weiße Spitze und schwarzes Leder","Біле мереживо й чорна шкіра","Dentelle blanche et cuir noir","Encaje blanco y piel negra","Pizzo bianco e pelle nera"]},
