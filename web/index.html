@@ -415,8 +415,20 @@ const UI = {
 };
 
 /* ---------- items: crop [img, x%, y%, zoom] + names in LANGS order ---------- */
-const IMG = {lace:"assets/lace.jpg", navy:"assets/navy.jpg", burgundy:"assets/burgundy.jpg", trench:"assets/trench.jpg", budapest:"assets/budapest.jpg", olive:"assets/olive.jpg", shopping:"assets/shopping.jpg", rose:"assets/rose.jpg", emerald:"assets/emerald.jpg", golden:"assets/golden.jpg", check:"assets/check.jpg", taupe:"assets/taupe.jpg", teddy:"assets/teddy.jpg", denim:"assets/denim.jpg", tweed:"assets/tweed.jpg"};
+const IMG = {lace:"assets/lace.jpg", navy:"assets/navy.jpg", burgundy:"assets/burgundy.jpg", trench:"assets/trench.jpg", budapest:"assets/budapest.jpg", olive:"assets/olive.jpg", shopping:"assets/shopping.jpg", rose:"assets/rose.jpg", emerald:"assets/emerald.jpg", golden:"assets/golden.jpg", check:"assets/check.jpg", taupe:"assets/taupe.jpg", teddy:"assets/teddy.jpg", denim:"assets/denim.jpg", tweed:"assets/tweed.jpg", mocha:"assets/mocha.jpg", pastel:"assets/pastel.jpg", plaid:"assets/plaid.jpg"};
 const ITEMS = {
+  wineleather:[["plaid",50,30,2.8],"Бордовая кожаная рубашка с поясом","Bordowa skórzana koszula z paskiem","Burgundy belted leather shirt","Bordeauxrotes Lederhemd mit Gürtel","Бордова шкіряна сорочка з поясом","Chemise en cuir bordeaux ceinturée","Camisa de piel burdeos con cinturón","Camicia in pelle bordeaux con cintura"],
+  plaidskirt:[["plaid",50,64,2.4],"Юбка-миди в клетку","Spódnica midi w kratę","Plaid midi skirt","Karierter Midirock","Спідниця-міді в клітинку","Jupe midi à carreaux","Falda midi de cuadros","Gonna midi a quadri"],
+  winetote:[["plaid",62,62,4.0],"Бордовая кожаная сумка","Bordowa skórzana torba","Burgundy leather tote","Bordeauxrote Ledertasche","Бордова шкіряна сумка","Sac en cuir bordeaux","Bolso de piel burdeos","Borsa in pelle bordeaux"],
+  ankleboots:[["plaid",50,94,4.0],"Бордовые ботильоны","Bordowe botki","Burgundy ankle boots","Bordeauxrote Stiefeletten","Бордові черевики","Bottines bordeaux","Botines burdeos","Stivaletti bordeaux"],
+  fringedress:[["mocha",50,40,2.4],"Платье-свитер мокко с бахромой","Sukienka-sweter mocha z frędzlami","Mocha fringed sweater dress","Pulloverkleid in Mokka mit Fransen","Сукня-светр мокко з бахромою","Robe-pull moka à franges","Vestido jersey moca con flecos","Abito maglione moka con frange"],
+  pearls:[["mocha",50,27,6.0],"Многослойное жемчужное колье","Wielorzędowy naszyjnik z pereł","Layered pearl necklace","Mehrreihige Perlenkette","Багатошарове перлове намисто","Collier de perles multirang","Collar de perlas de varias vueltas","Collana di perle a più fili"],
+  beigeotk:[["mocha",50,80,3.0],"Бежевые ботфорты","Beżowe kozaki za kolano","Beige over-the-knee boots","Beige Overknee-Stiefel","Бежеві ботфорти","Cuissardes beiges","Botas mosqueteras beige","Stivali sopra il ginocchio beige"],
+  beigetote:[["mocha",38,62,5.0],"Бежевая кожаная сумка","Beżowa skórzana torba","Beige leather tote","Beige Ledertasche","Бежева шкіряна сумка","Sac en cuir beige","Bolso de piel beige","Borsa in pelle beige"],
+  colorblock:[["pastel",50,38,2.4],"Платье-свитер пастельный колорблок","Sukienka-sweter w pastelowe bloki kolorów","Pastel colour-block sweater dress","Pulloverkleid mit Pastell-Colorblocking","Сукня-светр пастельний колорблок","Robe-pull color block pastel","Vestido jersey color block pastel","Abito maglione color block pastello"],
+  goldchain:[["pastel",50,25,7.0],"Золотая цепочка","Złoty łańcuszek","Gold chain necklace","Goldkette","Золотий ланцюжок","Chaîne dorée","Cadena dorada","Collana a catena dorata"],
+  pinkotk:[["pastel",50,80,3.0],"Розовые ботфорты","Różowe kozaki za kolano","Pink over-the-knee boots","Rosa Overknee-Stiefel","Рожеві ботфорти","Cuissardes roses","Botas mosqueteras rosas","Stivali sopra il ginocchio rosa"],
+  bucket:[["pastel",80,72,3.5],"Розовая сумка-мешок","Różowa torebka worek","Pink bucket bag","Rosa Beuteltasche","Рожева сумка-мішок","Sac seau rose","Bolso saco rosa","Borsa a secchiello rosa"],
   tweedblazer:[["tweed",50,30,2.4],"Твидовый жакет","Tweedowy żakiet","Tweed blazer","Tweed-Blazer","Твідовий жакет","Veste en tweed","Chaqueta de tweed","Giacca in tweed"],
   tweedskirt:[["tweed",50,46,3.0],"Твидовая мини-юбка","Tweedowa spódnica mini","Tweed mini skirt","Tweed-Minirock","Твідова міні-спідниця","Mini-jupe en tweed","Minifalda de tweed","Minigonna in tweed"],
   tweedturtle:[["tweed",50,22,5.0],"Шоколадная водолазка","Czekoladowy golf","Chocolate turtleneck","Schokobrauner Rollkragenpullover","Шоколадна водолазка","Col roulé chocolat","Jersey de cuello alto chocolate","Dolcevita cioccolato"],
@@ -481,6 +493,15 @@ const ITEMS = {
 
 /* ---------- looks ---------- */
 const LOOKS = [
+  {id:"plaid", video:"assets/plaid.mp4", poster:"assets/plaid.jpg", items:["wineleather","plaidskirt","winetote","ankleboots"],
+   t:["Бордо и клетка","Bordo i krata","Burgundy & Plaid","Bordeaux & Karo","Бордо і клітинка","Bordeaux & carreaux","Burdeos y cuadros","Bordeaux e quadri"],
+   s:["Кожа, клетка и длина миди","Skóra, krata i długość midi","Leather, plaid and a midi length","Leder, Karo und Midilänge","Шкіра, клітинка й довжина міді","Cuir, carreaux et longueur midi","Piel, cuadros y largo midi","Pelle, quadri e lunghezza midi"]},
+  {id:"mocha", video:"assets/mocha.mp4", poster:"assets/mocha.jpg", items:["fringedress","pearls","beigeotk","beigetote"],
+   t:["Мокко и бахрома","Mocha i frędzle","Mocha & Fringe","Mokka & Fransen","Мокко і бахрома","Moka & franges","Moca y flecos","Moka e frange"],
+   s:["Платье-свитер, жемчуг и ботфорты","Sukienka-sweter, perły i kozaki","Sweater dress, pearls and tall boots","Pulloverkleid, Perlen und Overknees","Сукня-светр, перли й ботфорти","Robe-pull, perles et cuissardes","Vestido jersey, perlas y botas altas","Abito maglione, perle e stivali alti"]},
+  {id:"pastel", video:"assets/pastel.mp4", poster:"assets/pastel.jpg", items:["colorblock","goldchain","pinkotk","bucket"],
+   t:["Пастельный колорблок","Pastelowy colour block","Pastel Colour Block","Pastell-Colorblock","Пастельний колорблок","Color block pastel","Color block pastel","Color block pastello"],
+   s:["Розовый, голубой и мягкий трикотаж","Róż, błękit i miękka dzianina","Pink, sky blue and soft knit","Rosa, Hellblau und weicher Strick","Рожевий, блакитний і м'який трикотаж","Rose, bleu ciel et maille douce","Rosa, celeste y punto suave","Rosa, azzurro e maglia morbida"]},
   {id:"tweed", video:"assets/tweed.mp4", poster:"assets/tweed.jpg", items:["tweedblazer","tweedskirt","tweedturtle","operagloves","tweedboots","tophandle"],
    t:["Твид и шоколад","Tweed i czekolada","Tweed & Chocolate","Tweed & Schoko","Твід і шоколад","Tweed & chocolat","Tweed y chocolate","Tweed e cioccolato"],
    s:["Твидовый костюм, перчатки и сапоги","Tweedowy komplet, rękawiczki i kozaki","Tweed suit, gloves and boots","Tweed-Kostüm, Handschuhe und Stiefel","Твідовий костюм, рукавички й чоботи","Tailleur en tweed, gants et bottes","Traje de tweed, guantes y botas","Completo in tweed, guanti e stivali"]},
