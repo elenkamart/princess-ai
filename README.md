@@ -38,3 +38,12 @@ GEMINI_API_KEY=your-key uvicorn app.main:app --reload
 ```
 
 Without `GEMINI_API_KEY` the page works but shows that generation is not connected. To serve the page from another host, put the API address in `<meta name="princess-api" content="https://your-api/api/v1">`.
+
+## Payments (Stripe)
+Visitors pay before every generation; there are no free try-ons. Packs: 1 / 5 / 15 try-ons for 0.99 / 2.99 / 6.99 EUR (4.29 / 12.99 / 29.99 PLN, so Polish buyers can use BLIK). Prices include VAT.
+
+1. Create the products once: `cd backend && STRIPE_SECRET_KEY=sk_test_... python scripts/stripe_setup.py`
+2. Run the API with `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, `PUBLIC_BASE_URL`, `GEMINI_API_KEY` and `RESEND_API_KEY`.
+3. In the Stripe Dashboard add a webhook endpoint `https://your-domain/api/v1/billing/webhook` for `checkout.session.completed`, `checkout.session.async_payment_succeeded`, `checkout.session.async_payment_failed`, `charge.refunded` and `charge.dispute.created`; put its signing secret in `STRIPE_WEBHOOK_SECRET`. Locally: `stripe listen --forward-to localhost:8000/api/v1/billing/webhook`.
+
+Flow: the page sends the buyer to Stripe Checkout; the webhook (or the return page as a backup) adds the pack's try-ons to the buyer's email once; each generation spends one try-on and a failed generation gives it back. Returning buyers log in with a 6-digit code sent to their email.

@@ -25,6 +25,7 @@
   color-scheme:light;
 }
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--mustard);color:var(--ink);font:15px/1.6 var(--body);overflow-x:hidden}
 a{color:inherit}
@@ -172,6 +173,26 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;align-items:end
 footer .logo{font-size:56px}
 footer p{margin:6px 0 0;color:var(--ink-soft)}
 
+/* account + purchase modal */
+.acct{border:1.5px solid var(--ink);background:var(--ink);color:var(--mustard);border-radius:999px;padding:7px 14px;font:500 12px/1 var(--label);letter-spacing:.1em;text-transform:uppercase;white-space:nowrap}
+.modal{position:fixed;inset:0;z-index:60;background:rgba(29,24,19,.55);display:grid;place-items:center;padding:16px;padding-top:calc(16px + env(safe-area-inset-top,0px));padding-bottom:calc(16px + env(safe-area-inset-bottom,0px))}
+.sheet{position:relative;background:var(--paper);color:var(--ink);border:1.5px solid var(--ink);width:min(560px,100%);max-height:100%;overflow:auto;padding:28px 24px 22px;display:grid;gap:14px;animation:reveal .35s ease both}
+.sheet h2{margin:0;font:600 28px/1.05 var(--label);text-transform:uppercase;padding-right:36px}
+.sheet p{margin:0;color:var(--ink-soft);font-size:14px}
+.sheet .x{position:absolute;top:10px;right:12px;background:none;border:0;font-size:28px;line-height:1;padding:4px 8px}
+.packs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.pack{border:1.5px solid var(--ink);background:var(--mustard);padding:14px 12px;display:grid;gap:6px;align-content:start;text-align:left;position:relative;min-width:0}
+.pack b{font:600 20px/1.1 var(--label);text-transform:uppercase}
+.pack .pr{font:600 26px/1 var(--label);font-variant-numeric:tabular-nums}
+.pack small{color:var(--ink-soft);font-size:12px}
+.pack .pill{padding:9px 12px;margin-top:6px;width:100%}
+.pack .best{position:absolute;top:-10px;right:8px;background:var(--wine);color:var(--paper);font:500 10px/1 var(--label);letter-spacing:.1em;text-transform:uppercase;padding:4px 7px}
+.sheet form{display:grid;gap:8px}
+.sheet label{font:500 12px/1.2 var(--label);letter-spacing:.12em;text-transform:uppercase}
+.sheet input{font:500 18px/1.2 var(--body);padding:12px 14px;border:1.5px solid var(--ink);background:#fffaf0;color:var(--ink);border-radius:0;width:100%}
+.mnote{min-height:1.2em;color:var(--wine)!important}
+.linkbtn{background:none;border:0;padding:0;text-decoration:underline;text-underline-offset:3px;justify-self:start;font-size:14px}
+
 @media (max-width:900px){
   .bar{grid-template-columns:auto 1fr}
   .bar nav{display:none}
@@ -198,6 +219,10 @@ footer p{margin:6px 0 0;color:var(--ink-soft)}
   .panels{gap:10px}
   .drop{font-size:12px;padding:10px}
   .slot .hint{display:none}
+  .packs{grid-template-columns:1fr}
+  .lang{max-width:84px}
+  .bar{gap:8px}
+  .lang{padding:7px 26px 7px 10px}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
@@ -216,6 +241,7 @@ footer p{margin:6px 0 0;color:var(--ink-soft)}
         <option value="ru">RU · Русский</option><option value="pl">PL · Polski</option><option value="en">EN · English</option><option value="de">DE · Deutsch</option>
         <option value="uk">UK · Українська</option><option value="fr">FR · Français</option><option value="es">ES · Español</option><option value="it">IT · Italiano</option>
       </select>
+      <button class="acct" id="acct" type="button"></button>
     </div>
   </div>
 </header>
@@ -348,6 +374,32 @@ footer p{margin:6px 0 0;color:var(--ink-soft)}
   </div>
 </footer>
 
+<div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="mTitle">
+  <div class="sheet">
+    <button class="x" id="mClose" type="button" aria-label="Close">×</button>
+    <div id="mBuy" style="display:grid;gap:14px">
+      <h2 id="mTitle" data-t="buy_title">Купите примерки</h2>
+      <p data-t="buy_sub"></p>
+      <div class="packs" id="packs"></div>
+      <p class="mnote" id="buyMsg"></p>
+      <button class="linkbtn" id="toLogin" type="button" data-t="have_account"></button>
+    </div>
+    <div id="mLogin" hidden style="display:grid;gap:14px">
+      <h2 data-t="login_title">Вход по почте</h2>
+      <form id="emailForm"><label for="emailIn" data-t="email_label"></label><input id="emailIn" type="email" autocomplete="email" required><button class="pill" data-t="send_code"></button></form>
+      <form id="codeForm" hidden><p id="codeSent"></p><label for="codeIn" data-t="code_label"></label><input id="codeIn" inputmode="numeric" pattern="[0-9]{6}" autocomplete="one-time-code" maxlength="6" required><button class="pill" data-t="verify"></button></form>
+      <p class="mnote" id="loginMsg"></p>
+      <button class="linkbtn" id="toBuy" type="button" data-t="back_to_packs"></button>
+    </div>
+    <div id="mAcct" hidden style="display:grid;gap:14px">
+      <h2 id="acctEmail"></h2>
+      <p id="acctCredits"></p>
+      <button class="pill" id="acctBuy" type="button" data-t="buy_more"></button>
+      <button class="linkbtn" id="logout" type="button" data-t="logout"></button>
+    </div>
+  </div>
+</div>
+
 <script>
 (() => {
 const $ = s => document.querySelector(s);
@@ -401,6 +453,32 @@ const UI = {
   fit_model:["Модель","Modelka","Model","Model","Модель","Mannequin","Modelo","Modella"],
   fit_you:["Ты","Ty","You","Du","Ти","Vous","Tú","Tu"],
   footer:["Виртуальная примерочная.","Wirtualna przymierzalnia.","Virtual fitting room.","Virtuelle Anprobe.","Віртуальна примірочна.","Cabine d'essayage virtuelle.","Probador virtual.","Camerino virtuale."],
+  acct_login:["Войти","Zaloguj się","Log in","Anmelden","Увійти","Se connecter","Iniciar sesión","Accedi"],
+  credits_n:["Примерки: {n}","Przymiarki: {n}","Try-ons: {n}","Anproben: {n}","Примірки: {n}","Essayages : {n}","Pruebas: {n}","Prove: {n}"],
+  buy_title:["Купите примерки","Kup przymiarki","Buy try-ons","Anproben kaufen","Купіть примірки","Achetez des essayages","Compra pruebas","Acquista prove"],
+  buy_sub:["Сначала оплата, потом примерка. Оплата через Stripe: карта, BLIK, Apple Pay или Google Pay. Купленные примерки не сгорают.","Najpierw płatność, potem przymiarka. Płatność przez Stripe: karta, BLIK, Apple Pay lub Google Pay. Kupione przymiarki nie wygasają.","Pay first, then try on. Checkout by Stripe: card, BLIK, Apple Pay or Google Pay. Try-ons you buy never expire.","Erst bezahlen, dann anprobieren. Zahlung über Stripe: Karte, BLIK, Apple Pay oder Google Pay. Gekaufte Anproben verfallen nicht.","Спочатку оплата, потім примірка. Оплата через Stripe: картка, BLIK, Apple Pay або Google Pay. Куплені примірки не згорають.","D'abord le paiement, puis l'essayage. Paiement via Stripe : carte, BLIK, Apple Pay ou Google Pay. Les essayages achetés n'expirent pas.","Primero pagas, luego te lo pruebas. Pago con Stripe: tarjeta, BLIK, Apple Pay o Google Pay. Las pruebas compradas no caducan.","Prima paghi, poi provi. Pagamento con Stripe: carta, BLIK, Apple Pay o Google Pay. Le prove acquistate non scadono."],
+  pack_1:["1 примерка","1 przymiarka","1 try-on","1 Anprobe","1 примірка","1 essayage","1 prueba","1 prova"],
+  pack_5:["5 примерок","5 przymiarek","5 try-ons","5 Anproben","5 примірок","5 essayages","5 pruebas","5 prove"],
+  pack_15:["15 примерок","15 przymiarek","15 try-ons","15 Anproben","15 примірок","15 essayages","15 pruebas","15 prove"],
+  per_try:["{p} за примерку","{p} za przymiarkę","{p} per try-on","{p} pro Anprobe","{p} за примірку","{p} l'essayage","{p} por prueba","{p} a prova"],
+  best:["Выгоднее всего","Najkorzystniej","Best value","Bester Preis","Найвигідніше","Meilleur prix","Mejor precio","Più conveniente"],
+  buy:["Купить","Kup","Buy","Kaufen","Купити","Acheter","Comprar","Acquista"],
+  have_account:["Уже покупали? Войдите по почте","Masz już przymiarki? Zaloguj się e-mailem","Bought before? Log in with your email","Schon gekauft? Mit E-Mail anmelden","Уже купували? Увійдіть через пошту","Déjà acheté ? Connectez-vous par e-mail","¿Ya compraste? Entra con tu correo","Hai già acquistato? Accedi con l'email"],
+  login_title:["Вход по почте","Logowanie e-mailem","Log in with email","Anmeldung per E-Mail","Вхід через пошту","Connexion par e-mail","Entrar con correo","Accesso con email"],
+  email_label:["Ваша почта","Twój e-mail","Your email","Deine E-Mail","Ваша пошта","Votre e-mail","Tu correo","La tua email"],
+  send_code:["Получить код","Wyślij kod","Send code","Code senden","Отримати код","Recevoir le code","Recibir código","Ricevi il codice"],
+  code_sent:["Код отправлен на {e}","Kod wysłany na {e}","We sent a code to {e}","Code an {e} gesendet","Код надіслано на {e}","Code envoyé à {e}","Código enviado a {e}","Codice inviato a {e}"],
+  code_label:["Код из письма","Kod z e-maila","Code from the email","Code aus der E-Mail","Код з листа","Code reçu par e-mail","Código del correo","Codice dall'email"],
+  verify:["Войти","Zaloguj","Log in","Anmelden","Увійти","Se connecter","Entrar","Accedi"],
+  back_to_packs:["← К пакетам","← Do pakietów","← Back to packs","← Zu den Paketen","← До пакетів","← Retour aux packs","← Volver a los packs","← Torna ai pacchetti"],
+  buy_more:["Купить ещё","Kup więcej","Buy more","Mehr kaufen","Купити ще","En acheter plus","Comprar más","Acquista altre"],
+  logout:["Выйти","Wyloguj","Log out","Abmelden","Вийти","Se déconnecter","Cerrar sesión","Esci"],
+  err_email:["Проверьте адрес почты.","Sprawdź adres e-mail.","Check the email address.","Prüfe die E-Mail-Adresse.","Перевірте адресу пошти.","Vérifiez l'adresse e-mail.","Revisa la dirección de correo.","Controlla l'indirizzo email."],
+  err_code:["Неверный или устаревший код.","Nieprawidłowy lub wygasły kod.","Wrong or expired code.","Falscher oder abgelaufener Code.","Неправильний або застарілий код.","Code incorrect ou expiré.","Código incorrecto o caducado.","Codice errato o scaduto."],
+  err_many:["Слишком много попыток, попробуйте позже.","Zbyt wiele prób, spróbuj później.","Too many attempts, try later.","Zu viele Versuche, versuch es später.","Забагато спроб, спробуйте пізніше.","Trop de tentatives, réessayez plus tard.","Demasiados intentos, inténtalo más tarde.","Troppi tentativi, riprova più tardi."],
+  err_pay:["Оплата сейчас недоступна. Попробуйте позже.","Płatność jest teraz niedostępna. Spróbuj później.","Payment is unavailable right now. Try again later.","Zahlung ist gerade nicht verfügbar. Versuch es später.","Оплата зараз недоступна. Спробуйте пізніше.","Paiement indisponible pour le moment. Réessayez plus tard.","El pago no está disponible ahora. Inténtalo más tarde.","Pagamento non disponibile ora. Riprova più tardi."],
+  paid_ok:["Оплата прошла! Примерки: {n}","Płatność przyjęta! Przymiarki: {n}","Payment received! Try-ons: {n}","Zahlung erhalten! Anproben: {n}","Оплату отримано! Примірки: {n}","Paiement reçu ! Essayages : {n}","¡Pago recibido! Pruebas: {n}","Pagamento ricevuto! Prove: {n}"],
+  paid_wait:["Оплата ещё обрабатывается. Обновите страницу через минуту.","Płatność jest przetwarzana. Odśwież stronę za minutę.","Payment is still processing. Refresh in a minute.","Die Zahlung wird verarbeitet. Lade die Seite in einer Minute neu.","Оплата ще обробляється. Оновіть сторінку за хвилину.","Paiement en cours. Actualisez dans une minute.","El pago se está procesando. Recarga en un minuto.","Pagamento in elaborazione. Ricarica tra un minuto."],
   top:["Наверх","Do góry","Top","Nach oben","Нагору","Haut","Arriba","Su"],
   marquee:[
     ["Примерь на себя","8 языков","Осень–зима 2026","Видео со съёмок","Результат за минуту"],
@@ -568,6 +646,7 @@ function applyLang(){
   const words = UI.marquee[L()];
   $("#mq").innerHTML = [...words, ...words, ...words, ...words].map(w => `<span>${esc(w)}</span>`).join("");
   renderPicker(); renderDetails(); renderLookSlot();
+  if (typeof renderAcct === "function"){ renderAcct(); renderPacks(); }
   if (!resultUrl && !busy) renderResEmpty();
   if (msgKey) $("#msg").textContent = t(msgKey);
 }
@@ -642,7 +721,7 @@ function renderResEmpty(){
   $("#resSlot").innerHTML = `<div class="empty-res"><svg viewBox="0 0 56 40" aria-hidden="true"><path d="M4 34 L8 6 L20 20 L28 2 L36 20 L48 6 L52 34 Z" fill="#EFC458" stroke="#EFC458" stroke-width="2" stroke-linejoin="round"/><circle cx="28" cy="26" r="3.5" fill="#8C2A1E"/></svg><span>${esc(t("result_empty"))}</span></div>`;
   $("#resBtns").hidden = true;
 }
-function say(key){ msgKey = key; $("#msg").textContent = key ? t(key) : ""; }
+function say(key, vars){ msgKey = key; let s = key ? t(key) : ""; for (const k in (vars || {})) s = s.replace("{" + k + "}", vars[k]); $("#msg").textContent = s; }
 
 /* read the photo and shrink it to a JPEG data URL (max 1280px) */
 function loadPhoto(file){
@@ -674,18 +753,128 @@ const slot = $("#photoSlot");
 ["dragleave","drop"].forEach(ev => slot.addEventListener(ev, e => { e.preventDefault(); $("#drop").classList.remove("over"); }));
 slot.addEventListener("drop", e => loadPhoto(e.dataTransfer.files[0]));
 
+/* ---------- account, packs and payment ---------- */
+const PACKS = [{id:"tryon_1", n:1, eur:0.99, pln:4.29, k:"pack_1"}, {id:"tryon_5", n:5, eur:2.99, pln:12.99, k:"pack_5"}, {id:"tryon_15", n:15, eur:6.99, pln:29.99, k:"pack_15", best:true}];
+const store = {
+  get(k){ try { return localStorage.getItem(k); } catch(e){ return null; } },
+  set(k, v){ try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch(e){} }
+};
+let token = store.get("pai-token"), me = null, loginEmail = "";
+const fill = (key, vars) => { let s = t(key); for (const k in vars) s = s.replace("{" + k + "}", vars[k]); return s; };
+/* Stripe Checkout shows PLN to Polish buyers (BLIK); the page mirrors that for the Polish interface. */
+const cur$ = () => lang === "pl" ? "PLN" : "EUR";
+const money = v => new Intl.NumberFormat(lang, {style:"currency", currency:cur$()}).format(v);
+
+async function api(path, opts = {}){
+  const headers = {"Content-Type":"application/json", ...(token ? {"Authorization":"Bearer " + token} : {})};
+  const res = await fetch(API + path, {...opts, headers});
+  const data = await res.json().catch(() => ({}));
+  return {res, data};
+}
+function renderAcct(){
+  const b = $("#acct");
+  b.hidden = !API;
+  b.textContent = me ? fill("credits_n", {n: me.credits}) : t("acct_login");
+}
+function renderPacks(){
+  $("#packs").innerHTML = PACKS.map(p => `<div class="pack">${p.best ? `<span class="best">${esc(t("best"))}</span>` : ""}<b>${esc(t(p.k))}</b><span class="pr">${esc(money(lang === "pl" ? p.pln : p.eur))}</span><small>${esc(fill("per_try", {p: money((lang === "pl" ? p.pln : p.eur) / p.n)}))}</small><button class="pill" type="button" data-pack="${p.id}">${esc(t("buy"))}</button></div>`).join("");
+}
+function openModal(view){
+  ["mBuy","mLogin","mAcct"].forEach(id => $("#" + id).hidden = id !== view);
+  if (view === "mAcct" && me){ $("#acctEmail").textContent = me.email; $("#acctCredits").textContent = fill("credits_n", {n: me.credits}); }
+  $("#buyMsg").textContent = ""; $("#loginMsg").textContent = "";
+  $("#modal").hidden = false;
+  const f = $("#" + view).querySelector("input:not([hidden]), button"); if (f) setTimeout(() => f.focus(), 50);
+}
+const closeModal = () => { $("#modal").hidden = true; };
+$("#mClose").onclick = closeModal;
+$("#modal").addEventListener("click", e => { if (e.target.id === "modal") closeModal(); });
+addEventListener("keydown", e => { if (e.key === "Escape") closeModal(); });
+$("#acct").onclick = () => openModal(me ? "mAcct" : "mBuy");
+$("#toLogin").onclick = () => { $("#emailForm").hidden = false; $("#codeForm").hidden = true; openModal("mLogin"); };
+$("#toBuy").onclick = () => openModal("mBuy");
+$("#acctBuy").onclick = () => openModal("mBuy");
+$("#logout").onclick = async () => { await api("/auth/logout", {method:"POST"}).catch(() => {}); token = null; me = null; store.set("pai-token", null); renderAcct(); closeModal(); };
+
+async function refreshMe(){
+  if (!API || !token){ me = null; renderAcct(); return; }
+  try {
+    const {res, data} = await api("/me");
+    if (res.status === 401){ token = null; store.set("pai-token", null); me = null; }
+    else if (res.ok) me = data;
+  } catch(e){}
+  renderAcct();
+}
+$("#packs").addEventListener("click", async e => {
+  const b = e.target.closest("button[data-pack]"); if (!b) return;
+  b.disabled = true;
+  try {
+    const {res, data} = await api("/billing/checkout", {method:"POST", body: JSON.stringify({pack: b.dataset.pack})});
+    if (!res.ok || typeof data.url !== "string" || !data.url.startsWith("https://")) throw 0;
+    try { sessionStorage.setItem("pai-pending", JSON.stringify({look: LOOKS[cur].id, photo: photoUrl})); } catch(err){}
+    location.href = data.url;
+  } catch(err){ $("#buyMsg").textContent = t("err_pay"); b.disabled = false; }
+});
+$("#emailForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  loginEmail = $("#emailIn").value.trim();
+  const {res, data} = await api("/auth/request-code", {method:"POST", body: JSON.stringify({email: loginEmail})}).catch(() => ({res:{ok:false,status:0}, data:{}}));
+  if (!res.ok){ $("#loginMsg").textContent = t(res.status === 429 ? "err_many" : res.status === 400 ? "err_email" : "err_pay"); return; }
+  $("#emailForm").hidden = true; $("#codeForm").hidden = false;
+  $("#codeSent").textContent = fill("code_sent", {e: loginEmail});
+  $("#loginMsg").textContent = data.dev_code ? "DEV: " + data.dev_code : "";
+  $("#codeIn").value = ""; $("#codeIn").focus();
+});
+$("#codeForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  const {res, data} = await api("/auth/verify", {method:"POST", body: JSON.stringify({email: loginEmail, code: $("#codeIn").value.trim()})}).catch(() => ({res:{ok:false}, data:{}}));
+  if (!res.ok || !data.token){ $("#loginMsg").textContent = t("err_code"); return; }
+  token = data.token; store.set("pai-token", token); me = {email: data.email, credits: data.credits};
+  renderAcct();
+  if (me.credits > 0) closeModal(); else openModal("mBuy");
+});
+
+/* back from Stripe Checkout: ?paid=cs_... */
+async function handleReturn(){
+  const sid = new URLSearchParams(location.search).get("paid");
+  if (!sid || !API) return;
+  history.replaceState(null, "", location.pathname + location.hash);
+  let pending = null;
+  try { pending = JSON.parse(sessionStorage.getItem("pai-pending") || "null"); sessionStorage.removeItem("pai-pending"); } catch(e){}
+  if (pending){
+    const i = LOOKS.findIndex(l => l.id === pending.look); if (i >= 0) select(i);
+    if (pending.photo && pending.photo.startsWith("data:image/")){
+      photoUrl = pending.photo;
+      const shown = new Image(); shown.src = photoUrl; shown.alt = ""; $("#photoSlot").appendChild(shown);
+      $("#drop").hidden = true; $("#change").hidden = false;
+    }
+  }
+  try {
+    const {data} = await api("/billing/session/" + encodeURIComponent(sid));
+    if (data.paid){
+      if (data.token){ token = data.token; store.set("pai-token", token); }
+      me = {email: data.email, credits: data.credits}; renderAcct();
+      say("paid_ok", {n: data.credits});
+    } else say("paid_wait");
+  } catch(e){ say("paid_wait"); }
+  $("#try").scrollIntoView();
+}
+
 $("#generate").onclick = async () => {
   if (busy) return;
   if (!photoUrl){ say("need_photo"); return; }
   if (!API){ say("err_offline"); return; }
+  if (!token || (me && me.credits < 1)){ openModal("mBuy"); return; }
   busy = true; say(null); $("#generate").disabled = true; $("#resBtns").hidden = true;
   const lk = LOOKS[cur];
   $("#resSlot").innerHTML = `<img src="${lk.poster || lk.img}" alt="" style="filter:blur(6px) brightness(.7)"><div class="loading">${esc(t("generating"))}</div>`;
   try {
-    const res = await fetch(API + "/try-on", {method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify({look_id: lk.id, photo: photoUrl})});
-    const data = await res.json().catch(() => ({}));
+    const {res, data} = await api("/try-on", {method:"POST", body: JSON.stringify({look_id: lk.id, photo: photoUrl})});
+    if (res.status === 401){ token = null; me = null; store.set("pai-token", null); renderAcct(); throw "open_buy"; }
+    if (res.status === 402){ if (me) me.credits = 0; renderAcct(); throw "open_buy"; }
     if (!res.ok) throw res.status === 429 ? "err_rate" : res.status === 503 ? "err_offline" : (res.status === 400 || res.status === 413) ? "err_photo" : "err_generic";
     if (typeof data.image !== "string" || !data.image.startsWith("data:image/")) throw "err_generic";
+    if (me && typeof data.credits === "number"){ me.credits = data.credits; renderAcct(); }
     resultUrl = data.image;
     $("#resSlot").innerHTML = "";
     const out = new Image(); out.src = resultUrl; out.alt = lk.t[L()]; out.className = "reveal";
@@ -694,11 +883,12 @@ $("#generate").onclick = async () => {
     $("#resBtns").hidden = false;
   } catch(err){
     resultUrl = null; renderResEmpty();
-    say(typeof err === "string" ? err : "err_offline");
+    if (err === "open_buy"){ say(null); openModal("mBuy"); }
+    else say(typeof err === "string" ? err : "err_offline");
   } finally { busy = false; $("#generate").disabled = false; }
 };
 
-applyLang(); place(); restart();
+applyLang(); place(); restart(); refreshMe(); handleReturn();
 })();
 </script>
 <!-- ARTIFACT-END -->

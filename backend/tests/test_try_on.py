@@ -23,27 +23,27 @@ def test_list_looks() -> None:
     assert "emerald" in response.json()["looks"]
 
 
-def test_not_configured(monkeypatch) -> None:
+def test_not_configured(monkeypatch, paid_user) -> None:
     use_service(monkeypatch, key="")
-    response = client.post("/api/v1/try-on", json={"look_id": "emerald", "photo": PHOTO})
+    response = client.post("/api/v1/try-on", headers=paid_user, json={"look_id": "emerald", "photo": PHOTO})
     assert response.status_code == 503
     assert response.json()["code"] == "not_configured"
 
 
-def test_unknown_look(monkeypatch) -> None:
+def test_unknown_look(monkeypatch, paid_user) -> None:
     use_service(monkeypatch)
-    response = client.post("/api/v1/try-on", json={"look_id": "nope", "photo": PHOTO})
+    response = client.post("/api/v1/try-on", headers=paid_user, json={"look_id": "nope", "photo": PHOTO})
     assert response.status_code == 404
 
 
-def test_bad_photo(monkeypatch) -> None:
+def test_bad_photo(monkeypatch, paid_user) -> None:
     use_service(monkeypatch)
-    response = client.post("/api/v1/try-on", json={"look_id": "emerald", "photo": "data:text/plain;base64," + "A" * 40})
+    response = client.post("/api/v1/try-on", headers=paid_user, json={"look_id": "emerald", "photo": "data:text/plain;base64," + "A" * 40})
     assert response.status_code == 400
     assert response.json()["code"] == "bad_photo"
 
 
-def test_generates_image(monkeypatch) -> None:
+def test_generates_image(monkeypatch, paid_user) -> None:
     seen = {}
 
     def handler(request: httpx.Request) -> httpx.Response:
@@ -53,7 +53,7 @@ def test_generates_image(monkeypatch) -> None:
         return httpx.Response(200, json={"candidates": [{"content": {"parts": [{"inlineData": {"mimeType": "image/png", "data": "iVBORw0KGgo="}}]}}]})
 
     use_service(monkeypatch, handler)
-    response = client.post("/api/v1/try-on", json={"look_id": "olive", "photo": PHOTO})
+    response = client.post("/api/v1/try-on", headers=paid_user, json={"look_id": "olive", "photo": PHOTO})
     assert response.status_code == 200
     assert response.json()["image"] == "data:image/png;base64,iVBORw0KGgo="
     assert "gemini-test:generateContent" in seen["url"]
@@ -63,21 +63,46 @@ def test_generates_image(monkeypatch) -> None:
     assert seen["body"]["generationConfig"]["responseModalities"] == ["IMAGE"]
 
 
-def test_provider_returns_no_image(monkeypatch) -> None:
+def test_provider_returns_no_image(monkeypatch, paid_user) -> None:
     use_service(monkeypatch, lambda r: httpx.Response(200, json={"promptFeedback": {"blockReason": "SAFETY"}}))
-    response = client.post("/api/v1/try-on", json={"look_id": "rose", "photo": PHOTO})
+    response = client.post("/api/v1/try-on", headers=paid_user, json={"look_id": "rose", "photo": PHOTO})
     assert response.status_code == 422
     assert "SAFETY" in response.json()["detail"]
 
 
-def test_provider_rate_limit(monkeypatch) -> None:
+def test_provider_rate_limit(monkeypatch, paid_user) -> None:
     use_service(monkeypatch, lambda r: httpx.Response(429, json={}))
-    response = client.post("/api/v1/try-on", json={"look_id": "rose", "photo": PHOTO})
+    response = client.post("/api/v1/try-on", headers=paid_user, json={"look_id": "rose", "photo": PHOTO})
     assert response.status_code == 429
 
 
-def test_provider_quota(monkeypatch) -> None:
+def test_provider_quota(monkeypatch, paid_user) -> None:
     use_service(monkeypatch, lambda r: httpx.Response(429, json={"error": {"message": "You exceeded your current quota"}}))
-    response = client.post("/api/v1/try-on", json={"look_id": "rose", "photo": PHOTO})
+    response = client.post("/api/v1/try-on", headers=paid_user, json={"look_id": "rose", "photo": PHOTO})
     assert response.status_code == 429
     assert response.json()["code"] == "quota_exceeded"
+
+
+def test_requires_login(monkeypatch) -> None:
+    use_service(monkeypatch)
+    response = client.post("/api/v1/try-on", json={"look_id": "rose", "photo": PHOTO})
+    assert response.status_code == 401
+
+
+def test_spends_one_credit_and_refunds_failures(monkeypatch, paid_user, fresh_store) -> None:
+    ok = lambda r: httpx.Response(200, json={"candidates": [{"content": {"parts": [{"inlineData": {"mimeType": "image/png", "data": "iVBORw0KGgo="}}]}}]})
+    use_service(monkeypatch, ok)
+    response = client.post("/api/v1/try-on", headers=paid_user, json={"look_id": "rose", "photo": PHOTO})
+    assert response.status_code == 200 and response.json()["credits"] == 2
+    use_service(monkeypatch, lambda r: httpx.Response(500, json={}))
+    response = client.post("/api/v1/try-on", headers=paid_user, json={"look_id": "rose", "photo": PHOTO})
+    assert response.status_code == 502
+    assert fresh_store.credits("buyer@example.com") == 2
+
+
+def test_no_credits(monkeypatch, paid_user, fresh_store) -> None:
+    fresh_store.remove_credits("buyer@example.com", 99)
+    use_service(monkeypatch)
+    response = client.post("/api/v1/try-on", headers=paid_user, json={"look_id": "rose", "photo": PHOTO})
+    assert response.status_code == 402
+    assert response.json()["code"] == "no_credits"

@@ -11,8 +11,14 @@
 - Платёжная система: Stripe (Payments + Billing). Владелец в Польше: карты, BLIK, Apple/Google Pay; валюта EUR и/или PLN.
 - Модель продажи (обсуждалась, не утверждена): пакеты примерок, например 1 = 0,99 €, 5 = 2,99 €, 15 = 6,99 €; возможна подписка. Вход без пароля — по почте, которую собирает Stripe Checkout; купленные примерки привязаны к этой почте.
 
-## Следующий шаг (новая сессия в окружении `princess-ai`)
-1. Владелец добавляет в окружение `princess-ai` секреты: Gemini (`generativelanguage.googleapis.com`, заголовок `x-goog-api-key`) и Stripe test key (`api.stripe.com`, Bearer `sk_test_…`).
-2. `npm install -g @stripe/cli`, `stripe agent setup --client claude-code -y`.
-3. Спланировать интеграцию: `stripe tools plan --message "<контекст выше>"` (скилл stripe-implementation-planner), согласовать с владельцем пакеты/подписку и цены.
-4. Реализовать: Checkout Session для пакетов (и/или подписки через Billing), webhook `checkout.session.completed` → начисление примерок, проверка баланса перед `/try-on`, вход по ссылке на почту, тесты, тестовые карты Stripe.
+## Оплата (сделано)
+- Stripe Checkout, пакеты 1/5/15 примерок за 0,99/2,99/6,99 € (4,29/12,99/29,99 zł, BLIK), без подписки. Товары созданы в тестовом режиме скриптом `backend/scripts/stripe_setup.py`.
+- Webhook `/api/v1/billing/webhook` с проверкой подписи начисляет примерки один раз; возврат и спор забирают их обратно.
+- Вход по 6-значному коду на почту (Resend); каждая генерация списывает 1 примерку, неудачная — возвращает.
+
+## Перед запуском
+1. Хостинг для backend (Railway/Render/VPS) и домен; `PUBLIC_BASE_URL`.
+2. Webhook в Stripe Dashboard → `STRIPE_WEBHOOK_SECRET`.
+3. Resend: ключ и подтверждённый домен для писем.
+4. Gemini: включить billing.
+5. Stripe: активировать аккаунт, включить BLIK/Apple Pay/Google Pay в настройках способов оплаты, решить вопрос НДС (Stripe Tax, OSS), перейти на live-ключ (лучше restricted key `rk_live_`).

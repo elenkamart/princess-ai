@@ -12,3 +12,4 @@ class TryOnRequest(BaseModel):
 class TryOnResponse(BaseModel):
     look_id: str
     image: str = Field(description="Generated image as a data URL.")
+    credits: int | None = Field(default=None, description="Try-ons left after this one.")
