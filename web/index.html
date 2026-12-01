@@ -506,8 +506,13 @@ const UI = {
 };
 
 /* ---------- items: crop [img, x%, y%, zoom] + names in LANGS order ---------- */
-const IMG = {lace:"assets/lace.jpg", navy:"assets/navy.jpg", burgundy:"assets/burgundy.jpg", trench:"assets/trench.jpg", budapest:"assets/budapest.jpg", olive:"assets/olive.jpg", shopping:"assets/shopping.jpg", rose:"assets/rose.jpg", emerald:"assets/emerald.jpg", golden:"assets/golden.jpg", check:"assets/check.jpg", taupe:"assets/taupe.jpg", teddy:"assets/teddy.jpg", denim:"assets/denim.jpg", tweed:"assets/tweed.jpg", mocha:"assets/mocha.jpg", pastel:"assets/pastel.jpg", plaid:"assets/plaid.jpg"};
+const IMG = {lace:"assets/lace.jpg", navy:"assets/navy.jpg", burgundy:"assets/burgundy.jpg", trench:"assets/trench.jpg", budapest:"assets/budapest.jpg", olive:"assets/olive.jpg", shopping:"assets/shopping.jpg", rose:"assets/rose.jpg", emerald:"assets/emerald.jpg", golden:"assets/golden.jpg", check:"assets/check.jpg", taupe:"assets/taupe.jpg", teddy:"assets/teddy.jpg", denim:"assets/denim.jpg", tweed:"assets/tweed.jpg", mocha:"assets/mocha.jpg", pastel:"assets/pastel.jpg", plaid:"assets/plaid.jpg", knit:"assets/knit.jpg"};
 const ITEMS = {
+  cropleather:[["knit",55,41,2.4],"Короткая кожаная куртка шоколад","Krótka skórzana kurtka w kolorze czekolady","Cropped chocolate leather jacket","Kurze Lederjacke in Schokobraun","Коротка шкіряна куртка шоколадна","Veste courte en cuir chocolat","Chaqueta corta de piel chocolate","Giacca corta in pelle cioccolato"],
+  knitturtle:[["knit",54,38,5.0],"Трикотажная водолазка шоколад","Dzianinowy golf w kolorze czekolady","Chocolate knit turtleneck","Strick-Rollkragenpullover in Schokobraun","Трикотажна водолазка шоколадна","Col roulé en maille chocolat","Jersey de cuello alto de punto chocolate","Dolcevita in maglia cioccolato"],
+  knitskirt:[["knit",58,72,2.4],"Длинная трикотажная юбка","Długa dzianinowa spódnica","Long knit maxi skirt","Langer Strick-Maxirock","Довга трикотажна спідниця","Jupe longue en maille","Falda larga de punto","Gonna lunga in maglia"],
+  blacktote:[["knit",79,81,4.0],"Коричневая кожаная сумка-тоут","Brązowa skórzana torba tote","Brown leather tote","Braune Leder-Tote","Коричнева шкіряна сумка-тоут","Cabas en cuir marron","Bolso tote de piel marrón","Borsa tote in pelle marrone"],
+  blackankle:[["knit",55,100,4.0],"Коричневые ботильоны","Brązowe botki","Brown ankle boots","Braune Stiefeletten","Коричневі черевики","Bottines marron","Botines marrones","Stivaletti marroni"],
   wineleather:[["plaid",50,30,2.8],"Бордовая кожаная рубашка с поясом","Bordowa skórzana koszula z paskiem","Burgundy belted leather shirt","Bordeauxrotes Lederhemd mit Gürtel","Бордова шкіряна сорочка з поясом","Chemise en cuir bordeaux ceinturée","Camisa de piel burdeos con cinturón","Camicia in pelle bordeaux con cintura"],
   plaidskirt:[["plaid",50,64,2.4],"Юбка-миди в клетку","Spódnica midi w kratę","Plaid midi skirt","Karierter Midirock","Спідниця-міді в клітинку","Jupe midi à carreaux","Falda midi de cuadros","Gonna midi a quadri"],
   winetote:[["plaid",62,62,4.0],"Бордовая кожаная сумка","Bordowa skórzana torba","Burgundy leather tote","Bordeauxrote Ledertasche","Бордова шкіряна сумка","Sac en cuir bordeaux","Bolso de piel burdeos","Borsa in pelle bordeaux"],
@@ -584,6 +589,9 @@ const ITEMS = {
 
 /* ---------- looks ---------- */
 const LOOKS = [
+  {id:"knit", video:"assets/knit.mp4", poster:"assets/knit.jpg", items:["cropleather","knitturtle","knitskirt","blacktote","blackankle"],
+   t:["Кожа и трикотаж","Skóra i dzianina","Leather & Knit","Leder & Strick","Шкіра і трикотаж","Cuir & maille","Piel y punto","Pelle e maglia"],
+   s:["Тёплый шоколад и длина макси","Ciepła czekolada i długość maxi","Warm chocolate and a maxi length","Warmes Schokobraun und Maxilänge","Теплий шоколад і довжина максі","Chocolat chaud et longueur maxi","Chocolate cálido y largo maxi","Cioccolato caldo e lunghezza maxi"]},
   {id:"plaid", video:"assets/plaid.mp4", poster:"assets/plaid.jpg", items:["wineleather","plaidskirt","winetote","ankleboots"],
    t:["Бордо и клетка","Bordo i krata","Burgundy & Plaid","Bordeaux & Karo","Бордо і клітинка","Bordeaux & carreaux","Burdeos y cuadros","Bordeaux e quadri"],
    s:["Кожа, клетка и длина миди","Skóra, krata i długość midi","Leather, plaid and a midi length","Leder, Karo und Midilänge","Шкіра, клітинка й довжина міді","Cuir, carreaux et longueur midi","Piel, cuadros y largo midi","Pelle, quadri e lunghezza midi"]},
