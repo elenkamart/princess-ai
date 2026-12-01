@@ -160,6 +160,11 @@ header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:va
 .msg{min-height:1.5em;color:#F2B8A8;font-size:14px;max-width:60ch;margin:0}
 .privacy{color:#B9AC8C;font-size:12.5px;max-width:60ch;margin:0}
 
+.fitfields{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.fitfields label{display:grid;gap:4px;font:500 11px/1.2 var(--label);letter-spacing:.12em;text-transform:uppercase;color:var(--mustard)}
+.fitfields input,.fitfields select{font:500 15px/1.2 var(--body);padding:9px 10px;border:1.5px solid var(--mustard);background:#2A231B;color:var(--paper);border-radius:0;width:100%;min-width:0}
+.fithint{margin:0;color:#B9AC8C;font-size:12px}
+
 /* how */
 .how{padding-block:56px}
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:22px;counter-reset:s}
@@ -329,6 +334,11 @@ footer p{margin:6px 0 0;color:var(--ink-soft)}
           <input type="file" id="file" accept="image/jpeg,image/png,image/webp" hidden>
         </div>
         <div class="row-btns"><button class="pill outline" id="change" hidden><span data-t="change">Другое фото</span></button></div>
+        <div class="fitfields">
+          <label><span data-t="height_label">Ваш рост, см</span><input id="heightIn" type="number" inputmode="numeric" min="120" max="220" step="1" placeholder="165"></label>
+          <label><span data-t="size_label">Размер</span><select id="sizeIn"><option value="">—</option><option>XS</option><option>S</option><option>M</option><option>L</option><option>XL</option><option>XXL</option><option>XXXL</option></select></label>
+        </div>
+        <p class="fithint" data-t="fit_hint"></p>
       </div>
       <div class="panel">
         <span class="lbl" data-t="step2">2 · Образ</span>
@@ -480,6 +490,9 @@ const UI = {
   paid_ok:["Оплата прошла! Примерки: {n}","Płatność przyjęta! Przymiarki: {n}","Payment received! Try-ons: {n}","Zahlung erhalten! Anproben: {n}","Оплату отримано! Примірки: {n}","Paiement reçu ! Essayages : {n}","¡Pago recibido! Pruebas: {n}","Pagamento ricevuto! Prove: {n}"],
   paid_wait:["Оплата ещё обрабатывается. Обновите страницу через минуту.","Płatność jest przetwarzana. Odśwież stronę za minutę.","Payment is still processing. Refresh in a minute.","Die Zahlung wird verarbeitet. Lade die Seite in einer Minute neu.","Оплата ще обробляється. Оновіть сторінку за хвилину.","Paiement en cours. Actualisez dans une minute.","El pago se está procesando. Recarga en un minuto.","Pagamento in elaborazione. Ricarica tra un minuto."],
   top:["Наверх","Do góry","Top","Nach oben","Нагору","Haut","Arriba","Su"],
+  height_label:["Ваш рост, см","Twój wzrost, cm","Your height, cm","Deine Größe, cm","Ваш зріст, см","Votre taille, cm","Tu altura, cm","La tua altezza, cm"],
+  size_label:["Размер одежды","Rozmiar ubrań","Clothing size","Konfektionsgröße","Розмір одягу","Taille de vêtement","Talla de ropa","Taglia"],
+  fit_hint:["Необязательно, но так длина вещей будет точнее. Примерка показывает, как образ будет выглядеть на вас, и не заменяет таблицу размеров.","Opcjonalnie, ale długość ubrań będzie dokładniejsza. Przymiarka pokazuje, jak stylizacja będzie wyglądać na Tobie, i nie zastępuje tabeli rozmiarów.","Optional, but garment lengths will be more accurate. The try-on shows how the look will appear on you; it doesn't replace a size chart.","Optional, aber die Längen werden genauer. Die Anprobe zeigt, wie der Look an dir aussieht, und ersetzt keine Größentabelle.","Необов'язково, але довжина речей буде точнішою. Примірка показує, як образ виглядатиме на вас, і не замінює таблицю розмірів.","Facultatif, mais les longueurs seront plus justes. L'essayage montre l'allure du look sur vous ; il ne remplace pas un guide des tailles.","Opcional, pero los largos serán más precisos. La prueba muestra cómo te quedará el look; no sustituye a una guía de tallas.","Facoltativo, ma le lunghezze saranno più precise. La prova mostra come ti starà il look; non sostituisce una tabella taglie."],
   marquee:[
     ["Примерь на себя","8 языков","Осень–зима 2026","Видео со съёмок","Результат за минуту"],
     ["Przymierz na sobie","8 języków","Jesień–zima 2026","Filmy z sesji","Wynik w minutę"],
@@ -869,7 +882,11 @@ $("#generate").onclick = async () => {
   const lk = LOOKS[cur];
   $("#resSlot").innerHTML = `<img src="${lk.poster || lk.img}" alt="" style="filter:blur(6px) brightness(.7)"><div class="loading">${esc(t("generating"))}</div>`;
   try {
-    const {res, data} = await api("/try-on", {method:"POST", body: JSON.stringify({look_id: lk.id, photo: photoUrl})});
+    const h = parseInt($("#heightIn").value, 10), sz = $("#sizeIn").value;
+    const body = {look_id: lk.id, photo: photoUrl};
+    if (h >= 120 && h <= 220) body.height_cm = h;
+    if (sz) body.size = sz;
+    const {res, data} = await api("/try-on", {method:"POST", body: JSON.stringify(body)});
     if (res.status === 401){ token = null; me = null; store.set("pai-token", null); renderAcct(); throw "open_buy"; }
     if (res.status === 402){ if (me) me.credits = 0; renderAcct(); throw "open_buy"; }
     if (!res.ok) throw res.status === 429 ? "err_rate" : res.status === 503 ? "err_offline" : (res.status === 400 || res.status === 413) ? "err_photo" : "err_generic";
@@ -887,6 +904,12 @@ $("#generate").onclick = async () => {
     else say(typeof err === "string" ? err : "err_offline");
   } finally { busy = false; $("#generate").disabled = false; }
 };
+
+/* remember height and size on this device */
+$("#heightIn").value = store.get("pai-height") || "";
+$("#sizeIn").value = store.get("pai-size") || "";
+$("#heightIn").addEventListener("change", e => store.set("pai-height", e.target.value || null));
+$("#sizeIn").addEventListener("change", e => store.set("pai-size", e.target.value || null));
 
 applyLang(); place(); restart(); refreshMe(); handleReturn();
 })();

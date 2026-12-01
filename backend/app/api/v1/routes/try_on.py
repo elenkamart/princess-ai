@@ -34,7 +34,7 @@ def try_on(payload: TryOnRequest, token: str | None = Depends(bearer_token), sto
         if not store.spend_credit(email):
             return _error(402, "no_credits", "No try-ons left. Buy a pack to continue.")
     try:
-        image = get_service().generate(payload.look_id, payload.photo)
+        image = get_service().generate(payload.look_id, payload.photo, payload.height_cm, payload.size)
     except TryOnError as err:
         if email:
             store.add_credits(email, 1)  # a failed generation does not cost a try-on

@@ -86,12 +86,33 @@ def look_image(look_id: str) -> bytes:
     return (LOOKS_DIR / name).read_bytes()
 
 
-def build_payload(photo_mime: str, photo: bytes, look: bytes) -> dict:
+MODEL_HEIGHT_CM = 175
+
+
+def build_prompt(height_cm: int | None = None, size: str | None = None) -> str:
+    """The base instruction plus, when given, the person's real height and usual size."""
+    extra = []
+    if height_cm:
+        extra.append(
+            f"The person in Image 1 is {height_cm} cm tall; the model in Image 2 is about {MODEL_HEIGHT_CM} cm tall. "
+            f"Scale every garment to a {height_cm} cm body: hems, sleeves, coat and skirt lengths and trouser breaks "
+            "must fall where they really would on this person (longer relative to the body on a shorter person, "
+            "shorter on a taller one). Do not change the person's height or proportions to match the model."
+        )
+    if size:
+        extra.append(
+            f"The person usually wears clothing size {size}; show each garment in that size, fitted and draped "
+            "naturally on their body."
+        )
+    return " ".join([PROMPT, *extra])
+
+
+def build_payload(photo_mime: str, photo: bytes, look: bytes, prompt: str = PROMPT) -> dict:
     return {
         "contents": [
             {
                 "parts": [
-                    {"text": PROMPT},
+                    {"text": prompt},
                     {"inline_data": {"mime_type": photo_mime, "data": base64.b64encode(photo).decode()}},
                     {"inline_data": {"mime_type": "image/jpeg", "data": base64.b64encode(look).decode()}},
                 ]
@@ -126,12 +147,12 @@ class TryOnService:
         self.timeout = timeout
         self.transport = transport
 
-    def generate(self, look_id: str, photo_data_url: str) -> str:
+    def generate(self, look_id: str, photo_data_url: str, height_cm: int | None = None, size: str | None = None) -> str:
         if not self.api_key:
             raise TryOnError(503, "not_configured", "Image generation is not configured (GEMINI_API_KEY).")
         look = look_image(look_id)
         mime, photo = decode_photo(photo_data_url)
-        payload = build_payload(mime, photo, look)
+        payload = build_payload(mime, photo, look, build_prompt(height_cm, size))
         try:
             with httpx.Client(timeout=self.timeout, transport=self.transport) as client:
                 response = client.post(

@@ -106,3 +106,22 @@ def test_no_credits(monkeypatch, paid_user, fresh_store) -> None:
     response = client.post("/api/v1/try-on", headers=paid_user, json={"look_id": "rose", "photo": PHOTO})
     assert response.status_code == 402
     assert response.json()["code"] == "no_credits"
+
+
+def test_height_and_size_reach_the_prompt(monkeypatch, paid_user) -> None:
+    seen = {}
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        seen["text"] = json.loads(request.content)["contents"][0]["parts"][0]["text"]
+        return httpx.Response(200, json={"candidates": [{"content": {"parts": [{"inlineData": {"mimeType": "image/png", "data": "iVBORw0KGgo="}}]}}]})
+
+    use_service(monkeypatch, handler)
+    response = client.post("/api/v1/try-on", headers=paid_user, json={"look_id": "rose", "photo": PHOTO, "height_cm": 158, "size": "XL"})
+    assert response.status_code == 200
+    assert "158 cm tall" in seen["text"] and "size XL" in seen["text"]
+
+
+def test_rejects_impossible_height(monkeypatch, paid_user) -> None:
+    use_service(monkeypatch)
+    response = client.post("/api/v1/try-on", headers=paid_user, json={"look_id": "rose", "photo": PHOTO, "height_cm": 20})
+    assert response.status_code == 422
