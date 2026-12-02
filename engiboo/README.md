@@ -17,8 +17,14 @@ Platforma marki **Engiboo** (Andy’s Easy English): strona dla rodziców z paki
 Plus 89 zł (+ rozmowy z Boo) · Rodzina 129 zł (+ do 3 dzieci). Za darmo: tematy Zwierzęta i Kolory.
 Ceny zmieniasz w `netlify/lib/engiboo.mjs` (PLANS), w `public/index.html` i w regulaminie, potem uruchamiasz `setup-stripe` ponownie.
 
-**Gry:** Słuchaj i wskaż · Memory · Powiedz to! (rozpoznawanie mowy) · Ułóż słowo (od 7 lat).
-**Poziomy:** Maluch 4–6 lat (bez czytania), Odkrywca 7–10 lat.
+**Poziomy i gry:**
+- **Maluch (4–6 lat)** – ponad 150 słów z obrazkami: Słuchaj i wskaż · Memory (obrazek–obrazek) · Powiedz to!
+- **Odkrywca (7–10 lat, A1–A2)** – 80 zdań z gramatyką: Słuchaj i zrozum · Uzupełnij zdanie · Ułóż zdanie ·
+  Powiedz zdanie · Ułóż słowo · Memory (angielski–polski). Zdania: `ENGIBOO_SENTENCES` w `public/js/words.js`.
+
+**Głos:** nagrania w `public/audio/` (naturalny głos Gemini TTS „Leda”), lista w `public/js/audio.js`.
+Po zmianie słów lub zdań: `GEMINI_API_KEY=… node scripts/make-audio.mjs` (dogrywa tylko brakujące nagrania, wymaga ffmpeg).
+Gdy nagrania brak, gra używa głosu przeglądarki.
 
 ### Jak działa dostęp
 1. Rodzic płaci przez Stripe Checkout → `sukces.html` pokazuje **kod dostępu** (np. `ABCD-2345`), zapisany w Stripe przy kliencie.

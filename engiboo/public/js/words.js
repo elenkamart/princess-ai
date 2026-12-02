@@ -70,6 +70,112 @@ window.ENGIBOO_TOPICS = [
   }
 })();
 
+// Odkrywca (7–10): sentences at A1/A2 level. {word} marks the gap; x = wrong options.
+window.ENGIBOO_SENTENCES = {
+  animals: [
+    { s: "The elephant {is} very big.", pl: "Słoń jest bardzo duży.", x: ["are", "am"], e: "🐘" },
+    { s: "Giraffes {have} long necks.", pl: "Żyrafy mają długie szyje.", x: ["has", "is"], e: "🦒" },
+    { s: "A fish {can} swim, but it can't walk.", pl: "Ryba umie pływać, ale nie umie chodzić.", x: ["can't", "does"], e: "🐟" },
+    { s: "The cat is {under} the table.", pl: "Kot jest pod stołem.", x: ["on", "in"], e: "🐱" },
+    { s: "My dog {likes} playing with a ball.", pl: "Mój pies lubi bawić się piłką.", x: ["like", "liking"], e: "🐶" },
+    { s: "There {are} three ducks on the lake.", pl: "Na jeziorze są trzy kaczki.", x: ["is", "am"], e: "🦆" },
+    { s: "Monkeys love {eating} bananas.", pl: "Małpy uwielbiają jeść banany.", x: ["eat", "eats"], e: "🐵" },
+    { s: "A lion is {bigger} than a cat.", pl: "Lew jest większy niż kot.", x: ["big", "biggest"], e: "🦁" },
+    { s: "Penguins {can't} fly, but they can swim.", pl: "Pingwiny nie umieją latać, ale umieją pływać.", x: ["can", "are"], e: "🐧" },
+    { s: "{Do} you have a pet?", pl: "Czy masz zwierzątko?", x: ["Does", "Are"], e: "🐰" },
+  ],
+  colors: [
+    { s: "The sky {is} blue today.", pl: "Niebo jest dziś niebieskie.", x: ["are", "be"], e: "🌤️" },
+    { s: "Bananas {are} yellow.", pl: "Banany są żółte.", x: ["is", "am"], e: "🍌" },
+    { s: "My favourite colour {is} green.", pl: "Mój ulubiony kolor to zielony.", x: ["are", "has"], e: "💚" },
+    { s: "If you mix red and white, you get {pink}.", pl: "Gdy zmieszasz czerwony i biały, otrzymasz różowy.", x: ["blue", "black"], e: "🎨" },
+    { s: "If you mix blue and yellow, you get {green}.", pl: "Gdy zmieszasz niebieski i żółty, otrzymasz zielony.", x: ["orange", "purple"], e: "🎨" },
+    { s: "She {is} wearing a red dress.", pl: "Ona ma na sobie czerwoną sukienkę.", x: ["are", "have"], e: "👗" },
+    { s: "What colour {is} your bike?", pl: "Jakiego koloru jest twój rower?", x: ["are", "do"], e: "🚲" },
+    { s: "Snow is white and coal is {black}.", pl: "Śnieg jest biały, a węgiel jest czarny.", x: ["yellow", "pink"], e: "❄️" },
+    { s: "I {don't} like brown, I like purple.", pl: "Nie lubię brązowego, lubię fioletowy.", x: ["doesn't", "not"], e: "💜" },
+    { s: "The grass is {greener} after the rain.", pl: "Po deszczu trawa jest bardziej zielona.", x: ["green", "greenest"], e: "🌱" },
+  ],
+  food: [
+    { s: "I {eat} breakfast at seven o'clock.", pl: "Jem śniadanie o siódmej.", x: ["eats", "eating"], e: "🍳" },
+    { s: "She {drinks} milk every morning.", pl: "Ona pije mleko każdego ranka.", x: ["drink", "drinking"], e: "🥛" },
+    { s: "Can I have {an} apple, please?", pl: "Czy mogę prosić jabłko?", x: ["a", "many"], e: "🍎" },
+    { s: "There {is} some cheese in the fridge.", pl: "W lodówce jest trochę sera.", x: ["are", "am"], e: "🧀" },
+    { s: "We {are} having pizza for dinner.", pl: "Na kolację jemy pizzę.", x: ["is", "am"], e: "🍕" },
+    { s: "Carrots are good {for} you.", pl: "Marchewki są dla ciebie zdrowe.", x: ["to", "at"], e: "🥕" },
+    { s: "How {many} strawberries do you want?", pl: "Ile truskawek chcesz?", x: ["much", "more"], e: "🍓" },
+    { s: "Yesterday I {ate} a big piece of cake.", pl: "Wczoraj zjadłem duży kawałek ciasta.", x: ["eat", "eats"], e: "🍰" },
+    { s: "I'm hungry. {Let's} make a sandwich!", pl: "Jestem głodny. Zróbmy kanapkę!", x: ["Lets", "Let"], e: "🥪" },
+    { s: "Ice cream is {colder} than soup.", pl: "Lody są zimniejsze niż zupa.", x: ["cold", "coldest"], e: "🍦" },
+  ],
+  numbers: [
+    { s: "I {am} eight years old.", pl: "Mam osiem lat.", x: ["is", "have"], e: "🎂" },
+    { s: "There are seven days in a {week}.", pl: "Tydzień ma siedem dni.", x: ["month", "year"], e: "📅" },
+    { s: "Two plus three {is} five.", pl: "Dwa plus trzy to pięć.", x: ["has", "do"], e: "➕" },
+    { s: "Ten minus four is {six}.", pl: "Dziesięć minus cztery to sześć.", x: ["five", "seven"], e: "➖" },
+    { s: "My sister {has} twelve pencils.", pl: "Moja siostra ma dwanaście ołówków.", x: ["have", "is"], e: "✏️" },
+    { s: "How {old} are you?", pl: "Ile masz lat?", x: ["many", "much"], e: "🧒" },
+    { s: "There are twenty children {in} my class.", pl: "W mojej klasie jest dwadzieścia dzieci.", x: ["on", "at"], e: "🏫" },
+    { s: "A spider has eight {legs}.", pl: "Pająk ma osiem nóg.", x: ["leg", "arms"], e: "🕷️" },
+    { s: "One hundred is {more} than fifty.", pl: "Sto to więcej niż pięćdziesiąt.", x: ["less", "many"], e: "💯" },
+    { s: "I go to bed at nine {o'clock}.", pl: "Chodzę spać o dziewiątej.", x: ["hours", "clock"], e: "🕘" },
+  ],
+  toys: [
+    { s: "This is {my} favourite teddy bear.", pl: "To mój ulubiony miś.", x: ["me", "I"], e: "🧸" },
+    { s: "Can you {play} the guitar?", pl: "Czy umiesz grać na gitarze?", x: ["plays", "playing"], e: "🎸" },
+    { s: "My pencils are {in} my school bag.", pl: "Moje ołówki są w plecaku.", x: ["at", "to"], e: "🎒" },
+    { s: "We {play} football after school.", pl: "Gramy w piłkę po szkole.", x: ["plays", "playing"], e: "⚽" },
+    { s: "He {has} a new robot.", pl: "On ma nowego robota.", x: ["have", "is"], e: "🤖" },
+    { s: "{Whose} kite is this?", pl: "Czyj to latawiec?", x: ["Who's", "Where"], e: "🪁" },
+    { s: "I need a ruler {to} draw a line.", pl: "Potrzebuję linijki, żeby narysować linię.", x: ["for", "and"], e: "📏" },
+    { s: "Please {don't} touch my computer.", pl: "Proszę, nie dotykaj mojego komputera.", x: ["doesn't", "not"], e: "💻" },
+    { s: "The puzzle is too {difficult} for me.", pl: "Ta układanka jest dla mnie za trudna.", x: ["difficulty", "difficultly"], e: "🧩" },
+    { s: "Last weekend we {flew} a kite.", pl: "W zeszły weekend puszczaliśmy latawiec.", x: ["fly", "flied"], e: "🪁" },
+  ],
+  body: [
+    { s: "I have two eyes and one {nose}.", pl: "Mam dwoje oczu i jeden nos.", x: ["noses", "ear"], e: "👃" },
+    { s: "I {brush} my teeth twice a day.", pl: "Myję zęby dwa razy dziennie.", x: ["brushes", "brushing"], e: "🦷" },
+    { s: "We hear {with} our ears.", pl: "Słyszymy uszami.", x: ["on", "by"], e: "👂" },
+    { s: "My feet {are} cold.", pl: "Mam zimne stopy.", x: ["is", "am"], e: "🦶" },
+    { s: "She {has} long brown hair.", pl: "Ona ma długie brązowe włosy.", x: ["have", "is"], e: "💇" },
+    { s: "Wash your {hands} before lunch.", pl: "Umyj ręce przed obiadem.", x: ["hand's", "handes"], e: "✋" },
+    { s: "My head {hurts}.", pl: "Boli mnie głowa.", x: ["hurt", "hurting"], e: "🤕" },
+    { s: "A giraffe's neck is {longer} than mine.", pl: "Szyja żyrafy jest dłuższa niż moja.", x: ["long", "longest"], e: "🦒" },
+    { s: "Touch your knees and {clap} your hands!", pl: "Dotknij kolan i klaśnij w dłonie!", x: ["claps", "clapping"], e: "👏" },
+    { s: "The brain {helps} us think.", pl: "Mózg pomaga nam myśleć.", x: ["help", "helping"], e: "🧠" },
+  ],
+  clothes: [
+    { s: "I {am} wearing a blue T-shirt.", pl: "Mam na sobie niebieską koszulkę.", x: ["is", "are"], e: "👕" },
+    { s: "Put on your coat, it's {cold}!", pl: "Załóż płaszcz, jest zimno!", x: ["hot", "sunny"], e: "🧥" },
+    { s: "These shoes {are} too small.", pl: "Te buty są za małe.", x: ["is", "am"], e: "👟" },
+    { s: "She wears glasses {because} she can't see well.", pl: "Ona nosi okulary, bo słabo widzi.", x: ["but", "so"], e: "👓" },
+    { s: "{Where} are my socks?", pl: "Gdzie są moje skarpetki?", x: ["What", "Who"], e: "🧦" },
+    { s: "In summer I wear a hat {and} sunglasses.", pl: "Latem noszę kapelusz i okulary przeciwsłoneczne.", x: ["but", "or"], e: "🕶️" },
+    { s: "My brother {doesn't} like wearing scarves.", pl: "Mój brat nie lubi nosić szalików.", x: ["don't", "isn't"], e: "🧣" },
+    { s: "Whose gloves {are} these?", pl: "Czyje to rękawiczki?", x: ["is", "has"], e: "🧤" },
+    { s: "Take off your boots, {please}.", pl: "Zdejmij kozaki, proszę.", x: ["thanks", "sorry"], e: "🥾" },
+    { s: "The queen is wearing a golden {crown}.", pl: "Królowa ma na głowie złotą koronę.", x: ["crowns", "cap"], e: "👑" },
+  ],
+  nature: [
+    { s: "It {is} raining today.", pl: "Dziś pada deszcz.", x: ["are", "has"], e: "🌧️" },
+    { s: "The sun {shines} in the sky.", pl: "Słońce świeci na niebie.", x: ["shine", "shining"], e: "☀️" },
+    { s: "In winter it {snows} a lot.", pl: "Zimą często pada śnieg.", x: ["snow", "snowing"], e: "❄️" },
+    { s: "There {is} a rainbow after the storm.", pl: "Po burzy jest tęcza.", x: ["are", "am"], e: "🌈" },
+    { s: "Birds build nests {in} trees.", pl: "Ptaki budują gniazda na drzewach.", x: ["at", "of"], e: "🐦" },
+    { s: "Mount Everest is the {highest} mountain in the world.", pl: "Mount Everest to najwyższa góra na świecie.", x: ["higher", "high"], e: "⛰️" },
+    { s: "Leaves {fall} from the trees in autumn.", pl: "Jesienią liście spadają z drzew.", x: ["falls", "falling"], e: "🍂" },
+    { s: "Don't {eat} wild mushrooms!", pl: "Nie jedz dzikich grzybów!", x: ["eats", "eating"], e: "🍄" },
+    { s: "We can see the moon and stars {at} night.", pl: "Nocą widzimy księżyc i gwiazdy.", x: ["in", "on"], e: "🌙" },
+    { s: "Yesterday {was} very windy.", pl: "Wczoraj było bardzo wietrznie.", x: ["is", "were"], e: "🌬️" },
+  ],
+};
+for (const list of Object.values(window.ENGIBOO_SENTENCES)) {
+  for (const it of list) {
+    it.gap = it.s.match(/\{([^}]+)\}/)[1];
+    it.full = it.s.replace(/[{}]/g, "");
+  }
+}
+
 // Starter phrases for chatting with Boo, by level.
 window.ENGIBOO_CHAT_IDEAS = {
   1: ["Hello Boo!", "I am happy.", "I like cats.", "Red!", "Bye bye!"],

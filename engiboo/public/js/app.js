@@ -3,6 +3,8 @@
   "use strict";
   const TOPICS = window.ENGIBOO_TOPICS;
   const IDEAS = window.ENGIBOO_CHAT_IDEAS;
+  const SENTENCES = window.ENGIBOO_SENTENCES || {};
+  const AUDIO = window.ENGIBOO_AUDIO || {};
   const $ = (sel, el = document) => el.querySelector(sel);
   const root = $("#screen");
   const STORE_KEY = "engiboo:v1";
@@ -22,8 +24,8 @@
   const hasBot = () => !!state.access?.bot;
   const maxKids = () => state.access?.kids || 1;
   const topicUnlocked = (t) => t.free || !!plan();
-  // Maluch (4–6) gets the basic words, Odkrywca (7–10) gets basic + harder words.
-  const wordsFor = (t) => (kid()?.level === 1 ? t.words.filter((w) => !w.adv) : t.words);
+  // Both levels practise all words; Odkrywca (7–10) also works with sentences and grammar.
+  const wordsFor = (t) => t.words;
 
   // ---------- helpers ----------
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -68,20 +70,52 @@
   if (synth) { loadVoices(); synth.onvoiceschanged = loadVoices; }
   function voiceFor(lang) {
     const base = lang.slice(0, 2);
-    return voices.find((v) => v.lang === lang && /female|zira|libby|sonia|samantha|google uk english female/i.test(v.name))
-      || voices.find((v) => v.lang === lang) || voices.find((v) => v.lang?.startsWith(base)) || null;
+    const ok = voices.filter((v) => v.lang?.replace("_", "-").startsWith(base));
+    const score = (v) => (v.lang?.replace("_", "-") === lang ? 4 : 0)
+      + (/natural|neural|online|enhanced|premium/i.test(v.name) ? 8 : 0)
+      + (/google/i.test(v.name) ? 3 : 0)
+      + (/female|libby|sonia|maisie|serena|kate|samantha|karen|zofia|ewa|paulina|agnieszka/i.test(v.name) ? 2 : 0);
+    return ok.sort((x, y) => score(y) - score(x))[0] || null;
   }
-  function speak(text, lang = "en-GB", rate = 0.85) {
+  function ttsSpeak(text, lang, rate) {
     return new Promise((resolve) => {
       if (!synth || !text) return resolve();
       synth.cancel();
       const u = new SpeechSynthesisUtterance(text);
-      u.lang = lang; u.rate = rate; u.pitch = 1.15;
+      u.lang = lang; u.rate = rate; u.pitch = 1.1;
       const v = voiceFor(lang); if (v) u.voice = v;
       u.onend = u.onerror = () => resolve();
       synth.speak(u);
-      setTimeout(resolve, Math.min(6000, 1200 + 90 * text.length));
+      setTimeout(resolve, Math.min(8000, 1500 + 110 * text.length));
     });
+  }
+  // Recorded voice clips (natural voice) with the browser voice as a fallback.
+  const audioKey = (text, lang) => (lang.startsWith("pl") ? "pl:" : "en:") +
+    String(text).toLowerCase().replace(/[^a-z0-9ąćęłńóśźż' ]/g, " ").replace(/\s+/g, " ").trim();
+  let clip = null, speechId = 0;
+  function stopAll() { speechId++; synth?.cancel(); if (clip) { clip.pause(); clip = null; } }
+  function playClip(src, id) {
+    return new Promise((resolve) => {
+      if (id !== speechId) return resolve(true);
+      const a = new Audio(src); clip = a;
+      const done = (ok) => { if (clip === a) clip = null; resolve(ok); };
+      a.onended = () => done(true); a.onerror = () => done(false);
+      a.play().catch(() => done(false));
+      setTimeout(() => done(true), 12000);
+    });
+  }
+  async function speak(text, lang = "en-GB", rate = 0.85) {
+    stopAll(); const id = speechId;
+    const src = AUDIO[audioKey(text, lang)];
+    if (src && (await playClip(src, id))) return;
+    if (id === speechId) return ttsSpeak(text, lang, rate);
+  }
+  const LETTER_NAMES = { a: "ay", b: "bee", c: "see", d: "dee", e: "ee", f: "eff", g: "gee", h: "aitch", i: "eye", j: "jay", k: "kay", l: "ell", m: "em", n: "en", o: "oh", p: "pee", q: "cue", r: "ar", s: "ess", t: "tee", u: "you", v: "vee", w: "double you", x: "ex", y: "why", z: "zed" };
+  async function speakLetter(l) {
+    stopAll(); const id = speechId;
+    const src = AUDIO["letter:" + l];
+    if (src && (await playClip(src, id))) return;
+    if (id === speechId) return ttsSpeak(LETTER_NAMES[l] || l, "en-GB", 0.8);
   }
   const sayPl = (t) => speak(t, "pl-PL", 1);
   const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
@@ -110,6 +144,15 @@
   }
   function heardMatches(alts, target) {
     const t = norm(target);
+    if (t.includes(" ")) {
+      // Sentence: at least 70% of the words must be heard (small mistakes allowed).
+      const tw = t.split(" ");
+      return alts.some((alt) => {
+        const hw = norm(alt).split(" ");
+        const hit = tw.filter((w) => hw.some((h) => h === w || (w.length > 3 && lev(h, w) <= 1))).length;
+        return hit / tw.length >= 0.7;
+      });
+    }
     return alts.some((alt) => norm(alt).split(" ").some((w) => w === t || (t.length > 3 && lev(w, t) <= 1)) || norm(alt) === t);
   }
 
@@ -156,12 +199,12 @@
         <button class="icon-btn" id="parents" aria-label="Dla rodziców">👪</button>
       </div>`;
     if (back) $("#back").onclick = back;
-    if (k) $("#who").onclick = () => { synth?.cancel(); showProfiles(); };
+    if (k) $("#who").onclick = () => { stopAll(); showProfiles(); };
     $("#parents").onclick = () => parentGate(showParent);
   }
 
   function render(html, back) {
-    synth?.cancel();
+    stopAll();
     bar(back);
     root.innerHTML = html;
     window.scrollTo(0, 0);
@@ -258,7 +301,7 @@
         <div class="boo-mini">${boo()}</div>
         <div class="say">${k.level === 1 ? `Hi, ${esc(k.name)}! Let's play!` : `Hi, ${esc(k.name)}! Ready for a challenge?`}<small>${k.level === 1 ? "Cześć! Wybierz temat." : "Cześć! Wybierz temat – czekają nowe słowa."}</small></div>
       </div>
-      <p class="level-badge">${k.level === 1 ? "🐣 Poziom: Maluch · 4–6 lat · obrazki i słuchanie" : "🚀 Poziom: Odkrywca · 7–10 lat · więcej słów, czytanie i pisanie"}</p>
+      <p class="level-badge">${k.level === 1 ? "🐣 Poziom: Maluch · 4–6 lat · słówka, obrazki i słuchanie" : "🚀 Poziom: Odkrywca · 7–10 lat · zdania, gramatyka, czytanie i mówienie"}</p>
       <div class="grid">
         <button class="tile wide" id="chatTile">
           <div class="boo-mini">${boo("wow")}</div>
@@ -266,11 +309,11 @@
         </button>
         ${TOPICS.map((t) => `<button class="tile ${topicUnlocked(t) ? "" : "locked"}" data-t="${t.id}">
             ${topicUnlocked(t) ? "" : '<span class="lock" aria-label="zablokowane">🔒</span>'}
-            <span class="big">${t.icon}</span>${t.pl}<span class="en">${t.en} · ${wordsFor(t).length} słów</span>
+            <span class="big">${t.icon}</span>${t.pl}<span class="en">${t.en} · ${k.level === 2 ? `${(SENTENCES[t.id] || []).length} zdań` : `${wordsFor(t).length} słów`}</span>
             <span class="stars">${"⭐".repeat(Math.min(5, Math.ceil(topicStars(k, t.id) / 2))) || "&nbsp;"}</span></button>`).join("")}
       </div>
       ${plan() ? "" : `<p class="note" style="margin-top:20px">Zwierzęta i Kolory są za darmo. Pozostałe tematy i rozmowy z Boo odblokujesz w pakiecie – poproś rodzica (👪).</p>`}`);
-    speak(k.level === 1 ? `Hi ${k.name}! Let's play!` : `Hi ${k.name}! Ready for a challenge?`);
+    speak(k.level === 1 ? "Hi there! Let's play!" : "Hi there! Ready for a challenge?");
     $("#chatTile").onclick = () => hasBot() ? showChat("free") : showLocked("chat");
     root.querySelectorAll("[data-t]").forEach((b) => b.onclick = () => {
       const t = TOPICS.find((x) => x.id === b.dataset.t);
@@ -295,17 +338,24 @@
   }
 
   // ---------- topic: choose a game ----------
+  // lv: which levels see the game. Maluch (1) = words with pictures; Odkrywca (2) = sentences and grammar.
   const GAMES = [
-    { id: "listen", icon: "👂", pl: "Słuchaj i wskaż", en: "Listen & tap", help: "Posłuchaj, co mówi Boo, i dotknij dobrego obrazka." },
-    { id: "memory", icon: "🃏", pl: "Memory", en: "Find pairs", help: "Odkrywaj karty i szukaj par." },
-    { id: "say", icon: "🎤", pl: "Powiedz to!", en: "Say it", help: "Posłuchaj Boo, naciśnij mikrofon i powtórz słowo po angielsku." },
-    { id: "spell", icon: "🔤", pl: "Ułóż słowo", en: "Spell it", help: "Ułóż słowo z literek.", level: 2 },
-    { id: "read", icon: "📖", pl: "Przeczytaj i wskaż", en: "Read & tap", help: "Przeczytaj słowo po angielsku i dotknij dobrego obrazka.", level: 2 },
+    { id: "understand", icon: "🎧", pl: "Słuchaj i zrozum", en: "Listen & understand", lv: [2], help: "Posłuchaj zdania po angielsku i wybierz, co ono znaczy po polsku." },
+    { id: "gap", icon: "🧩", pl: "Uzupełnij zdanie", en: "Fill the gap", lv: [2], help: "Przeczytaj zdanie i wybierz brakujące słowo." },
+    { id: "build", icon: "🧱", pl: "Ułóż zdanie", en: "Build a sentence", lv: [2], help: "Ułóż zdanie po angielsku. Dotykaj słów w dobrej kolejności." },
+    { id: "saysent", icon: "🗣️", pl: "Powiedz zdanie", en: "Say a sentence", lv: [2], help: "Posłuchaj zdania, naciśnij mikrofon i powiedz je po angielsku." },
+    { id: "listen", icon: "👂", pl: "Słuchaj i wskaż", en: "Listen & tap", lv: [1], help: "Posłuchaj, co mówi Boo, i dotknij dobrego obrazka." },
+    { id: "say", icon: "🎤", pl: "Powiedz to!", en: "Say it", lv: [1], help: "Posłuchaj Boo, naciśnij mikrofon i powtórz słowo po angielsku." },
+    { id: "spell", icon: "🔤", pl: "Ułóż słowo", en: "Spell it", lv: [2], help: "Posłuchaj słowa i ułóż je z literek." },
+    { id: "memory", icon: "🃏", pl: "Memory", en: "Find pairs", lv: [1, 2], help: "Odkrywaj karty i szukaj par." },
   ];
+  const G = (id) => GAMES.find((g) => g.id === id);
+  const sentencesFor = (t) => SENTENCES[t.id] || [];
 
   function showTopic(t) {
     const k = kid();
-    const games = GAMES.filter((g) => !g.level || g.level <= k.level);
+    const games = GAMES.filter((g) => g.lv.includes(k.level));
+    const sents = k.level === 2 ? sentencesFor(t) : [];
     render(`
       <h1>${t.icon} ${t.pl}</h1>
       <p class="sub">${t.en} · wybierz grę</p>
@@ -314,15 +364,19 @@
           <span class="stars">${"⭐".repeat(k.stars?.[t.id]?.[g.id] || 0) || "&nbsp;"}</span></button>`).join("")}
         ${hasBot() ? `<button class="tile" data-g="chat"><span class="big">💬</span>Rozmowa z Boo<span class="en">Talk about ${t.en.toLowerCase()}</span><span class="stars">&nbsp;</span></button>` : ""}
       </div>
+      ${sents.length ? `<h2 class="section-title">Zdania</h2>
+        <div class="sent-list">${sents.map((it, i) => `<button class="sent" data-s="${i}"><span class="se">${it.e}</span><span><strong>${esc(it.full)}</strong><small>${esc(it.pl)}</small></span><span aria-hidden="true">🔊</span></button>`).join("")}</div>` : ""}
       <h2 class="section-title">Słówka</h2>
       <div class="grid">${wordsFor(t).map((w, i) => `<button class="tile${w.c ? " colour" : ""}" data-w="${i}"${cc(w, "min-height:120px")}>${w.c ? "" : `<span class="big">${pic(w)}</span>`}<span class="w-en">${esc(w.en)}</span><span class="en">${esc(w.pl)}</span></button>`).join("")}</div>`,
       showHome);
+    const play = { listen: gameListen, memory: gameMemory, say: gameSay, spell: gameSpell, understand: gameUnderstand, gap: gameGap, build: gameBuild, saysent: gameSaySentence };
     root.querySelectorAll("[data-g]").forEach((b) => b.onclick = () => {
       const id = b.dataset.g;
       if (id === "chat") return showChat(t.id);
-      ({ listen: gameListen, memory: gameMemory, say: gameSay, spell: gameSpell, read: (x) => gameListen(x, true) })[id](t);
+      play[id](t);
     });
     root.querySelectorAll("[data-w]").forEach((b) => b.onclick = () => speak(wordsFor(t)[Number(b.dataset.w)].en));
+    root.querySelectorAll("[data-s]").forEach((b) => b.onclick = () => speak(sents[Number(b.dataset.s)].full));
   }
 
   function gameHeader(t, g, step, total) {
@@ -332,6 +386,7 @@
     </div>`;
   }
   function wireHelp(g) { const h = $("#help"); if (h) h.onclick = () => sayPl(g.help); }
+  const starsFor = (score, total) => (score >= total ? 3 : score >= total - 2 ? 2 : score >= Math.ceil(total / 3) ? 1 : 0);
 
   function showResult(t, gameId, stars, replay) {
     addStars(t.id, gameId, stars);
@@ -352,10 +407,12 @@
     $("#other").onclick = () => showTopic(t);
   }
 
-  // ---------- game 1: listen & tap ----------
-  function gameListen(t, reading = false) {
-    const g = reading ? GAMES[4] : GAMES[0], k = kid();
-    const rounds = 6, nOpt = k.level === 1 ? 3 : 4;
+  const PRAISE = ["Yes!", "Great!", "Well done!", "Super!"];
+
+  // ---------- Maluch: listen & tap ----------
+  function gameListen(t) {
+    const g = G("listen");
+    const rounds = 6, nOpt = 3;
     const ws = wordsFor(t), targets = pickN(ws, rounds);
     let i = 0, score = 0;
     function round() {
@@ -363,50 +420,52 @@
       const opts = shuffle([target, ...pickN(ws.filter((w) => w !== target && w.en !== target.en), nOpt - 1)]);
       let firstTry = true, locked = false;
       render(`${gameHeader(t, g, i, rounds)}
-        <div class="prompt">${reading
-          ? `<span class="read-word">${esc(target.en)}</span>`
-          : `<button class="speak-btn" id="say" aria-label="Posłuchaj jeszcze raz">🔊</button><span>${k.level === 2 ? "Listen and tap!" : ""}</span>`}</div>
-        <div class="options ${nOpt === 3 ? "three" : ""}">${opts.map((w, j) => `<button class="opt${w.c ? " colour" : ""}" data-j="${j}" aria-label="obrazek ${j + 1}"${cc(w)}>${pic(w)}</button>`).join("")}</div>`,
+        <div class="prompt"><button class="speak-btn" id="say" aria-label="Posłuchaj jeszcze raz">🔊</button></div>
+        <div class="options three">${opts.map((w, j) => `<button class="opt${w.c ? " colour" : ""}" data-j="${j}" aria-label="obrazek ${j + 1}"${cc(w)}>${pic(w)}</button>`).join("")}</div>`,
         () => showTopic(t));
       wireHelp(g);
       const ask = () => speak(target.en);
-      if (!reading) { $("#say").onclick = ask; setTimeout(ask, 300); }
+      $("#say").onclick = ask; setTimeout(ask, 300);
       root.querySelectorAll(".opt").forEach((b) => b.onclick = async () => {
         if (locked) return;
         const w = opts[Number(b.dataset.j)];
         if (w === target) {
           locked = true; b.classList.add("good"); if (firstTry) score++;
-          await speak(pickN(["Yes!", "Great!", "Well done!", "Super!"], 1)[0] + " " + target.en + "!");
-          i++; i < rounds ? round() : showResult(t, g.id, score >= rounds ? 3 : score >= rounds - 2 ? 2 : score >= 2 ? 1 : 0, () => gameListen(t, reading));
+          await speak(pickN(PRAISE, 1)[0]); await speak(target.en);
+          i++; i < rounds ? round() : showResult(t, g.id, starsFor(score, rounds), () => gameListen(t));
         } else {
           firstTry = false; b.classList.remove("bad"); void b.offsetWidth; b.classList.add("bad");
-          await speak(reading ? "Try again!" : "Try again! " + target.en);
+          await speak("Try again!"); await speak(target.en);
         }
       });
     }
     round();
   }
 
-  // ---------- game 2: memory ----------
+  // ---------- memory (Maluch: picture–picture, Odkrywca: English–Polish) ----------
   function gameMemory(t) {
-    const g = GAMES[1], k = kid();
+    const g = G("memory"), k = kid();
     const pairs = k.level === 1 ? 4 : 6;
     const words = pickN(wordsFor(t), pairs);
-    const cards = shuffle(words.flatMap((w, idx) => [{ idx, kind: "pic", w }, { idx, kind: k.level === 1 ? "pic" : "word", w }]));
+    const cards = shuffle(words.flatMap((w, idx) => k.level === 1
+      ? [{ idx, kind: "pic", w }, { idx, kind: "pic", w }]
+      : [{ idx, kind: "en", w }, { idx, kind: "pl", w }]));
+    const face = (c) => c.kind === "pic"
+      ? `<div class="face front${c.w.c ? " colour" : ""}"${cc(c.w)}>${pic(c.w)}</div>`
+      : `<div class="face front word ${c.kind}">${esc(c.kind === "en" ? c.w.en : c.w.pl)}</div>`;
     let open = [], found = 0, moves = 0, busy = false;
     render(`${gameHeader(t, g, 0, pairs)}
       <div class="memory">${cards.map((c, j) => `<button class="card-m" data-j="${j}" aria-label="karta ${j + 1}"><div class="inner">
-        <div class="face back">?</div>
-        <div class="face front ${c.kind === "word" ? "word" : ""}${c.kind === "pic" && c.w.c ? " colour" : ""}"${c.kind === "pic" ? cc(c.w) : ""}>${c.kind === "word" ? esc(c.w.en) : pic(c.w)}</div></div></button>`).join("")}</div>`,
+        <div class="face back">?</div>${face(c)}</div></button>`).join("")}</div>`,
       () => showTopic(t));
     wireHelp(g);
-    sayPl("Znajdź pary!");
+    sayPl(k.level === 1 ? "Znajdź pary!" : "Połącz słowo angielskie z polskim.");
     const progress = $(".progress > i");
     root.querySelectorAll(".card-m").forEach((b) => b.onclick = async () => {
       const c = cards[Number(b.dataset.j)];
       if (busy || b.classList.contains("open") || b.classList.contains("done")) return;
       b.classList.add("open"); open.push(b);
-      speak(c.w.en);
+      if (c.kind !== "pl") speak(c.w.en);
       if (open.length < 2) return;
       moves++; busy = true;
       const [a, d] = open.map((x) => cards[Number(x.dataset.j)]);
@@ -427,70 +486,91 @@
     });
   }
 
-  // ---------- game 3: say it ----------
+  // ---------- speaking (shared by "Powiedz to!" and "Powiedz zdanie") ----------
+  // The child moves on only by saying it or by pressing "Dalej" – never automatically.
+  function speakingRound({ t, g, step, total, cardHtml, target, card = "", cardAttrs = "", rate = 0.8, onDone }) {
+    let tries = 0, moving = false;
+    render(`${gameHeader(t, g, step, total)}
+      <div class="say-card${card}"${cardAttrs}>
+        ${cardHtml}
+        <button class="speak-btn" id="say" aria-label="Posłuchaj" style="margin-top:14px">🔊</button>
+        <button class="mic" id="mic" aria-label="${Recognition ? "Naciśnij i mów" : "Powiedziałem"}">${Recognition ? "🎤" : "✔️"}</button>
+        <div class="heard" id="heard">${Recognition ? "Naciśnij mikrofon i mów" : "Powiedz to głośno i naciśnij ✔️"}</div>
+        <button class="btn btn-ghost" id="skip" hidden style="margin-top:12px">Dalej ➜</button>
+      </div>`, () => showTopic(t));
+    wireHelp(g);
+    const ask = () => speak(target, "en-GB", rate);
+    $("#say").onclick = ask; setTimeout(ask, 300);
+    const go = async (ok) => {
+      if (moving) return; moving = true;
+      await speak(ok ? "Great!" : "Good try!");
+      onDone(ok);
+    };
+    $("#skip").onclick = () => go(false);
+    $("#mic").onclick = async () => {
+      if (!Recognition) return go(true);
+      const mic = $("#mic"), heard = $("#heard");
+      if (mic.classList.contains("listening") || moving) return;
+      stopAll();
+      await wait(250); // let Boo's voice stop so the mic does not hear it
+      mic.classList.add("listening"); heard.textContent = "Słucham… mów teraz!";
+      const { alts, error } = await listen("en-US");
+      mic.classList.remove("listening");
+      if (["not-allowed", "service-not-allowed", "audio-capture"].includes(error)) {
+        heard.textContent = "Mikrofon jest wyłączony. Rodzic może na niego zezwolić w ustawieniach przeglądarki (ikona kłódki przy adresie strony).";
+        $("#skip").hidden = false;
+        return;
+      }
+      if (!alts.length) {
+        heard.textContent = "Nic nie słyszę 🙉 Naciśnij 🎤 i powiedz głośniej!";
+        sayPl("Nic nie słyszę. Powiedz głośniej.");
+        return;
+      }
+      tries++;
+      if (heardMatches(alts, target)) { heard.textContent = `✅ ${alts[0]}`; return go(true); }
+      heard.textContent = `Usłyszałem: „${alts[0]}” – spróbuj jeszcze raz!`;
+      if (tries >= 2) $("#skip").hidden = false;
+      await speak("Try again!"); speak(target, "en-GB", rate);
+    };
+  }
+
   function gameSay(t) {
-    const g = GAMES[2], k = kid();
+    const g = G("say");
     const rounds = 5, words = pickN(wordsFor(t), rounds);
     let i = 0, score = 0;
-    function round() {
-      const w = words[i]; let tries = 0;
-      render(`${gameHeader(t, g, i, rounds)}
-        <div class="say-card${w.c ? " colour" : ""}"${cc(w)}>
-          ${w.c ? "" : `<div class="pic">${pic(w)}</div>`}
-          <div class="word">${esc(w.en)}</div>
-          <div class="pl">${esc(w.pl)}</div>
-          <button class="speak-btn" id="say" aria-label="Posłuchaj" style="margin-top:14px">🔊</button>
-          <button class="mic" id="mic" aria-label="${Recognition ? "Naciśnij i powiedz" : "Powiedziałem"}">${Recognition ? "🎤" : "✔️"}</button>
-          <div class="heard" id="heard">${Recognition ? "Naciśnij mikrofon i powiedz słowo" : "Powiedz słowo głośno i naciśnij ✔️"}</div>
-          <button class="btn btn-ghost" id="skip" hidden style="margin-top:12px">Dalej ➜</button>
-        </div>`, () => showTopic(t));
-      wireHelp(g);
-      const ask = () => speak(w.en, "en-GB", 0.75);
-      $("#say").onclick = ask; setTimeout(ask, 300);
-      const next = async (ok) => {
-        if (ok) score++;
-        await speak(ok ? `Great! ${w.en}!` : "Good try!");
-        i++; i < rounds ? round() : showResult(t, g.id, score >= 5 ? 3 : score >= 3 ? 2 : 1, () => gameSay(t));
-      };
-      let moving = false;
-      const go = (ok) => { if (moving) return; moving = true; next(ok); };
-      // The child moves on only by saying the word or by pressing "Dalej" – never automatically.
-      $("#skip").onclick = () => go(false);
-      $("#mic").onclick = async () => {
-        if (!Recognition) return go(true);
-        const mic = $("#mic"), heard = $("#heard");
-        if (mic.classList.contains("listening") || moving) return;
-        synth?.cancel();
-        await wait(250); // let Boo's voice stop so the mic does not hear it
-        mic.classList.add("listening"); heard.textContent = "Słucham… powiedz słowo!";
-        const { alts, error } = await listen("en-US");
-        mic.classList.remove("listening");
-        if (["not-allowed", "service-not-allowed", "audio-capture"].includes(error)) {
-          heard.textContent = "Mikrofon jest wyłączony. Rodzic może na niego zezwolić w ustawieniach przeglądarki (ikona kłódki przy adresie strony).";
-          $("#skip").hidden = false;
-          return;
-        }
-        if (!alts.length) {
-          // Nothing heard: not a mistake, just try again.
-          heard.textContent = "Nic nie słyszę 🙉 Naciśnij 🎤 i powiedz głośniej!";
-          sayPl("Nic nie słyszę. Powiedz głośniej.");
-          return;
-        }
-        tries++;
-        if (heardMatches(alts, w.en)) { heard.textContent = `✅ ${alts[0]}`; return go(true); }
-        heard.textContent = `Usłyszałem: „${alts[0]}” – spróbuj jeszcze raz!`;
-        if (tries >= 2) $("#skip").hidden = false;
-        speak("Try again! " + w.en, "en-GB", 0.75);
-      };
-    }
+    const round = () => {
+      const w = words[i];
+      speakingRound({
+        t, g, step: i, total: rounds, target: w.en, card: w.c ? " colour" : "", cardAttrs: cc(w),
+        cardHtml: `${w.c ? "" : `<div class="pic">${pic(w)}</div>`}<div class="word">${esc(w.en)}</div><div class="pl">${esc(w.pl)}</div>`,
+        onDone: (ok) => { if (ok) score++; i++; i < rounds ? round() : showResult(t, g.id, starsFor(score, rounds), () => gameSay(t)); },
+      });
+    };
     round();
   }
 
-  // ---------- game 4: spell it ----------
+  function gameSaySentence(t) {
+    const g = G("saysent");
+    const rounds = 4, items = pickN(sentencesFor(t), rounds);
+    let i = 0, score = 0;
+    const round = () => {
+      const it = items[i];
+      speakingRound({
+        t, g, step: i, total: rounds, target: it.full, rate: 0.85,
+        cardHtml: `<div class="pic" style="height:90px;font-size:4rem">${it.e}</div><div class="sentence">${esc(it.full)}</div><div class="pl">${esc(it.pl)}</div>`,
+        onDone: (ok) => { if (ok) score++; i++; i < rounds ? round() : showResult(t, g.id, starsFor(score, rounds), () => gameSaySentence(t)); },
+      });
+    };
+    round();
+  }
+
+  // ---------- Odkrywca: spell it (harder, longer words) ----------
   function gameSpell(t) {
-    const g = GAMES[3];
-    const pool = wordsFor(t).filter((w) => /^[a-z]{3,8}$/i.test(w.en));
-    const rounds = Math.min(5, pool.length), words = pickN(pool, rounds);
+    const g = G("spell");
+    let pool = wordsFor(t).filter((w) => /^[a-z]{4,10}$/i.test(w.en));
+    const long = pool.filter((w) => w.en.length >= 5);
+    if (long.length >= 6) pool = long;
+    const rounds = Math.min(6, pool.length), words = pickN(pool, rounds);
     let i = 0, score = 0;
     function round() {
       const w = words[i], letters = w.en.toLowerCase().split("");
@@ -500,6 +580,7 @@
       render(`${gameHeader(t, g, i, rounds)}
         <div class="say-card${w.c ? " colour" : ""}"${cc(w)}>
           ${w.c ? "" : `<div class="pic">${pic(w)}</div>`}
+          <div class="pl">${esc(w.pl)}</div>
           <button class="speak-btn" id="say" aria-label="Posłuchaj">🔊</button>
           <div class="spell-slots">${letters.map(() => `<div class="slot"></div>`).join("")}</div>
           <div class="tiles">${tiles.map((x, j) => `<button class="tile-l" data-j="${j}">${x.l}</button>`).join("")}</div>
@@ -512,11 +593,118 @@
         const x = tiles[Number(b.dataset.j)];
         if (x.l === letters[pos]) {
           slots[pos].textContent = x.l; slots[pos].classList.add("filled"); b.disabled = true; pos++;
-          speak(x.l, "en-GB", 1);
           if (pos === letters.length) {
             if (mistakes <= 1) score++;
-            await wait(400); await speak(`${w.en}! Well done!`);
-            i++; i < rounds ? round() : showResult(t, g.id, score >= rounds ? 3 : score >= rounds - 2 ? 2 : 1, () => gameSpell(t));
+            await wait(300); await speak(w.en); await speak("Well done!");
+            i++; i < rounds ? round() : showResult(t, g.id, starsFor(score, rounds), () => gameSpell(t));
+          } else speakLetter(x.l);
+        } else {
+          mistakes++; b.classList.remove("bad"); void b.offsetWidth; b.classList.add("bad");
+        }
+      });
+    }
+    round();
+  }
+
+  // ---------- Odkrywca: listen & understand (English sentence → Polish meaning) ----------
+  function gameUnderstand(t) {
+    const g = G("understand");
+    const all = sentencesFor(t), rounds = 6, items = pickN(all, rounds);
+    let i = 0, score = 0;
+    function round() {
+      const it = items[i];
+      const opts = shuffle([it, ...pickN(all.filter((x) => x !== it), 2)]);
+      let firstTry = true, locked = false;
+      render(`${gameHeader(t, g, i, rounds)}
+        <div class="prompt"><button class="speak-btn" id="say" aria-label="Posłuchaj jeszcze raz">🔊</button><span>Listen. What does it mean?</span></div>
+        <div class="choices-col">${opts.map((x, j) => `<button class="answer" data-j="${j}">${esc(x.pl)}</button>`).join("")}</div>
+        <p class="note" id="reveal" hidden></p>`, () => showTopic(t));
+      wireHelp(g);
+      const ask = () => speak(it.full, "en-GB", 0.85);
+      $("#say").onclick = ask; setTimeout(ask, 300);
+      root.querySelectorAll(".answer").forEach((b) => b.onclick = async () => {
+        if (locked) return;
+        if (opts[Number(b.dataset.j)] === it) {
+          locked = true; b.classList.add("good"); if (firstTry) score++;
+          const r = $("#reveal"); r.hidden = false; r.innerHTML = `<strong>${esc(it.full)}</strong>`;
+          await speak(pickN(PRAISE, 1)[0]); await wait(900);
+          i++; i < rounds ? round() : showResult(t, g.id, starsFor(score, rounds), () => gameUnderstand(t));
+        } else {
+          firstTry = false; b.classList.remove("bad"); void b.offsetWidth; b.classList.add("bad");
+          await speak("Try again!"); ask();
+        }
+      });
+    }
+    round();
+  }
+
+  // ---------- Odkrywca: fill the gap (grammar) ----------
+  function gameGap(t) {
+    const g = G("gap");
+    const rounds = 8, items = pickN(sentencesFor(t), rounds);
+    let i = 0, score = 0;
+    function round() {
+      const it = items[i];
+      const opts = shuffle([it.gap, ...it.x]);
+      const [before, after] = it.s.split(/\{[^}]+\}/);
+      let firstTry = true, locked = false;
+      render(`${gameHeader(t, g, i, rounds)}
+        <div class="say-card">
+          <div class="pic" style="height:90px;font-size:4rem">${it.e}</div>
+          <div class="sentence">${esc(before)}<span class="gap" id="gap">____</span>${esc(after)}</div>
+          <div class="pl">${esc(it.pl)}</div>
+          <div class="choices-row">${opts.map((o, j) => `<button class="answer" data-j="${j}">${esc(o)}</button>`).join("")}</div>
+        </div>`, () => showTopic(t));
+      wireHelp(g);
+      root.querySelectorAll(".answer").forEach((b) => b.onclick = async () => {
+        if (locked) return;
+        if (opts[Number(b.dataset.j)] === it.gap) {
+          locked = true; b.classList.add("good"); if (firstTry) score++;
+          const gap = $("#gap"); gap.textContent = it.gap; gap.classList.add("filled");
+          await speak(it.full, "en-GB", 0.85); await wait(300);
+          i++; i < rounds ? round() : showResult(t, g.id, starsFor(score, rounds), () => gameGap(t));
+        } else {
+          firstTry = false; b.classList.remove("bad"); void b.offsetWidth; b.classList.add("bad");
+          speak("Try again!");
+        }
+      });
+    }
+    round();
+  }
+
+  // ---------- Odkrywca: build a sentence (word order) ----------
+  function gameBuild(t) {
+    const g = G("build");
+    const rounds = 5, items = pickN(sentencesFor(t), rounds);
+    let i = 0, score = 0;
+    function round() {
+      const it = items[i];
+      // Tiles without capital letters and final punctuation, so they don't give away the order.
+      const words = it.full.split(" ").map((w, j) => (j === 0 && w !== "I" && !w.startsWith("I'") ? w[0].toLowerCase() + w.slice(1) : w).replace(/[.?!,]+$/, ""));
+      let tiles = shuffle(words.map((w, j) => ({ w, j })));
+      if (tiles.every((x, j) => x.j === j)) tiles = tiles.reverse();
+      let pos = 0, mistakes = 0;
+      render(`${gameHeader(t, g, i, rounds)}
+        <div class="say-card">
+          <div class="pic" style="height:80px;font-size:3.6rem">${it.e}</div>
+          <div class="pl" style="font-size:1.15rem">${esc(it.pl)}</div>
+          <div class="built" id="built" aria-live="polite"></div>
+          <div class="tiles words">${tiles.map((x, j) => `<button class="tile-w" data-j="${j}">${esc(x.w)}</button>`).join("")}</div>
+          <button class="speak-btn" id="say" aria-label="Posłuchaj zdania" style="margin-top:16px">🔊</button>
+        </div>`, () => showTopic(t));
+      wireHelp(g);
+      $("#say").onclick = () => speak(it.full, "en-GB", 0.85);
+      const built = $("#built");
+      root.querySelectorAll(".tile-w").forEach((b) => b.onclick = async () => {
+        const x = tiles[Number(b.dataset.j)];
+        if (x.w === words[pos]) {
+          const s = document.createElement("span"); s.textContent = x.w; built.appendChild(s);
+          b.disabled = true; pos++;
+          if (pos === words.length) {
+            if (mistakes <= 1) score++;
+            built.classList.add("done"); built.innerHTML = `<span>${esc(it.full)}</span>`;
+            await speak(it.full, "en-GB", 0.85); await speak(pickN(PRAISE, 1)[0]);
+            i++; i < rounds ? round() : showResult(t, g.id, starsFor(score, rounds), () => gameBuild(t));
           }
         } else {
           mistakes++; b.classList.remove("bad"); void b.offsetWidth; b.classList.add("bad");
@@ -580,7 +768,7 @@
     const m = $("#cmic");
     if (m) m.onclick = async () => {
       if (m.classList.contains("listening")) return;
-      synth?.cancel(); m.classList.add("listening");
+      stopAll(); m.classList.add("listening");
       await wait(250);
       const { alts, error } = await listen("en-US");
       m.classList.remove("listening");

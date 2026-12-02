@@ -6,7 +6,7 @@ const MODELS = (process.env.GEMINI_MODELS || "gemini-flash-lite-latest,gemini-fl
 
 const LEVELS = {
   1: "The child is 4-6 years old and is just starting English. Use 3-6 word sentences and the most basic words. After your English sentence, add a very short Polish translation in brackets.",
-  2: "The child is 7-10 years old and can read a little. Use short, simple sentences (max 10 words each). Add a Polish hint in brackets only for a new or difficult word.",
+  2: "The child is 7-10 years old and is at A1-A2 level (intermediate for their age). Use 2-3 natural sentences of up to 14 words, with varied grammar (present simple and continuous, past simple, can, comparatives, there is/are). Ask open questions (Why? What did you do...? Which do you prefer?). If the child makes a grammar mistake, recast the correct sentence kindly. Teach one new useful word per reply, with its Polish meaning in brackets. Otherwise no Polish.",
 };
 
 const TOPICS = {
