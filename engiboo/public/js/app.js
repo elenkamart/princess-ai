@@ -79,17 +79,26 @@
       + (/female|libby|sonia|maisie|serena|kate|samantha|karen|zofia|ewa|paulina|agnieszka/i.test(v.name) ? 2 : 0);
     return ok.sort((x, y) => score(y) - score(x))[0] || null;
   }
+  // Device voice (fallback). Each sentence is spoken separately so pauses are natural;
+  // questions get a higher pitch so they don't sound like statements.
   function ttsSpeak(text, lang, rate) {
-    return new Promise((resolve) => {
-      if (!synth || !text) return resolve();
-      synth.cancel();
-      const u = new SpeechSynthesisUtterance(text);
-      u.lang = lang; u.rate = Math.min(1.2, rate * (state.voice?.rate || 1)); u.pitch = 1.05;
+    if (!synth || !text) return Promise.resolve();
+    synth.cancel();
+    const id = speechId;
+    const parts = String(text).match(/[^.!?]+[.!?]*/g)?.map((x) => x.trim()).filter(Boolean) || [text];
+    const one = (t) => new Promise((resolve) => {
+      if (id !== speechId) return resolve();
+      const u = new SpeechSynthesisUtterance(t);
+      const question = /\?\s*$/.test(t), exclaim = /!\s*$/.test(t);
+      u.lang = lang;
+      u.rate = Math.min(1.2, rate * (state.voice?.rate || 1) * (question ? 0.95 : 1));
+      u.pitch = question ? 1.3 : exclaim ? 1.15 : 1.0;
       const v = voiceFor(lang); if (v) { try { u.voice = v; } catch { /* keep default voice */ } }
       u.onend = u.onerror = () => resolve();
       synth.speak(u);
-      setTimeout(resolve, Math.min(8000, 1500 + 110 * text.length));
+      setTimeout(resolve, Math.min(8000, 1500 + 110 * t.length));
     });
+    return parts.reduce((p, t, i) => p.then(() => (i ? wait(120) : null)).then(() => one(t)), Promise.resolve());
   }
   // Recorded voice clips (natural voice) with the browser voice as a fallback.
   const audioKey = (text, lang) => (lang.startsWith("pl") ? "pl:" : "en:") +
@@ -746,7 +755,21 @@
       logEl.appendChild(div); logEl.scrollTop = logEl.scrollHeight;
       return div;
     }
-    const speakBoo = (text) => speak(text.replace(/\([^)]*\)|\[[^\]]*\]/g, "").replace(/[\u{1F300}-\u{1FAFF}☀-➿]/gu, ""), "en-GB", 0.9);
+    // Boo's replies: natural expressive voice from the server; device voice if it is unavailable.
+    const voiceCache = new Map();
+    const speakBoo = async (text) => {
+      const plain = text.replace(/\([^)]*\)|\[[^\]]*\]/g, "").replace(/[\u{1F300}-\u{1FAFF}☀-➿]/gu, "").trim();
+      stopAll(); const id = speechId;
+      try {
+        let url = voiceCache.get(plain);
+        if (!url && state.access?.token) {
+          const res = await fetch("/api/speak", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ token: state.access.token, text: plain, level: k.level }) });
+          if (res.ok && (res.headers.get("content-type") || "").startsWith("audio/")) { url = URL.createObjectURL(await res.blob()); voiceCache.set(plain, url); }
+        }
+        if (url && id === speechId && (await playClip(url, id))) return;
+      } catch { /* fall back to the device voice */ }
+      if (id === speechId) ttsSpeak(plain, "en-GB", 0.9);
+    };
     async function send(text) {
       text = text.trim().slice(0, 200); if (!text) return;
       add("kid", text); log.push({ role: "kid", text });

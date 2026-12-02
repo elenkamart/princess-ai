@@ -9,7 +9,7 @@ import { fileURLToPath } from "node:url";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const pub = path.join(root, "public");
-const MODEL = process.env.TTS_MODEL || "gemini-3.8-flash-tts";
+const MODEL = process.env.TTS_MODEL || "gemini-2.5-flash-preview-tts";
 const VOICE = process.env.TTS_VOICE || "Leda";
 const GAP_MS = Number(process.env.TTS_GAP_MS || 21000); // free tier: ~3 requests per minute
 const tmp = fs.mkdtempSync(path.join(process.env.TMPDIR || "/tmp", "engiboo-tts-"));
@@ -42,8 +42,17 @@ for (const m of appJs.matchAll(/help: "([^"]+)"/g)) PL.add(m[1]);
 for (const p of PL) add("pl", "pl:" + norm(p), p, `audio/pl/${slug(p)}.mp3`);
 
 // ---- TTS ----
+// Style direction (not read aloud): lively, warm, clear, real question intonation.
+const STYLE = {
+  word: "Say each word like a warm, cheerful English teacher talking to a young child: clear, full and not clipped, natural pace, friendly and lively.",
+  letter: "Say the English name of each letter clearly and fully, like a friendly teacher spelling a word for a child.",
+  sentence: "Read like a warm, cheerful English teacher talking to a 7-year-old: lively and expressive, very clear pronunciation, natural pace. Statements end with a falling tone; questions clearly rise at the end, full of curiosity.",
+  phrase: "Say this like an excited, warm teacher praising or encouraging a child: lively, smiling voice, clear pronunciation.",
+  pl: "Przeczytaj ciepłym, radosnym głosem nauczycielki mówiącej do małego dziecka: wyraźnie, spokojnym tempem, z naturalną intonacją.",
+};
 let lastCall = 0;
-async function tts(text) {
+async function tts(text, kind) {
+  text = `${STYLE[kind] || STYLE.sentence}\n${text}`;
   for (let attempt = 0; attempt < 8; attempt++) {
     const waitMs = lastCall + GAP_MS - Date.now();
     if (waitMs > 0) await new Promise((r) => setTimeout(r, waitMs));
@@ -94,7 +103,7 @@ function encode(wav, out, from, to) {
 
 async function single(it) {
   const wav = path.join(tmp, "one.wav");
-  toWav(await tts(it.text), wav);
+  toWav(await tts(it.text, it.kind), wav);
   const segs = speechSegments(wav);
   const from = segs.length ? segs[0][0] : 0, to = segs.length ? segs[segs.length - 1][1] : 0.5;
   encode(wav, path.join(pub, it.file), from, to);
@@ -102,13 +111,14 @@ async function single(it) {
 
 async function batch(list) {
   const wav = path.join(tmp, "batch.wav");
-  toWav(await tts(list.map((x) => x.text).join("\n\n")), wav);
+  toWav(await tts(list.map((x) => x.text).join("\n\n"), list[0].kind), wav);
   const segs = speechSegments(wav);
   if (segs.length !== list.length) return false;
   list.forEach((it, i) => encode(wav, path.join(pub, it.file), segs[i][0], segs[i][1]));
   return true;
 }
 
+if (process.env.MANIFEST_ONLY) { writeManifest(); console.log("Manifest written."); process.exit(0); }
 const todo = [...items.values()].filter((it) => !fs.existsSync(path.join(pub, it.file)));
 console.log(`${items.size} clips, ${todo.length} to generate (model ${MODEL}, voice ${VOICE})`);
 const size = { word: 6, letter: 6, phrase: 4, sentence: 3, pl: 1 };

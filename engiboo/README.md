@@ -24,7 +24,11 @@ Ceny zmieniasz w `netlify/lib/engiboo.mjs` (PLANS), w `public/index.html` i w re
 
 **Głos:** nagrania w `public/audio/` (naturalny głos Gemini TTS „Leda”), lista w `public/js/audio.js`.
 Po zmianie słów lub zdań: `GEMINI_API_KEY=… node scripts/make-audio.mjs` (dogrywa tylko brakujące nagrania, wymaga ffmpeg).
-Gdy nagrania brak, gra używa głosu przeglądarki.
+Gdy nagrania brak, gra używa głosu urządzenia (rodzic wybiera go w Panelu rodzica).
+Nagrania mają wskazówki stylu: żywa intonacja, wyraźna wymowa, pytania z intonacją wznoszącą.
+Darmowy klucz Gemini pozwala tylko na ~10 nagrań dziennie na model – do pełnego nagrania (270 klipów) użyj klucza z płatnym planem.
+
+**Głos Boo w rozmowie:** `/api/speak` (Gemini TTS, ten sam głos) czyta odpowiedzi Boo naturalnym głosem – tylko pakiety Plus i Rodzina.
 
 ### Jak działa dostęp
 1. Rodzic płaci przez Stripe Checkout → `sukces.html` pokazuje **kod dostępu** (np. `ABCD-2345`), zapisany w Stripe przy kliencie.
