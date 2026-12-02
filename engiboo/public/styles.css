@@ -281,3 +281,4 @@ section { padding: 80px 0; }
 .faq summary { cursor: pointer; font-weight: 800; font-size: 1.1rem; }
 .faq details p { margin: 10px 0 0; color: var(--muted); }
 section[id] { scroll-margin-top: 72px; }
+[hidden] { display: none !important; }

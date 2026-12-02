@@ -85,15 +85,17 @@
   const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
   function listen(lang = "en-US") {
     return new Promise((resolve) => {
-      if (!Recognition) return resolve(null);
+      // Resolves { alts: [...transcripts], error: null | "no-speech" | "not-allowed" | ... }
+      if (!Recognition) return resolve({ alts: [], error: "unsupported" });
       const r = new Recognition();
       r.lang = lang; r.interimResults = false; r.maxAlternatives = 5;
       let done = false;
-      r.onresult = (e) => { done = true; resolve(Array.from(e.results[0]).map((a) => a.transcript)); };
-      r.onerror = () => { if (!done) { done = true; resolve([]); } };
-      r.onend = () => { if (!done) { done = true; resolve([]); } };
-      try { r.start(); } catch { resolve([]); }
-      setTimeout(() => { try { r.stop(); } catch { /* */ } }, 6000);
+      const finish = (alts, error) => { if (!done) { done = true; resolve({ alts, error }); } };
+      r.onresult = (e) => finish(Array.from(e.results[0]).map((a) => a.transcript).filter((x) => x.trim()), null);
+      r.onerror = (e) => finish([], e.error || "error");
+      r.onend = () => finish([], "no-speech");
+      try { r.start(); } catch { finish([], "error"); }
+      setTimeout(() => { try { r.stop(); } catch { /* */ } }, 7000);
     });
   }
   const norm = (s) => String(s).toLowerCase().replace(/[^a-z ]/g, "").trim();
@@ -435,6 +437,7 @@
           <button class="speak-btn" id="say" aria-label="Posłuchaj" style="margin-top:14px">🔊</button>
           <button class="mic" id="mic" aria-label="${Recognition ? "Naciśnij i powiedz" : "Powiedziałem"}">${Recognition ? "🎤" : "✔️"}</button>
           <div class="heard" id="heard">${Recognition ? "Naciśnij mikrofon i powiedz słowo" : "Powiedz słowo głośno i naciśnij ✔️"}</div>
+          <button class="btn btn-ghost" id="skip" hidden style="margin-top:12px">Dalej ➜</button>
         </div>`, () => showTopic(t));
       wireHelp(g);
       const ask = () => speak(w.en, "en-GB", 0.75);
@@ -444,19 +447,34 @@
         await speak(ok ? `Great! ${w.en}!` : "Good try!");
         i++; i < rounds ? round() : showResult(t, g.id, score >= 5 ? 3 : score >= 3 ? 2 : 1, () => gameSay(t));
       };
+      let moving = false;
+      const go = (ok) => { if (moving) return; moving = true; next(ok); };
+      // The child moves on only by saying the word or by pressing "Dalej" – never automatically.
+      $("#skip").onclick = () => go(false);
       $("#mic").onclick = async () => {
-        if (!Recognition) return next(true);
+        if (!Recognition) return go(true);
         const mic = $("#mic"), heard = $("#heard");
-        if (mic.classList.contains("listening")) return;
+        if (mic.classList.contains("listening") || moving) return;
         synth?.cancel();
-        mic.classList.add("listening"); heard.textContent = "Słucham…";
-        const alts = await listen("en-US");
+        await wait(250); // let Boo's voice stop so the mic does not hear it
+        mic.classList.add("listening"); heard.textContent = "Słucham… powiedz słowo!";
+        const { alts, error } = await listen("en-US");
         mic.classList.remove("listening");
-        if (alts === null) return next(true);
+        if (["not-allowed", "service-not-allowed", "audio-capture"].includes(error)) {
+          heard.textContent = "Mikrofon jest wyłączony. Rodzic może na niego zezwolić w ustawieniach przeglądarki (ikona kłódki przy adresie strony).";
+          $("#skip").hidden = false;
+          return;
+        }
+        if (!alts.length) {
+          // Nothing heard: not a mistake, just try again.
+          heard.textContent = "Nic nie słyszę 🙉 Naciśnij 🎤 i powiedz głośniej!";
+          sayPl("Nic nie słyszę. Powiedz głośniej.");
+          return;
+        }
         tries++;
-        if (heardMatches(alts, w.en)) { heard.textContent = `✅ ${alts[0]}`; return next(true); }
-        heard.textContent = alts.length ? `Usłyszałem: „${alts[0]}” – spróbuj jeszcze raz!` : "Nic nie słyszę – powiedz głośniej!";
-        if (tries >= 3) return next(false);
+        if (heardMatches(alts, w.en)) { heard.textContent = `✅ ${alts[0]}`; return go(true); }
+        heard.textContent = `Usłyszałem: „${alts[0]}” – spróbuj jeszcze raz!`;
+        if (tries >= 2) $("#skip").hidden = false;
         speak("Try again! " + w.en, "en-GB", 0.75);
       };
     }
@@ -558,9 +576,16 @@
     if (m) m.onclick = async () => {
       if (m.classList.contains("listening")) return;
       synth?.cancel(); m.classList.add("listening");
-      const alts = await listen("en-US");
+      await wait(250);
+      const { alts, error } = await listen("en-US");
       m.classList.remove("listening");
-      if (alts && alts[0]) send(alts[0]);
+      if (alts[0]) return send(alts[0]);
+      const tip = ["not-allowed", "service-not-allowed", "audio-capture"].includes(error)
+        ? "Mikrofon jest wyłączony – możesz pisać albo poproś rodzica o zgodę na mikrofon."
+        : "Nic nie słyszę – naciśnij 🎤 i powiedz głośniej albo napisz.";
+      const note = document.createElement("div"); note.className = "msg kid"; note.style.opacity = ".7"; note.textContent = tip;
+      logEl.appendChild(note); logEl.scrollTop = logEl.scrollHeight;
+      setTimeout(() => note.remove(), 4000);
     };
   }
 
