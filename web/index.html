@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <!-- ARTIFACT-START -->
 <title>Princess AI Fitting Room</title>
+<link rel="icon" href="assets/brand-logo.png">
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="princess-api" content="">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -69,6 +70,8 @@ header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:va
 @keyframes float{50%{transform:translateY(-14px)}}
 .hero-copy{position:relative;text-align:right;display:grid;gap:14px;justify-items:end}
 .hero-copy h1{margin:0}
+.brand-round{margin:0;width:clamp(190px,20vw,260px);aspect-ratio:1;border-radius:50%;padding:6px;background:var(--rose);box-shadow:10px 12px 0 rgba(29,24,19,.25);animation:float 7s ease-in-out infinite;max-width:100%}
+.brand-round img{width:100%;height:100%;border-radius:50%;display:block}
 .brand{display:grid;justify-items:end;gap:10px;background:var(--night);padding:26px 34px 22px;border-radius:28px;box-shadow:10px 10px 0 rgba(29,24,19,.25)}
 .brand .crown{width:clamp(44px,5vw,64px);height:auto}
 .brand .word{font-size:clamp(26px,3.3vw,48px);letter-spacing:.14em;line-height:1;white-space:nowrap}
@@ -215,7 +218,7 @@ footer p{margin:6px 0 0;color:var(--ink-soft)}
   .bar nav{display:none}
   .hero .wrap{grid-template-columns:1fr}
   .hero-copy{order:-1;text-align:left;justify-items:start}
-  .brand{justify-items:start;padding:20px 22px 18px}
+  .brand-round{width:170px}
   .look-grid{grid-template-columns:1fr}
   .details{border-right:0;border-top:1.5px solid var(--ink);max-height:none;order:2}
   .items{display:flex;overflow-x:auto}
@@ -276,7 +279,7 @@ footer p{margin:6px 0 0;color:var(--ink-soft)}
     </div>
     <div class="hero-copy">
       <span class="lbl" data-t="hero_eyebrow">Виртуальная примерочная · осень–зима 2026</span>
-      <h1 class="brand"><svg class="crown" viewBox="0 0 64 40" aria-hidden="true"><defs><linearGradient id="rg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F6D2C4"/><stop offset=".5" stop-color="#D99A8A"/><stop offset="1" stop-color="#A9636B"/></linearGradient></defs><path d="M6 34 L10 10 L22 22 L32 4 L42 22 L54 10 L58 34 Z" fill="url(#rg2)"/><circle cx="10" cy="8" r="3" fill="url(#rg2)"/><circle cx="32" cy="3" r="3" fill="url(#rg2)"/><circle cx="54" cy="8" r="3" fill="url(#rg2)"/><rect x="6" y="35" width="52" height="4" rx="1" fill="url(#rg2)"/></svg><span class="word">PRINCESS AI</span><small>AI stylist for your best you</small></h1>
+      <h1 class="brand-round"><img src="assets/brand-logo.png" alt="Princess AI — AI stylist for your best you" width="640" height="640"></h1>
       <span class="sub" data-t="hero_sub">Примерь образ на себя</span>
       <p data-t="hero_p">Выберите образ из наших съёмок, загрузите своё фото, и AI покажет вас в этом образе.</p>
       <a class="pill" href="#looks"><span data-t="cta">Выбрать образ</span> <span class="arr">→</span></a>
