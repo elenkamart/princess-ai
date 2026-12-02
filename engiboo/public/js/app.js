@@ -15,9 +15,9 @@
   function load() {
     try { return JSON.parse(localStorage.getItem(STORE_KEY)) || {}; } catch { return {}; }
   }
-  const state = Object.assign({ kids: [], kidId: null, access: null, login: null }, load());
+  const state = Object.assign({ kids: [], kidId: null, access: null, login: null, voice: { name: null, rate: 1 } }, load());
   function save() {
-    try { localStorage.setItem(STORE_KEY, JSON.stringify({ kids: state.kids, kidId: state.kidId, access: state.access, login: state.login })); } catch { /* private mode */ }
+    try { localStorage.setItem(STORE_KEY, JSON.stringify({ kids: state.kids, kidId: state.kidId, access: state.access, login: state.login, voice: state.voice })); } catch { /* private mode */ }
   }
   const kid = () => state.kids.find((k) => k.id === state.kidId) || null;
   const plan = () => state.access?.plan || null;
@@ -71,6 +71,8 @@
   function voiceFor(lang) {
     const base = lang.slice(0, 2);
     const ok = voices.filter((v) => v.lang?.replace("_", "-").startsWith(base));
+    const chosen = base === "en" && state.voice?.name && ok.find((v) => v.name === state.voice.name);
+    if (chosen) return chosen;
     const score = (v) => (v.lang?.replace("_", "-") === lang ? 4 : 0)
       + (/natural|neural|online|enhanced|premium/i.test(v.name) ? 8 : 0)
       + (/google/i.test(v.name) ? 3 : 0)
@@ -82,8 +84,8 @@
       if (!synth || !text) return resolve();
       synth.cancel();
       const u = new SpeechSynthesisUtterance(text);
-      u.lang = lang; u.rate = rate; u.pitch = 1.1;
-      const v = voiceFor(lang); if (v) u.voice = v;
+      u.lang = lang; u.rate = Math.min(1.2, rate * (state.voice?.rate || 1)); u.pitch = 1.05;
+      const v = voiceFor(lang); if (v) { try { u.voice = v; } catch { /* keep default voice */ } }
       u.onend = u.onerror = () => resolve();
       synth.speak(u);
       setTimeout(resolve, Math.min(8000, 1500 + 110 * text.length));
@@ -783,6 +785,16 @@
   }
 
   // ---------- parent area ----------
+  function englishVoices() {
+    loadVoices();
+    const score = (v) => (/natural|neural|online|enhanced|premium/i.test(v.name) ? 8 : 0) + (/google/i.test(v.name) ? 3 : 0) + (/GB/.test(v.lang) ? 1 : 0);
+    return voices.filter((v) => /^en[-_]/i.test(v.lang)).sort((a, b) => score(b) - score(a) || a.name.localeCompare(b.name));
+  }
+  async function voiceTest() {
+    await ttsSpeak("Hello! I am Boo. Elephant. The elephant is very big.", "en-GB", 0.9);
+    for (const l of ["a", "b", "c"]) await ttsSpeak(LETTER_NAMES[l], "en-GB", 0.8);
+  }
+
   function showParent() {
     const a = state.access;
     render(`
@@ -827,11 +839,34 @@
       </div>
 
       <div class="parent-box">
+        <h2>Głos Boo</h2>
+        <p>Wybierz głos, który najlepiej brzmi na tym urządzeniu. Najładniej brzmią głosy z dopiskiem „Natural”, „Enhanced” lub „Google”.</p>
+        ${englishVoices().length ? `<label for="vsel" style="display:block;font-weight:800;margin:10px 0 6px">Głos angielski</label>
+        <select id="vsel" style="width:100%;min-height:52px;padding:0 12px;border-radius:16px;border:2px solid var(--line);font:700 1rem var(--font);background:var(--bg)">
+          <option value="">Automatycznie (najlepszy dostępny)</option>
+          ${englishVoices().map((v) => `<option value="${esc(v.name)}"${state.voice?.name === v.name ? " selected" : ""}>${esc(v.name)} (${esc(v.lang)})</option>`).join("")}
+        </select>` : `<p class="note">Ta przeglądarka nie podaje listy głosów – używamy domyślnego.</p>`}
+        <label style="display:block;font-weight:800;margin:14px 0 6px">Tempo mówienia</label>
+        <div class="choices" id="vrate">
+          ${[[0.8, "🐢 Wolniej"], [1, "Normalnie"], [1.15, "🐇 Szybciej"]].map(([r, l]) => `<button type="button" class="choice" data-r="${r}" aria-pressed="${(state.voice?.rate || 1) === r}">${l}</button>`).join("")}
+        </div>
+        <div class="form-actions"><button class="btn btn-ghost" id="vtest">▶ Posłuchaj</button></div>
+      </div>
+
+      <div class="parent-box">
         <h2>Bezpieczeństwo</h2>
         <p>Boo to asystent AI, który rozmawia tylko po angielsku na tematy dla dzieci. Rozmowy nie są zapisywane na naszym serwerze. Zalecamy, by młodsze dzieci rozmawiały z Boo w obecności dorosłego.</p>
         <p><a href="regulamin.html">Regulamin</a> · <a href="polityka-prywatnosci.html">Polityka prywatności</a></p>
       </div>`, kid() ? showHome : showProfiles);
 
+    const vsel = $("#vsel");
+    if (vsel) vsel.onchange = () => { state.voice = { ...(state.voice || {}), name: vsel.value || null }; save(); voiceTest(); };
+    root.querySelectorAll("#vrate .choice").forEach((b) => b.onclick = () => {
+      state.voice = { ...(state.voice || {}), rate: Number(b.dataset.r) }; save();
+      root.querySelectorAll("#vrate .choice").forEach((x) => x.setAttribute("aria-pressed", x === b));
+      voiceTest();
+    });
+    $("#vtest").onclick = voiceTest;
     const portal = $("#portal");
     if (portal) portal.onclick = async () => {
       try { await refreshAccess(); const r = await api("/api/portal", { token: state.access.token }); location.href = r.url; }
