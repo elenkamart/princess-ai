@@ -506,8 +506,12 @@ const UI = {
 };
 
 /* ---------- items: crop [img, x%, y%, zoom] + names in LANGS order ---------- */
-const IMG = {lace:"assets/lace.jpg", navy:"assets/navy.jpg", burgundy:"assets/burgundy.jpg", trench:"assets/trench.jpg", budapest:"assets/budapest.jpg", olive:"assets/olive.jpg", shopping:"assets/shopping.jpg", rose:"assets/rose.jpg", emerald:"assets/emerald.jpg", golden:"assets/golden.jpg", check:"assets/check.jpg", taupe:"assets/taupe.jpg", teddy:"assets/teddy.jpg", denim:"assets/denim.jpg", tweed:"assets/tweed.jpg", mocha:"assets/mocha.jpg", pastel:"assets/pastel.jpg", plaid:"assets/plaid.jpg", knit:"assets/knit.jpg"};
+const IMG = {lace:"assets/lace.jpg", navy:"assets/navy.jpg", burgundy:"assets/burgundy.jpg", trench:"assets/trench.jpg", budapest:"assets/budapest.jpg", olive:"assets/olive.jpg", shopping:"assets/shopping.jpg", rose:"assets/rose.jpg", emerald:"assets/emerald.jpg", golden:"assets/golden.jpg", check:"assets/check.jpg", taupe:"assets/taupe.jpg", teddy:"assets/teddy.jpg", denim:"assets/denim.jpg", tweed:"assets/tweed.jpg", mocha:"assets/mocha.jpg", pastel:"assets/pastel.jpg", plaid:"assets/plaid.jpg", knit:"assets/knit.jpg", offshoulder:"assets/offshoulder.jpg"};
 const ITEMS = {
+  offdress:[["offshoulder",53,32,1.8],"Платье-свитер тауп с открытым плечом","Sukienka-sweter taupe z odkrytym ramieniem","Taupe off-shoulder sweater dress","Pulloverkleid in Taupe mit freier Schulter","Сукня-светр тауп з відкритим плечем","Robe-pull taupe épaule dénudée","Vestido jersey topo con hombro descubierto","Abito maglione tortora con spalla scoperta"],
+  goldchains:[["offshoulder",52,19,6.0],"Многослойные золотые цепочки","Wielowarstwowe złote łańcuszki","Layered gold chain necklaces","Mehrlagige Goldketten","Багатошарові золоті ланцюжки","Colliers chaînes dorées superposés","Collares de cadenas doradas en capas","Collane a catena dorate a strati"],
+  chainbag:[["offshoulder",69,64,4.0],"Коричневая сумка с цепочкой","Brązowa torba z łańcuszkiem","Brown chain-strap bag","Braune Tasche mit Kettenriemen","Коричнева сумка з ланцюжком","Sac marron à chaîne","Bolso marrón con cadena","Borsa marrone con catena"],
+  slouchboots:[["offshoulder",45,94,2.8],"Коричневые сапоги-гармошки","Brązowe kozaki z marszczoną cholewką","Brown slouchy knee boots","Braune Slouch-Stiefel","Коричневі чоботи-гармошки","Bottes marron froncées","Botas marrones arrugadas","Stivali marroni arricciati"],
   cropleather:[["knit",55,41,2.4],"Короткая кожаная куртка шоколад","Krótka skórzana kurtka w kolorze czekolady","Cropped chocolate leather jacket","Kurze Lederjacke in Schokobraun","Коротка шкіряна куртка шоколадна","Veste courte en cuir chocolat","Chaqueta corta de piel chocolate","Giacca corta in pelle cioccolato"],
   knitturtle:[["knit",54,38,5.0],"Трикотажная водолазка шоколад","Dzianinowy golf w kolorze czekolady","Chocolate knit turtleneck","Strick-Rollkragenpullover in Schokobraun","Трикотажна водолазка шоколадна","Col roulé en maille chocolat","Jersey de cuello alto de punto chocolate","Dolcevita in maglia cioccolato"],
   knitskirt:[["knit",58,72,2.4],"Длинная трикотажная юбка","Długa dzianinowa spódnica","Long knit maxi skirt","Langer Strick-Maxirock","Довга трикотажна спідниця","Jupe longue en maille","Falda larga de punto","Gonna lunga in maglia"],
@@ -589,6 +593,9 @@ const ITEMS = {
 
 /* ---------- looks ---------- */
 const LOOKS = [
+  {id:"offshoulder", video:"assets/offshoulder.mp4", poster:"assets/offshoulder.jpg", items:["offdress","goldchains","chainbag","slouchboots"],
+   t:["Открытое плечо","Odkryte ramię","Off the Shoulder","Schulterfrei","Відкрите плече","Épaule dénudée","Hombro descubierto","Spalla scoperta"],
+   s:["Тауп, золото и мягкая кожа","Taupe, złoto i miękka skóra","Taupe, gold and soft leather","Taupe, Gold und weiches Leder","Тауп, золото й м'яка шкіра","Taupe, or et cuir souple","Topo, oro y piel suave","Tortora, oro e pelle morbida"]},
   {id:"knit", video:"assets/knit.mp4", poster:"assets/knit.jpg", items:["cropleather","knitturtle","knitskirt","blacktote","blackankle"],
    t:["Кожа и трикотаж","Skóra i dzianina","Leather & Knit","Leder & Strick","Шкіра і трикотаж","Cuir & maille","Piel y punto","Pelle e maglia"],
    s:["Тёплый шоколад и длина макси","Ciepła czekolada i długość maxi","Warm chocolate and a maxi length","Warmes Schokobraun und Maxilänge","Теплий шоколад і довжина максі","Chocolat chaud et longueur maxi","Chocolate cálido y largo maxi","Cioccolato caldo e lunghezza maxi"]},
