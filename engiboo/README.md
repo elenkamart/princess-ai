@@ -14,8 +14,8 @@ Podgląd: otwórz `index.html` w przeglądarce. Hosting: dowolny hosting plików
 ## Do uzupełnienia przed publikacją
 Miejsca zaznaczone na żółto (klasa `todo`) i komentarzem `TODO` w `index.html`:
 - [ ] Pełne dane przedsiębiorcy w stopce (imię i nazwisko / nazwa firmy, adres, NIP)
-- [ ] Numer telefonu (link `tel:`)
-- [ ] Adres e-mail – `kontakt@engiboo.pl` działa dopiero po rejestracji domeny i założeniu skrzynki
+- [x] Numer telefonu
+- [x] Adres e-mail (obecnie Gmail; można zmienić na adres w domenie engiboo.pl)
 - [ ] Polityka prywatności / cookies (Google Fonts łączy się z serwerami Google – można też hostować fonty lokalnie)
 - [ ] Docelowe logo i maskotka Boo – obecna grafika SVG jest roboczą propozycją, nie gotowym logo
 
