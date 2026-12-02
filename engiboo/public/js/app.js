@@ -22,6 +22,8 @@
   const hasBot = () => !!state.access?.bot;
   const maxKids = () => state.access?.kids || 1;
   const topicUnlocked = (t) => t.free || !!plan();
+  // Maluch (4–6) gets the basic words, Odkrywca (7–10) gets basic + harder words.
+  const wordsFor = (t) => (kid()?.level === 1 ? t.words.filter((w) => !w.adv) : t.words);
 
   // ---------- helpers ----------
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -31,7 +33,7 @@
 
   function pic(w) {
     if (w.c) return "";
-    if (w.n) return `<div class="pic" aria-hidden="true"><span class="num">${w.n}</span><span class="dots">${"<i></i>".repeat(w.n)}</span></div>`;
+    if (w.n) return `<div class="pic" aria-hidden="true"><span class="num">${w.n}</span>${w.n <= 10 ? `<span class="dots">${"<i></i>".repeat(w.n)}</span>` : ""}</div>`;
     return `<div class="pic" aria-hidden="true">${w.e}</div>`;
   }
 
@@ -254,8 +256,9 @@
     render(`
       <div class="hello">
         <div class="boo-mini">${boo()}</div>
-        <div class="say">Hi, ${esc(k.name)}! Let's play!<small>Cześć! Wybierz temat.</small></div>
+        <div class="say">${k.level === 1 ? `Hi, ${esc(k.name)}! Let's play!` : `Hi, ${esc(k.name)}! Ready for a challenge?`}<small>${k.level === 1 ? "Cześć! Wybierz temat." : "Cześć! Wybierz temat – czekają nowe słowa."}</small></div>
       </div>
+      <p class="level-badge">${k.level === 1 ? "🐣 Poziom: Maluch · 4–6 lat · obrazki i słuchanie" : "🚀 Poziom: Odkrywca · 7–10 lat · więcej słów, czytanie i pisanie"}</p>
       <div class="grid">
         <button class="tile wide" id="chatTile">
           <div class="boo-mini">${boo("wow")}</div>
@@ -263,11 +266,11 @@
         </button>
         ${TOPICS.map((t) => `<button class="tile ${topicUnlocked(t) ? "" : "locked"}" data-t="${t.id}">
             ${topicUnlocked(t) ? "" : '<span class="lock" aria-label="zablokowane">🔒</span>'}
-            <span class="big">${t.icon}</span>${t.pl}<span class="en">${t.en}</span>
+            <span class="big">${t.icon}</span>${t.pl}<span class="en">${t.en} · ${wordsFor(t).length} słów</span>
             <span class="stars">${"⭐".repeat(Math.min(5, Math.ceil(topicStars(k, t.id) / 2))) || "&nbsp;"}</span></button>`).join("")}
       </div>
       ${plan() ? "" : `<p class="note" style="margin-top:20px">Zwierzęta i Kolory są za darmo. Pozostałe tematy i rozmowy z Boo odblokujesz w pakiecie – poproś rodzica (👪).</p>`}`);
-    speak(`Hi ${k.name}! Let's play!`);
+    speak(k.level === 1 ? `Hi ${k.name}! Let's play!` : `Hi ${k.name}! Ready for a challenge?`);
     $("#chatTile").onclick = () => hasBot() ? showChat("free") : showLocked("chat");
     root.querySelectorAll("[data-t]").forEach((b) => b.onclick = () => {
       const t = TOPICS.find((x) => x.id === b.dataset.t);
@@ -297,6 +300,7 @@
     { id: "memory", icon: "🃏", pl: "Memory", en: "Find pairs", help: "Odkrywaj karty i szukaj par." },
     { id: "say", icon: "🎤", pl: "Powiedz to!", en: "Say it", help: "Posłuchaj Boo, naciśnij mikrofon i powtórz słowo po angielsku." },
     { id: "spell", icon: "🔤", pl: "Ułóż słowo", en: "Spell it", help: "Ułóż słowo z literek.", level: 2 },
+    { id: "read", icon: "📖", pl: "Przeczytaj i wskaż", en: "Read & tap", help: "Przeczytaj słowo po angielsku i dotknij dobrego obrazka.", level: 2 },
   ];
 
   function showTopic(t) {
@@ -311,14 +315,14 @@
         ${hasBot() ? `<button class="tile" data-g="chat"><span class="big">💬</span>Rozmowa z Boo<span class="en">Talk about ${t.en.toLowerCase()}</span><span class="stars">&nbsp;</span></button>` : ""}
       </div>
       <h2 class="section-title">Słówka</h2>
-      <div class="grid">${t.words.map((w, i) => `<button class="tile${w.c ? " colour" : ""}" data-w="${i}"${cc(w, "min-height:120px")}>${w.c ? "" : `<span class="big">${pic(w)}</span>`}<span class="w-en">${esc(w.en)}</span><span class="en">${esc(w.pl)}</span></button>`).join("")}</div>`,
+      <div class="grid">${wordsFor(t).map((w, i) => `<button class="tile${w.c ? " colour" : ""}" data-w="${i}"${cc(w, "min-height:120px")}>${w.c ? "" : `<span class="big">${pic(w)}</span>`}<span class="w-en">${esc(w.en)}</span><span class="en">${esc(w.pl)}</span></button>`).join("")}</div>`,
       showHome);
     root.querySelectorAll("[data-g]").forEach((b) => b.onclick = () => {
       const id = b.dataset.g;
       if (id === "chat") return showChat(t.id);
-      ({ listen: gameListen, memory: gameMemory, say: gameSay, spell: gameSpell })[id](t);
+      ({ listen: gameListen, memory: gameMemory, say: gameSay, spell: gameSpell, read: (x) => gameListen(x, true) })[id](t);
     });
-    root.querySelectorAll("[data-w]").forEach((b) => b.onclick = () => speak(t.words[Number(b.dataset.w)].en));
+    root.querySelectorAll("[data-w]").forEach((b) => b.onclick = () => speak(wordsFor(t)[Number(b.dataset.w)].en));
   }
 
   function gameHeader(t, g, step, total) {
@@ -349,33 +353,34 @@
   }
 
   // ---------- game 1: listen & tap ----------
-  function gameListen(t) {
-    const g = GAMES[0], k = kid();
+  function gameListen(t, reading = false) {
+    const g = reading ? GAMES[4] : GAMES[0], k = kid();
     const rounds = 6, nOpt = k.level === 1 ? 3 : 4;
-    const targets = pickN(t.words, rounds);
+    const ws = wordsFor(t), targets = pickN(ws, rounds);
     let i = 0, score = 0;
     function round() {
       const target = targets[i];
-      const opts = shuffle([target, ...pickN(t.words.filter((w) => w !== target), nOpt - 1)]);
+      const opts = shuffle([target, ...pickN(ws.filter((w) => w !== target && w.en !== target.en), nOpt - 1)]);
       let firstTry = true, locked = false;
       render(`${gameHeader(t, g, i, rounds)}
-        <div class="prompt"><button class="speak-btn" id="say" aria-label="Posłuchaj jeszcze raz">🔊</button><span>${k.level === 2 ? "Listen and tap!" : ""}</span></div>
+        <div class="prompt">${reading
+          ? `<span class="read-word">${esc(target.en)}</span>`
+          : `<button class="speak-btn" id="say" aria-label="Posłuchaj jeszcze raz">🔊</button><span>${k.level === 2 ? "Listen and tap!" : ""}</span>`}</div>
         <div class="options ${nOpt === 3 ? "three" : ""}">${opts.map((w, j) => `<button class="opt${w.c ? " colour" : ""}" data-j="${j}" aria-label="obrazek ${j + 1}"${cc(w)}>${pic(w)}</button>`).join("")}</div>`,
         () => showTopic(t));
       wireHelp(g);
       const ask = () => speak(target.en);
-      $("#say").onclick = ask;
-      setTimeout(ask, 300);
+      if (!reading) { $("#say").onclick = ask; setTimeout(ask, 300); }
       root.querySelectorAll(".opt").forEach((b) => b.onclick = async () => {
         if (locked) return;
         const w = opts[Number(b.dataset.j)];
         if (w === target) {
           locked = true; b.classList.add("good"); if (firstTry) score++;
           await speak(pickN(["Yes!", "Great!", "Well done!", "Super!"], 1)[0] + " " + target.en + "!");
-          i++; i < rounds ? round() : showResult(t, g.id, score >= rounds ? 3 : score >= rounds - 2 ? 2 : score >= 2 ? 1 : 0, () => gameListen(t));
+          i++; i < rounds ? round() : showResult(t, g.id, score >= rounds ? 3 : score >= rounds - 2 ? 2 : score >= 2 ? 1 : 0, () => gameListen(t, reading));
         } else {
           firstTry = false; b.classList.remove("bad"); void b.offsetWidth; b.classList.add("bad");
-          await speak("Try again! " + target.en);
+          await speak(reading ? "Try again!" : "Try again! " + target.en);
         }
       });
     }
@@ -386,7 +391,7 @@
   function gameMemory(t) {
     const g = GAMES[1], k = kid();
     const pairs = k.level === 1 ? 4 : 6;
-    const words = pickN(t.words, pairs);
+    const words = pickN(wordsFor(t), pairs);
     const cards = shuffle(words.flatMap((w, idx) => [{ idx, kind: "pic", w }, { idx, kind: k.level === 1 ? "pic" : "word", w }]));
     let open = [], found = 0, moves = 0, busy = false;
     render(`${gameHeader(t, g, 0, pairs)}
@@ -425,7 +430,7 @@
   // ---------- game 3: say it ----------
   function gameSay(t) {
     const g = GAMES[2], k = kid();
-    const rounds = 5, words = pickN(t.words, rounds);
+    const rounds = 5, words = pickN(wordsFor(t), rounds);
     let i = 0, score = 0;
     function round() {
       const w = words[i]; let tries = 0;
@@ -484,7 +489,7 @@
   // ---------- game 4: spell it ----------
   function gameSpell(t) {
     const g = GAMES[3];
-    const pool = t.words.filter((w) => /^[a-z]{3,7}$/i.test(w.en));
+    const pool = wordsFor(t).filter((w) => /^[a-z]{3,8}$/i.test(w.en));
     const rounds = Math.min(5, pool.length), words = pickN(pool, rounds);
     let i = 0, score = 0;
     function round() {

@@ -49,6 +49,27 @@ window.ENGIBOO_TOPICS = [
   ]},
 ];
 
+// Extra, harder words only for the Odkrywca level (7–10 years).
+(() => {
+  const ADV = {
+    animals: [["elephant","słoń","🐘"],["giraffe","żyrafa","🦒"],["tiger","tygrys","🐯"],["penguin","pingwin","🐧"],["crocodile","krokodyl","🐊"],["kangaroo","kangur","🦘"],["owl","sowa","🦉"],["butterfly","motyl","🦋"],["snake","wąż","🐍"],["bear","niedźwiedź","🐻"]],
+    colors: [["grey","szary","#9e9e9e"],["gold","złoty","#d4a017"],["dark blue","ciemnoniebieski","#0d2c6b"],["light green","jasnozielony","#9be37a"]],
+    food: [["sandwich","kanapka","🥪"],["soup","zupa","🍲"],["rice","ryż","🍚"],["chicken","kurczak","🍗"],["ice cream","lody","🍦"],["potato","ziemniak","🥔"],["tomato","pomidor","🍅"],["watermelon","arbuz","🍉"],["juice","sok","🧃"],["chocolate","czekolada","🍫"]],
+    numbers: [["eleven","jedenaście",11],["twelve","dwanaście",12],["thirteen","trzynaście",13],["fifteen","piętnaście",15],["twenty","dwadzieścia",20],["fifty","pięćdziesiąt",50],["one hundred","sto",100]],
+    toys: [["scissors","nożyczki","✂️"],["ruler","linijka","📏"],["computer","komputer","💻"],["puzzle","puzzle","🧩"],["crayon","kredka","🖍️"],["guitar","gitara","🎸"],["skateboard","deskorolka","🛹"],["balloon","balon","🎈"]],
+    body: [["arm","ramię","💪"],["finger","palec","☝️"],["brain","mózg","🧠"],["bone","kość","🦴"],["tongue","język","👅"]],
+    clothes: [["jeans","dżinsy","👖"],["glasses","okulary","👓"],["boots","kozaki","🥾"],["swimsuit","strój kąpielowy","🩱"],["crown","korona","👑"],["sunglasses","okulary przeciwsłoneczne","🕶️"]],
+    nature: [["wind","wiatr","🌬️"],["storm","burza","⛈️"],["mountain","góra","⛰️"],["sea","morze","🌊"],["leaf","liść","🍃"],["mushroom","grzyb","🍄"],["volcano","wulkan","🌋"],["planet","planeta","🪐"]],
+  };
+  for (const t of window.ENGIBOO_TOPICS) {
+    for (const [en, pl, x] of ADV[t.id] || []) {
+      const w = { en, pl, adv: true };
+      if (typeof x === "number") w.n = x; else if (x.startsWith("#")) w.c = x; else w.e = x;
+      t.words.push(w);
+    }
+  }
+})();
+
 // Starter phrases for chatting with Boo, by level.
 window.ENGIBOO_CHAT_IDEAS = {
   1: ["Hello Boo!", "I am happy.", "I like cats.", "Red!", "Bye bye!"],

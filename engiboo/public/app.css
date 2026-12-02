@@ -215,3 +215,6 @@ body.app {
 .say-card.colour .tile-l { outline: 3px solid rgba(255,255,255,.85); }
 .opt.colour.good { border-color: #22a55b !important; }
 .opt.colour.bad { border-color: #e5484d !important; }
+.level-badge { display: inline-block; margin: -8px 0 20px; padding: 8px 14px; border-radius: 999px; background: var(--white); font-weight: 800; color: var(--blue-dark); box-shadow: var(--shadow); }
+.read-word { font-family: var(--display); font-size: clamp(2.4rem, 9vw, 3.4rem); color: var(--blue-dark); background: var(--white); padding: 6px 26px; border-radius: 22px; box-shadow: var(--shadow); }
+.section-title { margin-top: 36px; }
