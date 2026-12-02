@@ -43,12 +43,14 @@ for (const p of PL) add("pl", "pl:" + norm(p), p, `audio/pl/${slug(p)}.mp3`);
 
 // ---- TTS ----
 // Style direction (not read aloud): lively, warm, clear, real question intonation.
+// One style for the whole app – the one used for "The elephant is very big." (chosen by the owner).
+const BASE = "Read like a warm, cheerful English teacher talking to a 7-year-old: lively and expressive, very clear pronunciation, natural pace. Statements end with a falling tone; questions clearly rise at the end, full of curiosity.";
 const STYLE = {
-  word: "Say each word like a warm, cheerful English teacher talking to a young child: clear, full and not clipped, natural pace, friendly and lively.",
-  letter: "Say the English name of each letter clearly and fully, like a friendly teacher spelling a word for a child.",
-  sentence: "Read like a warm, cheerful English teacher talking to a 7-year-old: lively and expressive, very clear pronunciation, natural pace. Statements end with a falling tone; questions clearly rise at the end, full of curiosity.",
-  phrase: "Say this like an excited, warm teacher praising or encouraging a child: lively, smiling voice, clear pronunciation.",
-  pl: "Przeczytaj ciepłym, radosnym głosem nauczycielki mówiącej do małego dziecka: wyraźnie, spokojnym tempem, z naturalną intonacją.",
+  word: `${BASE} Read each line separately and say every word fully and clearly.`,
+  letter: `${BASE} Read each line separately: say the English name of each letter, clearly and fully.`,
+  sentence: `${BASE} Read each line separately.`,
+  phrase: `${BASE} Read each line separately.`,
+  pl: "Przeczytaj ciepłym, radosnym głosem nauczycielki mówiącej do dziecka: wyraźnie, naturalnym tempem, z żywą intonacją.",
 };
 let lastCall = 0;
 async function tts(text, kind) {
@@ -121,7 +123,7 @@ async function batch(list) {
 if (process.env.MANIFEST_ONLY) { writeManifest(); console.log("Manifest written."); process.exit(0); }
 const todo = [...items.values()].filter((it) => !fs.existsSync(path.join(pub, it.file)));
 console.log(`${items.size} clips, ${todo.length} to generate (model ${MODEL}, voice ${VOICE})`);
-const size = { word: 6, letter: 6, phrase: 4, sentence: 3, pl: 1 };
+const size = { word: 8, letter: 9, phrase: 4, sentence: 4, pl: 1 };
 const groups = {};
 for (const it of todo) (groups[it.kind] ||= []).push(it);
 let done = 0;

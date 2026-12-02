@@ -2,12 +2,12 @@
 // Natural, expressive voice for Boo's chat replies (Gemini TTS). Only for Plus / Rodzina subscribers.
 import { PLANS, json, readJson, verifyToken, rateLimited } from "../lib/engiboo.mjs";
 
-const MODELS = (process.env.TTS_MODELS || "gemini-2.5-flash-preview-tts,gemini-3.8-flash-tts").split(",").map((s) => s.trim()).filter(Boolean);
+const MODELS = (process.env.TTS_MODELS || "gemini-2.5-flash-preview-tts").split(",").map((s) => s.trim()).filter(Boolean);
 const VOICE = process.env.TTS_VOICE || "Leda";
 
 const STYLE = {
-  1: "Read like Boo, a warm, cheerful cartoon friend talking to a 5-year-old: slow, very clear, smiling and lively. Questions clearly rise at the end.",
-  2: "Read like Boo, a warm, cheerful English teacher talking to a 9-year-old: expressive and natural, very clear pronunciation, natural pace. Statements fall at the end; questions clearly rise at the end, full of curiosity.",
+  1: "Read like a warm, cheerful English teacher talking to a 5-year-old: lively and expressive, very clear pronunciation, a little slower than usual. Statements end with a falling tone; questions clearly rise at the end, full of curiosity.",
+  2: "Read like a warm, cheerful English teacher talking to a 7-year-old: lively and expressive, very clear pronunciation, natural pace. Statements end with a falling tone; questions clearly rise at the end, full of curiosity.",
 };
 
 // Gemini returns raw 16-bit PCM (24 kHz mono); browsers need a WAV header.
