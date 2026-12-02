@@ -9,7 +9,7 @@
 <meta name="princess-api" content="">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Oswald:wght@400;500;600&family=Manrope:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Cinzel:wght@500;600;700&family=Oswald:wght@400;500;600&family=Manrope:wght@400;500;700&display=swap">
 <style>
 /* Layout: mustard editorial fitting room — look details rail + moving video lookbook, then a 3-panel try-on studio */
 :root{
@@ -20,6 +20,10 @@
   --wine:#8C2A1E;
   --cream:#EFE6D2;
   --display:"Pinyon Script","Snell Roundhand","Brush Script MT",cursive;
+  --brand:"Cinzel","Trajan Pro","Times New Roman",serif;
+  --night:#0E0D0F;
+  --rose:linear-gradient(135deg,#F6D2C4 0%,#D99A8A 45%,#A9636B 100%);
+  --rose-deep:#9A5560;
   --label:"Oswald","Arial Narrow","Roboto Condensed",sans-serif;
   --body:"Manrope","Segoe UI",system-ui,sans-serif;
   color-scheme:light;
@@ -46,7 +50,9 @@ header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:va
 .bar nav{display:flex;gap:22px;flex-wrap:wrap}
 .bar nav a{text-decoration:none}
 .bar nav a:hover{text-decoration:underline;text-underline-offset:4px}
-.logo{font:400 34px/1 var(--display);color:var(--wine);text-decoration:none;white-space:nowrap}
+.logo{display:inline-flex;align-items:center;gap:10px;background:var(--night);border-radius:999px;padding:9px 20px 9px 16px;text-decoration:none;white-space:nowrap;box-shadow:0 0 0 1.5px var(--night)}
+.logo .crown{width:26px;height:auto;flex:none}
+.logo span,.brand .word{font:600 17px/1 var(--brand);letter-spacing:.22em;background:var(--rose);-webkit-background-clip:text;background-clip:text;color:transparent}
 .bar .right{display:flex;justify-content:flex-end;align-items:center;gap:8px}
 .lang{appearance:none;-webkit-appearance:none;background-color:transparent;border:1.5px solid var(--ink);border-radius:999px;padding:7px 30px 7px 14px;font:500 12px/1 var(--label);letter-spacing:.1em;text-transform:uppercase;color:var(--ink);background-image:linear-gradient(45deg,transparent 50%,var(--ink) 50%),linear-gradient(135deg,var(--ink) 50%,transparent 50%);background-position:calc(100% - 15px) 52%,calc(100% - 10px) 52%;background-size:5px 5px;background-repeat:no-repeat;cursor:pointer}
 
@@ -62,7 +68,11 @@ header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:va
 .duo .side{aspect-ratio:9/16;margin-left:-14%;margin-bottom:-24px;border:1.5px solid var(--ink);z-index:3;box-shadow:12px 12px 0 var(--ink);animation:float 6s ease-in-out infinite;max-width:100%}
 @keyframes float{50%{transform:translateY(-14px)}}
 .hero-copy{position:relative;text-align:right;display:grid;gap:14px;justify-items:end}
-.hero-copy h1{margin:0;font:400 clamp(60px,9vw,128px)/.9 var(--display);color:var(--wine);text-wrap:balance}
+.hero-copy h1{margin:0}
+.brand{display:grid;justify-items:end;gap:10px;background:var(--night);padding:26px 34px 22px;border-radius:28px;box-shadow:10px 10px 0 rgba(29,24,19,.25)}
+.brand .crown{width:clamp(44px,5vw,64px);height:auto}
+.brand .word{font-size:clamp(26px,3.3vw,48px);letter-spacing:.14em;line-height:1;white-space:nowrap}
+.brand small{font:500 clamp(10px,1.1vw,13px)/1.3 var(--brand);letter-spacing:.28em;text-transform:uppercase;color:#D99A8A}
 .hero-copy .sub{font:600 clamp(20px,2.4vw,30px)/1.1 var(--label);text-transform:uppercase;letter-spacing:.04em;text-wrap:balance}
 .hero-copy p{margin:0;max-width:36ch;color:var(--ink-soft)}
 .pill{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--ink);color:var(--mustard);border:0;border-radius:999px;padding:12px 22px;font:500 13px/1.1 var(--label);letter-spacing:.14em;text-transform:uppercase;text-decoration:none;transition:transform .2s}
@@ -175,7 +185,9 @@ header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:va
 
 footer{border-top:1.5px solid var(--ink);padding-block:40px 28px}
 footer .wrap{display:flex;justify-content:space-between;gap:24px;align-items:end;flex-wrap:wrap}
-footer .logo{font-size:56px}
+footer .logo{padding:12px 26px 12px 20px}
+footer .logo span{font-size:22px}
+footer .logo .crown{width:34px}
 footer p{margin:6px 0 0;color:var(--ink-soft)}
 
 /* account + purchase modal */
@@ -203,6 +215,7 @@ footer p{margin:6px 0 0;color:var(--ink-soft)}
   .bar nav{display:none}
   .hero .wrap{grid-template-columns:1fr}
   .hero-copy{order:-1;text-align:left;justify-items:start}
+  .brand{justify-items:start;padding:20px 22px 18px}
   .look-grid{grid-template-columns:1fr}
   .details{border-right:0;border-top:1.5px solid var(--ink);max-height:none;order:2}
   .items{display:flex;overflow-x:auto}
@@ -220,7 +233,9 @@ footer p{margin:6px 0 0;color:var(--ink-soft)}
   .fit .wrap{grid-template-columns:1fr}
 }
 @media (max-width:480px){
-  .logo{font-size:30px}
+  .logo{padding:7px 14px 7px 12px;gap:7px}
+  .logo span{font-size:13px;letter-spacing:.16em}
+  .logo .crown{width:20px}
   .panels{gap:10px}
   .drop{font-size:12px;padding:10px}
   .slot .hint{display:none}
@@ -239,7 +254,7 @@ footer p{margin:6px 0 0;color:var(--ink-soft)}
     <nav class="lbl" aria-label="Menu">
       <a href="#looks" data-t="nav_looks">Образы</a><a href="#try" data-t="nav_try">Примерочная</a><a href="#how" data-t="nav_how">Как это работает</a>
     </nav>
-    <a class="logo" href="#top" aria-label="Princess AI">Princess AI</a>
+    <a class="logo" href="#top" aria-label="Princess AI"><svg class="crown" viewBox="0 0 64 40" aria-hidden="true"><defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F6D2C4"/><stop offset=".5" stop-color="#D99A8A"/><stop offset="1" stop-color="#A9636B"/></linearGradient></defs><path d="M6 34 L10 10 L22 22 L32 4 L42 22 L54 10 L58 34 Z" fill="url(#rg)"/><circle cx="10" cy="8" r="3" fill="url(#rg)"/><circle cx="32" cy="3" r="3" fill="url(#rg)"/><circle cx="54" cy="8" r="3" fill="url(#rg)"/><rect x="6" y="35" width="52" height="4" rx="1" fill="url(#rg)"/></svg><span>PRINCESS AI</span></a>
     <div class="right">
       <label class="sr" for="lang">Language</label>
       <select class="lang" id="lang">
@@ -261,7 +276,7 @@ footer p{margin:6px 0 0;color:var(--ink-soft)}
     </div>
     <div class="hero-copy">
       <span class="lbl" data-t="hero_eyebrow">Виртуальная примерочная · осень–зима 2026</span>
-      <h1>Princess AI</h1>
+      <h1 class="brand"><svg class="crown" viewBox="0 0 64 40" aria-hidden="true"><defs><linearGradient id="rg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F6D2C4"/><stop offset=".5" stop-color="#D99A8A"/><stop offset="1" stop-color="#A9636B"/></linearGradient></defs><path d="M6 34 L10 10 L22 22 L32 4 L42 22 L54 10 L58 34 Z" fill="url(#rg2)"/><circle cx="10" cy="8" r="3" fill="url(#rg2)"/><circle cx="32" cy="3" r="3" fill="url(#rg2)"/><circle cx="54" cy="8" r="3" fill="url(#rg2)"/><rect x="6" y="35" width="52" height="4" rx="1" fill="url(#rg2)"/></svg><span class="word">PRINCESS AI</span><small>AI stylist for your best you</small></h1>
       <span class="sub" data-t="hero_sub">Примерь образ на себя</span>
       <p data-t="hero_p">Выберите образ из наших съёмок, загрузите своё фото, и AI покажет вас в этом образе.</p>
       <a class="pill" href="#looks"><span data-t="cta">Выбрать образ</span> <span class="arr">→</span></a>
@@ -377,7 +392,7 @@ footer p{margin:6px 0 0;color:var(--ink-soft)}
 <footer>
   <div class="wrap">
     <div>
-      <a class="logo" href="#top">Princess AI</a>
+      <a class="logo" href="#top" aria-label="Princess AI"><svg class="crown" viewBox="0 0 64 40" aria-hidden="true"><defs><linearGradient id="rg3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F6D2C4"/><stop offset=".5" stop-color="#D99A8A"/><stop offset="1" stop-color="#A9636B"/></linearGradient></defs><path d="M6 34 L10 10 L22 22 L32 4 L42 22 L54 10 L58 34 Z" fill="url(#rg3)"/><circle cx="10" cy="8" r="3" fill="url(#rg3)"/><circle cx="32" cy="3" r="3" fill="url(#rg3)"/><circle cx="54" cy="8" r="3" fill="url(#rg3)"/><rect x="6" y="35" width="52" height="4" rx="1" fill="url(#rg3)"/></svg><span>PRINCESS AI</span></a>
       <p><span data-t="footer">Виртуальная примерочная.</span> Instagram <a href="https://www.instagram.com/princessai.style/" target="_blank" rel="noopener">@princessai.style</a></p>
     </div>
     <a class="pill" href="#top"><span data-t="top">Наверх</span> <span class="arr">↑</span></a>
