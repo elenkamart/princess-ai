@@ -6,6 +6,8 @@ przygotowana na podstawie „Planu marki” z 30.11.2026 (krok 05: prosta strona
 ## Pliki
 - `index.html` – cała strona (sekcje: start, oferta, jak uczymy, dla rodziców / Engiboo AI, kontakt)
 - `styles.css` – style (kolory marki: niebieski `#2f6fe0`, pomarańczowy `#f59e0b`, turkusowy `#14b8a6`; fonty Baloo 2 + Nunito)
+- `polityka-prywatnosci.html` – polityka prywatności (RODO)
+- `fonts.css` + `fonts/` – czcionki hostowane lokalnie (licencja SIL OFL), bez łączenia z Google
 - `favicon.svg` – ikonka karty przeglądarki
 
 Podgląd: otwórz `index.html` w przeglądarce. Hosting: dowolny hosting plików statycznych
@@ -13,13 +15,14 @@ Podgląd: otwórz `index.html` w przeglądarce. Hosting: dowolny hosting plików
 
 ## Do uzupełnienia przed publikacją
 Miejsca zaznaczone na żółto (klasa `todo`) i komentarzem `TODO` w `index.html`:
-- [ ] Pełne dane przedsiębiorcy w stopce (imię i nazwisko / nazwa firmy, adres, NIP)
+- [x] Pełne dane przedsiębiorcy w stopce
 - [x] Numer telefonu
 - [x] Adres e-mail (obecnie Gmail; można zmienić na adres w domenie engiboo.pl)
-- [ ] Polityka prywatności / cookies (Google Fonts łączy się z serwerami Google – można też hostować fonty lokalnie)
+- [x] Polityka prywatności (wzór – warto, by przejrzał ją prawnik; aktualizować przed uruchomieniem formularza, płatności lub Engiboo AI)
 - [ ] Docelowe logo i maskotka Boo – obecna grafika SVG jest roboczą propozycją, nie gotowym logo
 
 ## Zgodnie z planem marki – przed startem
-- Sprawdzić nazwę Engiboo w TMview i UPRP
-- Potwierdzić i zarejestrować engiboo.pl (opcjonalnie engiboo.com) na dane Andy’s Easy English
+- [x] Sprawdzić nazwę Engiboo w TMview i UPRP (brak podobnych znaków, 12.2026)
+- [x] Zarejestrować domeny
+- [ ] Opublikować stronę (Netlify) i podpiąć engiboo.pl
 - Engiboo AI: przed udostępnieniem dzieciom opracować zasady prywatności, bezpieczeństwa i udziału rodziców
