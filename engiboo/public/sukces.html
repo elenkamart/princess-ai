@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dziękujemy – Engiboo</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#2f6fe0">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="fonts.css">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body class="app">
+  <header class="app-bar"><a class="wordmark" href="./">Engi<span>boo</span></a></header>
+  <main class="screen">
+    <div class="parent-box" id="box" style="max-width:620px;margin:20px auto;text-align:center">
+      <h1>Sprawdzamy płatność…</h1>
+      <p class="sub">To potrwa tylko chwilę.</p>
+    </div>
+  </main>
+  <script>
+    (async () => {
+      const box = document.getElementById("box");
+      const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+      const id = new URLSearchParams(location.search).get("session_id");
+      if (!id) { box.innerHTML = '<h1>Brak danych płatności</h1><p class="sub">Wróć do <a href="./#pakiety">pakietów</a>.</p>'; return; }
+      let data = null, error = "";
+      for (let attempt = 0; attempt < 5 && !data; attempt++) {
+        try {
+          const res = await fetch("/api/verify?session_id=" + encodeURIComponent(id));
+          const d = await res.json();
+          if (res.ok) data = d; else { error = d.error || "Błąd"; if (res.status !== 402) break; }
+        } catch { error = "Brak połączenia."; }
+        if (!data) await new Promise((r) => setTimeout(r, 2000));
+      }
+      if (!data) {
+        box.innerHTML = `<h1>Nie udało się potwierdzić</h1><p class="sub">${esc(error)}</p>
+          <p>Jeśli płatność przeszła, napisz do nas: <a href="mailto:andyseasyenglish@gmail.com">andyseasyenglish@gmail.com</a>.</p>
+          <div class="form-actions" style="justify-content:center"><button class="btn btn-primary" onclick="location.reload()">Spróbuj ponownie</button></div>`;
+        return;
+      }
+      box.innerHTML = `
+        <h1>Dziękujemy! 🎉</h1>
+        <p class="sub">Pakiet <strong>${esc(data.planName)}</strong> jest aktywny.</p>
+        <p style="margin-top:20px">Twój kod dostępu:</p>
+        <p><span class="code" style="font-size:1.8rem">${esc(data.code)}</span></p>
+        <p class="note">Zapisz go! Razem z adresem <strong>${esc(data.email)}</strong> pozwala zalogować się na innym telefonie, tablecie lub komputerze (Strefa dziecka → 👪 Panel rodzica). Potwierdzenie płatności wyśle Stripe na Twój e-mail.</p>
+        <div class="form-actions" style="justify-content:center"><a class="btn btn-primary" id="go" href="app.html">Przejdź do strefy dziecka</a></div>`;
+      try { sessionStorage.setItem("engiboo:access", JSON.stringify(data)); } catch { /* ignore */ }
+    })();
+  </script>
+</body>
+</html>

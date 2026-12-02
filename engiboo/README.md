@@ -1,28 +1,69 @@
-# Engiboo – strona informacyjna (engiboo.pl)
+# Engiboo – angielski dla dzieci (engiboo.pl)
 
-Prosta, statyczna strona marki **Engiboo – English for kids** (marka handlowa Andy’s Easy English),
-przygotowana na podstawie „Planu marki” z 30.11.2026 (krok 05: prosta strona informacyjna).
+Platforma marki **Engiboo** (Andy’s Easy English): strona dla rodziców z pakietami i płatnością,
+**Strefa dziecka** z grami po angielsku oraz rozmowy z **Boo** – asystentem AI.
 
-## Pliki
-- `index.html` – cała strona (sekcje: start, oferta, jak uczymy, dla rodziców / Engiboo AI, kontakt)
-- `styles.css` – style (kolory marki: niebieski `#2f6fe0`, pomarańczowy `#f59e0b`, turkusowy `#14b8a6`; fonty Baloo 2 + Nunito)
-- `polityka-prywatnosci.html` – polityka prywatności (RODO)
-- `fonts.css` + `fonts/` – czcionki hostowane lokalnie (licencja SIL OFL), bez łączenia z Google
-- `favicon.svg` – ikonka karty przeglądarki
+## Co jest w środku
+| Część | Pliki |
+|---|---|
+| Strona główna, pakiety, płatność | `public/index.html` |
+| Strefa dziecka (profile, 8 tematów, 4 gry, czat z Boo, panel rodzica) | `public/app.html`, `public/app.css`, `public/js/app.js`, `public/js/words.js` |
+| Po płatności (kod dostępu) | `public/sukces.html` |
+| Regulamin, Polityka prywatności | `public/regulamin.html`, `public/polityka-prywatnosci.html` |
+| Serwer (Netlify Functions) | `netlify/functions/*.mjs`, wspólne: `netlify/lib/engiboo.mjs` |
+| Skrypty | `scripts/setup-stripe.mjs` (produkty i ceny w Stripe), `scripts/dev-server.mjs` (podgląd lokalny) |
 
-Podgląd: otwórz `index.html` w przeglądarce. Hosting: dowolny hosting plików statycznych
-(np. GitHub Pages, Netlify, Cloudflare Pages) – nie potrzeba płatnego pakietu hostingowego.
+**Pakiety (subskrypcja miesięczna):** Start 49 zł (wszystkie tematy i gry, 1 dziecko) ·
+Plus 89 zł (+ rozmowy z Boo) · Rodzina 129 zł (+ do 3 dzieci). Za darmo: tematy Zwierzęta i Kolory.
+Ceny zmieniasz w `netlify/lib/engiboo.mjs` (PLANS), w `public/index.html` i w regulaminie, potem uruchamiasz `setup-stripe` ponownie.
 
-## Do uzupełnienia przed publikacją
-Miejsca zaznaczone na żółto (klasa `todo`) i komentarzem `TODO` w `index.html`:
-- [x] Pełne dane przedsiębiorcy w stopce
-- [x] Numer telefonu
-- [x] Adres e-mail (obecnie Gmail; można zmienić na adres w domenie engiboo.pl)
-- [x] Polityka prywatności (wzór – warto, by przejrzał ją prawnik; aktualizować przed uruchomieniem formularza, płatności lub Engiboo AI)
-- [ ] Docelowe logo i maskotka Boo – obecna grafika SVG jest roboczą propozycją, nie gotowym logo
+**Gry:** Słuchaj i wskaż · Memory · Powiedz to! (rozpoznawanie mowy) · Ułóż słowo (od 7 lat).
+**Poziomy:** Maluch 4–6 lat (bez czytania), Odkrywca 7–10 lat.
 
-## Zgodnie z planem marki – przed startem
-- [x] Sprawdzić nazwę Engiboo w TMview i UPRP (brak podobnych znaków, 12.2026)
-- [x] Zarejestrować domeny
-- [ ] Opublikować stronę (Netlify) i podpiąć engiboo.pl
-- Engiboo AI: przed udostępnieniem dzieciom opracować zasady prywatności, bezpieczeństwa i udziału rodziców
+### Jak działa dostęp
+1. Rodzic płaci przez Stripe Checkout → `sukces.html` pokazuje **kod dostępu** (np. `ABCD-2345`), zapisany w Stripe przy kliencie.
+2. Na innym urządzeniu: Strefa dziecka → 👪 Panel rodzica → e-mail + kod.
+3. Serwer wydaje podpisany token (7 dni) i za każdym razem sprawdza w Stripe, czy subskrypcja jest aktywna.
+4. Anulowanie, karta, faktury: Panel rodzica → „Zarządzaj subskrypcją” (Stripe Customer Portal).
+
+### Bezpieczeństwo dzieci
+- Profil dziecka (imię, poziom, gwiazdki) jest tylko w przeglądarce – nie trafia na serwer.
+- Boo (Google Gemini) ma ścisłe zasady: prosty angielski, tematy dla dzieci, nie pyta o dane osobowe,
+  przy smutku/zagrożeniu odsyła do rodzica. Rozmowy nie są zapisywane na serwerze.
+- Płatności, profile i ustawienia są za „bramką dla rodzica” (działanie matematyczne).
+
+## Uruchomienie na engiboo.pl (Netlify)
+1. Netlify → **Add new site → Import from Git** → repozytorium, gałąź z tym kodem, **Base directory: `engiboo`**
+   (publish `public` i funkcje ustawia `netlify.toml`).
+2. **Environment variables** (Site configuration → Environment variables):
+
+| Zmienna | Skąd |
+|---|---|
+| `STRIPE_SECRET_KEY` | Stripe → Developers → API keys (najpierw `sk_test_…`, po testach `sk_live_…`) |
+| `PRICE_START`, `PRICE_PLUS`, `PRICE_RODZINA`, `STRIPE_PORTAL_CONFIG` | wynik `STRIPE_SECRET_KEY=… npm run setup-stripe` (osobno dla trybu test i live) |
+| `GEMINI_API_KEY` | aistudio.google.com → Get API key (płatny plan, aby dane nie były używane do trenowania) |
+| `TOKEN_SECRET` | dowolny długi losowy ciąg (min. 32 znaki) |
+| `SITE_URL` | `https://engiboo.pl` |
+
+3. Domena: Netlify → Domain management → Add domain `engiboo.pl` → wpisz pokazane rekordy DNS w panelu nazwa.pl.
+4. Test: kup pakiet kartą testową `4242 4242 4242 4242` (dowolna przyszła data, dowolny CVC).
+5. Start sprzedaży: aktywuj konto Stripe (dane firmy, konto bankowe), uruchom `setup-stripe` z kluczem live i podmień zmienne na live.
+
+### Podgląd lokalny
+```bash
+cd engiboo
+export STRIPE_SECRET_KEY=sk_test_... GEMINI_API_KEY=... TOKEN_SECRET=... PRICE_START=... PRICE_PLUS=... PRICE_RODZINA=... SITE_URL=http://localhost:8888
+npm run dev   # http://localhost:8888
+```
+
+## Przed startem – do zrobienia
+- [ ] Regulamin i Polityka prywatności to wzory – warto, by przejrzał je prawnik (sprzedaż usług cyfrowych konsumentom, AI dla dzieci).
+- [ ] Sprawdzić PKD i rozliczenia sprzedaży usług cyfrowych (np. kasa fiskalna / zwolnienie, VAT) – plan marki, sekcja 03.
+- [ ] Docelowe logo i maskotka Boo (obecna grafika to robocza propozycja).
+- [ ] Rozważyć trwały limit wiadomości do Boo (np. Netlify Blobs) – teraz limit działa w pamięci funkcji.
+- [ ] Opcjonalnie: rejestracja znaku Engiboo w UPRP (klasy 41, 9).
+
+## Zrobione
+- [x] Sprawdzenie nazwy w TMview/UPRP (brak podobnych znaków, 12.2026)
+- [x] Domeny zarejestrowane
+- [x] Dane firmy, kontakt, regulamin, polityka prywatności
