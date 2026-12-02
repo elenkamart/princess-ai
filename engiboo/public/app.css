@@ -199,3 +199,19 @@ body.app {
   .app-bar .icon-btn { width: 42px; height: 42px; font-size: 1.2rem; }
 }
 .progress { background: rgba(255,255,255,.9); box-shadow: inset 0 0 0 2px #d5e0f5; }
+
+/* Colour flashcards: the whole card is the colour */
+.colour { border: 3px solid rgba(28,37,65,.12) !important; }
+.tile.colour .w-en { font-family: var(--display); font-size: 2rem; line-height: 1; }
+.tile.colour .en { color: inherit; opacity: .85; font-family: var(--font); font-size: 1.05rem; }
+.tile .w-en { font-size: 1.15rem; }
+.tile.colour { min-height: 150px !important; }
+.card-m.done .front.colour { box-shadow: inset 0 0 0 5px #22a55b; }
+.say-card.colour { padding-top: 40px; }
+.say-card.colour .word { color: inherit; font-size: 3.2rem; }
+.say-card.colour .pl { color: inherit; opacity: .85; font-size: 1.2rem; }
+.say-card.colour .heard { color: inherit; opacity: .85; }
+.say-card.colour .speak-btn, .say-card.colour .mic { outline: 4px solid rgba(255,255,255,.85); }
+.say-card.colour .tile-l { outline: 3px solid rgba(255,255,255,.85); }
+.opt.colour.good { border-color: #22a55b !important; }
+.opt.colour.bad { border-color: #e5484d !important; }

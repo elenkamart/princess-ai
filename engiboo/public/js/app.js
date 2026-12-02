@@ -30,10 +30,17 @@
   const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
   function pic(w) {
-    if (w.c) return `<div class="pic" aria-hidden="true"><div class="swatch" style="background:${w.c}"></div></div>`;
+    if (w.c) return "";
     if (w.n) return `<div class="pic" aria-hidden="true"><span class="num">${w.n}</span><span class="dots">${"<i></i>".repeat(w.n)}</span></div>`;
     return `<div class="pic" aria-hidden="true">${w.e}</div>`;
   }
+
+  // Colour words: the whole card takes the colour, text gets a readable contrast colour.
+  function ink(hex) {
+    const n = parseInt(hex.slice(1), 16), r = n >> 16, g = (n >> 8) & 255, b = n & 255;
+    return (0.299 * r + 0.587 * g + 0.114 * b) > 150 ? "#1c2541" : "#ffffff";
+  }
+  const cc = (w, extra = "") => w.c ? ` style="background:${w.c};color:${ink(w.c)};${extra}" data-colour="${w.en}"` : (extra ? ` style="${extra}"` : "");
 
   function boo(mood = "happy") {
     const mouth = mood === "wow"
@@ -302,7 +309,7 @@
         ${hasBot() ? `<button class="tile" data-g="chat"><span class="big">💬</span>Rozmowa z Boo<span class="en">Talk about ${t.en.toLowerCase()}</span><span class="stars">&nbsp;</span></button>` : ""}
       </div>
       <h2 class="section-title">Słówka</h2>
-      <div class="grid">${t.words.map((w, i) => `<button class="tile" data-w="${i}" style="min-height:120px"><span class="big">${pic(w)}</span>${esc(w.en)}<span class="en">${esc(w.pl)}</span></button>`).join("")}</div>`,
+      <div class="grid">${t.words.map((w, i) => `<button class="tile${w.c ? " colour" : ""}" data-w="${i}"${cc(w, "min-height:120px")}>${w.c ? "" : `<span class="big">${pic(w)}</span>`}<span class="w-en">${esc(w.en)}</span><span class="en">${esc(w.pl)}</span></button>`).join("")}</div>`,
       showHome);
     root.querySelectorAll("[data-g]").forEach((b) => b.onclick = () => {
       const id = b.dataset.g;
@@ -351,7 +358,7 @@
       let firstTry = true, locked = false;
       render(`${gameHeader(t, g, i, rounds)}
         <div class="prompt"><button class="speak-btn" id="say" aria-label="Posłuchaj jeszcze raz">🔊</button><span>${k.level === 2 ? "Listen and tap!" : ""}</span></div>
-        <div class="options ${nOpt === 3 ? "three" : ""}">${opts.map((w, j) => `<button class="opt" data-j="${j}" aria-label="obrazek ${j + 1}">${pic(w)}</button>`).join("")}</div>`,
+        <div class="options ${nOpt === 3 ? "three" : ""}">${opts.map((w, j) => `<button class="opt${w.c ? " colour" : ""}" data-j="${j}" aria-label="obrazek ${j + 1}"${cc(w)}>${pic(w)}</button>`).join("")}</div>`,
         () => showTopic(t));
       wireHelp(g);
       const ask = () => speak(target.en);
@@ -383,7 +390,7 @@
     render(`${gameHeader(t, g, 0, pairs)}
       <div class="memory">${cards.map((c, j) => `<button class="card-m" data-j="${j}" aria-label="karta ${j + 1}"><div class="inner">
         <div class="face back">?</div>
-        <div class="face front ${c.kind === "word" ? "word" : ""}">${c.kind === "word" ? esc(c.w.en) : pic(c.w)}</div></div></button>`).join("")}</div>`,
+        <div class="face front ${c.kind === "word" ? "word" : ""}${c.kind === "pic" && c.w.c ? " colour" : ""}"${c.kind === "pic" ? cc(c.w) : ""}>${c.kind === "word" ? esc(c.w.en) : pic(c.w)}</div></div></button>`).join("")}</div>`,
       () => showTopic(t));
     wireHelp(g);
     sayPl("Znajdź pary!");
@@ -421,8 +428,8 @@
     function round() {
       const w = words[i]; let tries = 0;
       render(`${gameHeader(t, g, i, rounds)}
-        <div class="say-card">
-          <div class="pic">${pic(w)}</div>
+        <div class="say-card${w.c ? " colour" : ""}"${cc(w)}>
+          ${w.c ? "" : `<div class="pic">${pic(w)}</div>`}
           <div class="word">${esc(w.en)}</div>
           <div class="pl">${esc(w.pl)}</div>
           <button class="speak-btn" id="say" aria-label="Posłuchaj" style="margin-top:14px">🔊</button>
@@ -468,8 +475,8 @@
       if (tiles.map((x) => x.l).join("") === letters.join("") && letters.length > 2) tiles = tiles.reverse();
       let pos = 0, mistakes = 0;
       render(`${gameHeader(t, g, i, rounds)}
-        <div class="say-card">
-          <div class="pic">${pic(w)}</div>
+        <div class="say-card${w.c ? " colour" : ""}"${cc(w)}>
+          ${w.c ? "" : `<div class="pic">${pic(w)}</div>`}
           <button class="speak-btn" id="say" aria-label="Posłuchaj">🔊</button>
           <div class="spell-slots">${letters.map(() => `<div class="slot"></div>`).join("")}</div>
           <div class="tiles">${tiles.map((x, j) => `<button class="tile-l" data-j="${j}">${x.l}</button>`).join("")}</div>
