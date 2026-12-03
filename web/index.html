@@ -524,8 +524,13 @@ const UI = {
 };
 
 /* ---------- items: crop [img, x%, y%, zoom] + names in LANGS order ---------- */
-const IMG = {lace:"assets/lace.jpg", navy:"assets/navy.jpg", burgundy:"assets/burgundy.jpg", trench:"assets/trench.jpg", budapest:"assets/budapest.jpg", olive:"assets/olive.jpg", shopping:"assets/shopping.jpg", rose:"assets/rose.jpg", emerald:"assets/emerald.jpg", golden:"assets/golden.jpg", check:"assets/check.jpg", taupe:"assets/taupe.jpg", teddy:"assets/teddy.jpg", denim:"assets/denim.jpg", tweed:"assets/tweed.jpg", mocha:"assets/mocha.jpg", pastel:"assets/pastel.jpg", plaid:"assets/plaid.jpg", knit:"assets/knit.jpg", offshoulder:"assets/offshoulder.jpg"};
+const IMG = {lace:"assets/lace.jpg", navy:"assets/navy.jpg", burgundy:"assets/burgundy.jpg", trench:"assets/trench.jpg", budapest:"assets/budapest.jpg", olive:"assets/olive.jpg", shopping:"assets/shopping.jpg", rose:"assets/rose.jpg", emerald:"assets/emerald.jpg", golden:"assets/golden.jpg", check:"assets/check.jpg", taupe:"assets/taupe.jpg", teddy:"assets/teddy.jpg", denim:"assets/denim.jpg", tweed:"assets/tweed.jpg", mocha:"assets/mocha.jpg", pastel:"assets/pastel.jpg", plaid:"assets/plaid.jpg", knit:"assets/knit.jpg", offshoulder:"assets/offshoulder.jpg", totalblack:"assets/totalblack.jpg"};
 const ITEMS = {
+  blacksweater:[["totalblack",62,33,2.4],"Чёрный оверсайз-свитер","Czarny sweter oversize","Black oversized jumper","Schwarzer Oversize-Pullover","Чорний оверсайз-светр","Pull oversize noir","Jersey oversize negro","Maglione oversize nero"],
+  laceskirt:[["totalblack",62,76,2.4],"Асимметричная юбка из чёрного кружева","Asymetryczna spódnica z czarnej koronki","Asymmetric black lace skirt","Asymmetrischer Rock aus schwarzer Spitze","Асиметрична спідниця з чорного мережива","Jupe asymétrique en dentelle noire","Falda asimétrica de encaje negro","Gonna asimmetrica in pizzo nero"],
+  silverchains:[["totalblack",59,24,5.0],"Длинные серебряные цепочки","Długie srebrne łańcuszki","Long silver chain necklaces","Lange Silberketten","Довгі срібні ланцюжки","Longs colliers en argent","Collares largos de plata","Collane lunghe in argento"],
+  blackknee:[["totalblack",62,98,3.0],"Чёрные кожаные сапоги","Czarne skórzane kozaki","Black leather knee boots","Schwarze Lederstiefel","Чорні шкіряні чоботи","Bottes en cuir noir","Botas de piel negras","Stivali in pelle neri"],
+  tbbag:[["totalblack",84,64,5.0],"Чёрная кожаная сумка","Czarna skórzana torebka","Black leather handbag","Schwarze Lederhandtasche","Чорна шкіряна сумка","Sac à main en cuir noir","Bolso de piel negro","Borsa in pelle nera"],
   offdress:[["offshoulder",53,32,1.8],"Платье-свитер тауп с открытым плечом","Sukienka-sweter taupe z odkrytym ramieniem","Taupe off-shoulder sweater dress","Pulloverkleid in Taupe mit freier Schulter","Сукня-светр тауп з відкритим плечем","Robe-pull taupe épaule dénudée","Vestido jersey topo con hombro descubierto","Abito maglione tortora con spalla scoperta"],
   goldchains:[["offshoulder",52,19,6.0],"Многослойные золотые цепочки","Wielowarstwowe złote łańcuszki","Layered gold chain necklaces","Mehrlagige Goldketten","Багатошарові золоті ланцюжки","Colliers chaînes dorées superposés","Collares de cadenas doradas en capas","Collane a catena dorate a strati"],
   chainbag:[["offshoulder",69,64,4.0],"Коричневая сумка с цепочкой","Brązowa torba z łańcuszkiem","Brown chain-strap bag","Braune Tasche mit Kettenriemen","Коричнева сумка з ланцюжком","Sac marron à chaîne","Bolso marrón con cadena","Borsa marrone con catena"],
@@ -611,6 +616,9 @@ const ITEMS = {
 
 /* ---------- looks ---------- */
 const LOOKS = [
+  {id:"totalblack", video:"assets/totalblack.mp4", poster:"assets/totalblack.jpg", items:["blacksweater","laceskirt","silverchains","blackknee","tbbag"],
+   t:["Total black","Total black","Total Black","Total Black","Total black","Total black","Total black","Total black"],
+   s:["Трикотаж, кружево и серебро","Dzianina, koronka i srebro","Knit, lace and silver","Strick, Spitze und Silber","Трикотаж, мереживо й срібло","Maille, dentelle et argent","Punto, encaje y plata","Maglia, pizzo e argento"]},
   {id:"offshoulder", video:"assets/offshoulder.mp4", poster:"assets/offshoulder.jpg", items:["offdress","goldchains","chainbag","slouchboots"],
    t:["Открытое плечо","Odkryte ramię","Off the Shoulder","Schulterfrei","Відкрите плече","Épaule dénudée","Hombro descubierto","Spalla scoperta"],
    s:["Тауп, золото и мягкая кожа","Taupe, złoto i miękka skóra","Taupe, gold and soft leather","Taupe, Gold und weiches Leder","Тауп, золото й м'яка шкіра","Taupe, or et cuir souple","Topo, oro y piel suave","Tortora, oro e pelle morbida"]},
