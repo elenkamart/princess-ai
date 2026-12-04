@@ -524,8 +524,14 @@ const UI = {
 };
 
 /* ---------- items: crop [img, x%, y%, zoom] + names in LANGS order ---------- */
-const IMG = {lace:"assets/lace.jpg", navy:"assets/navy.jpg", burgundy:"assets/burgundy.jpg", trench:"assets/trench.jpg", budapest:"assets/budapest.jpg", olive:"assets/olive.jpg", shopping:"assets/shopping.jpg", rose:"assets/rose.jpg", emerald:"assets/emerald.jpg", golden:"assets/golden.jpg", check:"assets/check.jpg", taupe:"assets/taupe.jpg", teddy:"assets/teddy.jpg", denim:"assets/denim.jpg", tweed:"assets/tweed.jpg", mocha:"assets/mocha.jpg", pastel:"assets/pastel.jpg", plaid:"assets/plaid.jpg", knit:"assets/knit.jpg", offshoulder:"assets/offshoulder.jpg", totalblack:"assets/totalblack.jpg"};
+const IMG = {lace:"assets/lace.jpg", navy:"assets/navy.jpg", burgundy:"assets/burgundy.jpg", trench:"assets/trench.jpg", budapest:"assets/budapest.jpg", olive:"assets/olive.jpg", shopping:"assets/shopping.jpg", rose:"assets/rose.jpg", emerald:"assets/emerald.jpg", golden:"assets/golden.jpg", check:"assets/check.jpg", taupe:"assets/taupe.jpg", teddy:"assets/teddy.jpg", denim:"assets/denim.jpg", tweed:"assets/tweed.jpg", mocha:"assets/mocha.jpg", pastel:"assets/pastel.jpg", plaid:"assets/plaid.jpg", knit:"assets/knit.jpg", offshoulder:"assets/offshoulder.jpg", totalblack:"assets/totalblack.jpg", creamfur:"assets/creamfur.jpg"};
 const ITEMS = {
+  furjacket:[["creamfur",50,23,2.2],"Кремовый меховой жакет с баской","Kremowa futrzana kurtka z baskinką","Cream faux-fur peplum jacket","Cremefarbene Kunstpelzjacke mit Schößchen","Кремовий хутряний жакет з баскою","Veste en fausse fourrure crème à basque","Chaqueta de pelo crema con peplum","Giacca in pelliccia ecologica crema con peplo"],
+  cfturtle:[["creamfur",54,12,6.0],"Чёрная водолазка","Czarny golf","Black turtleneck","Schwarzer Rollkragenpullover","Чорна водолазка","Col roulé noir","Jersey de cuello alto negro","Dolcevita nero"],
+  skinnyblack:[["creamfur",47,57,2.6],"Узкие чёрные брюки","Wąskie czarne spodnie","Black skinny trousers","Schwarze schmale Hose","Вузькі чорні штани","Pantalon slim noir","Pantalón pitillo negro","Pantaloni skinny neri"],
+  cfboots:[["creamfur",48,95,2.8],"Чёрные кожаные сапоги","Czarne skórzane kozaki","Black leather knee boots","Schwarze Lederstiefel","Чорні шкіряні чоботи","Bottes en cuir noir","Botas de piel negras","Stivali in pelle neri"],
+  cfgloves:[["creamfur",79,50,4.0],"Длинные кожаные перчатки","Długie skórzane rękawiczki","Long leather gloves","Lange Lederhandschuhe","Довгі шкіряні рукавички","Longs gants en cuir","Guantes largos de piel","Guanti lunghi in pelle"],
+  cfbag:[["creamfur",76,62,5.0],"Чёрная стёганая сумка","Czarna pikowana torebka","Black quilted bag","Schwarze gesteppte Tasche","Чорна стьобана сумка","Sac matelassé noir","Bolso acolchado negro","Borsa trapuntata nera"],
   blacksweater:[["totalblack",62,33,2.4],"Чёрный оверсайз-свитер","Czarny sweter oversize","Black oversized jumper","Schwarzer Oversize-Pullover","Чорний оверсайз-светр","Pull oversize noir","Jersey oversize negro","Maglione oversize nero"],
   laceskirt:[["totalblack",62,76,2.4],"Асимметричная юбка из чёрного кружева","Asymetryczna spódnica z czarnej koronki","Asymmetric black lace skirt","Asymmetrischer Rock aus schwarzer Spitze","Асиметрична спідниця з чорного мережива","Jupe asymétrique en dentelle noire","Falda asimétrica de encaje negro","Gonna asimmetrica in pizzo nero"],
   silverchains:[["totalblack",59,24,5.0],"Длинные серебряные цепочки","Długie srebrne łańcuszki","Long silver chain necklaces","Lange Silberketten","Довгі срібні ланцюжки","Longs colliers en argent","Collares largos de plata","Collane lunghe in argento"],
@@ -616,6 +622,9 @@ const ITEMS = {
 
 /* ---------- looks ---------- */
 const LOOKS = [
+  {id:"creamfur", video:"assets/creamfur.mp4", poster:"assets/creamfur.jpg", items:["furjacket","cfturtle","skinnyblack","cfboots","cfgloves","cfbag"],
+   t:["Кремовый мех","Kremowe futerko","Cream Fur","Cremefarbener Pelz","Кремове хутро","Fourrure crème","Pelo crema","Pelliccia crema"],
+   s:["Мех, чёрная кожа и перчатки","Futerko, czarna skóra i rękawiczki","Fur, black leather and gloves","Pelz, schwarzes Leder und Handschuhe","Хутро, чорна шкіра й рукавички","Fourrure, cuir noir et gants","Pelo, piel negra y guantes","Pelliccia, pelle nera e guanti"]},
   {id:"totalblack", video:"assets/totalblack.mp4", poster:"assets/totalblack.jpg", items:["blacksweater","laceskirt","silverchains","blackknee","tbbag"],
    t:["Total black","Total black","Total Black","Total Black","Total black","Total black","Total black","Total black"],
    s:["Трикотаж, кружево и серебро","Dzianina, koronka i srebro","Knit, lace and silver","Strick, Spitze und Silber","Трикотаж, мереживо й срібло","Maille, dentelle et argent","Punto, encaje y plata","Maglia, pizzo e argento"]},
