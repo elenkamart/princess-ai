@@ -37,6 +37,7 @@ LOOKS = {
     "offshoulder": "offshoulder.jpg",
     "totalblack": "totalblack.jpg",
     "creamfur": "creamfur.jpg",
+    "chocofur": "chocofur.jpg",
 }
 ALLOWED_TYPES = {"image/jpeg", "image/png", "image/webp"}
 MAX_PHOTO_BYTES = 8 * 1024 * 1024

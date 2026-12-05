@@ -524,8 +524,14 @@ const UI = {
 };
 
 /* ---------- items: crop [img, x%, y%, zoom] + names in LANGS order ---------- */
-const IMG = {lace:"assets/lace.jpg", navy:"assets/navy.jpg", burgundy:"assets/burgundy.jpg", trench:"assets/trench.jpg", budapest:"assets/budapest.jpg", olive:"assets/olive.jpg", shopping:"assets/shopping.jpg", rose:"assets/rose.jpg", emerald:"assets/emerald.jpg", golden:"assets/golden.jpg", check:"assets/check.jpg", taupe:"assets/taupe.jpg", teddy:"assets/teddy.jpg", denim:"assets/denim.jpg", tweed:"assets/tweed.jpg", mocha:"assets/mocha.jpg", pastel:"assets/pastel.jpg", plaid:"assets/plaid.jpg", knit:"assets/knit.jpg", offshoulder:"assets/offshoulder.jpg", totalblack:"assets/totalblack.jpg", creamfur:"assets/creamfur.jpg"};
+const IMG = {lace:"assets/lace.jpg", navy:"assets/navy.jpg", burgundy:"assets/burgundy.jpg", trench:"assets/trench.jpg", budapest:"assets/budapest.jpg", olive:"assets/olive.jpg", shopping:"assets/shopping.jpg", rose:"assets/rose.jpg", emerald:"assets/emerald.jpg", golden:"assets/golden.jpg", check:"assets/check.jpg", taupe:"assets/taupe.jpg", teddy:"assets/teddy.jpg", denim:"assets/denim.jpg", tweed:"assets/tweed.jpg", mocha:"assets/mocha.jpg", pastel:"assets/pastel.jpg", plaid:"assets/plaid.jpg", knit:"assets/knit.jpg", offshoulder:"assets/offshoulder.jpg", totalblack:"assets/totalblack.jpg", creamfur:"assets/creamfur.jpg", chocofur:"assets/chocofur.jpg"};
 const ITEMS = {
+  curlyfur:[["chocofur",48,42,2.2],"Шоколадная куртка из кудрявого меха","Czekoladowa kurtka z kręconego futerka","Chocolate curly faux-fur jacket","Schokobraune Jacke aus Lockenpelz","Шоколадна куртка з кучерявого хутра","Veste en fourrure bouclée chocolat","Chaqueta de pelo rizado chocolate","Giacca in pelliccia riccia cioccolato"],
+  chturtle:[["chocofur",48,36,6.0],"Чёрная водолазка","Czarny golf","Black turtleneck","Schwarzer Rollkragenpullover","Чорна водолазка","Col roulé noir","Jersey de cuello alto negro","Dolcevita nero"],
+  chskinny:[["chocofur",45,68,2.6],"Узкие чёрные брюки","Wąskie czarne spodnie","Black skinny trousers","Schwarze schmale Hose","Вузькі чорні штани","Pantalon slim noir","Pantalón pitillo negro","Pantaloni skinny neri"],
+  chboots:[["chocofur",48,92,2.8],"Чёрные кожаные сапоги","Czarne skórzane kozaki","Black leather knee boots","Schwarze Lederstiefel","Чорні шкіряні чоботи","Bottes en cuir noir","Botas de piel negras","Stivali in pelle neri"],
+  chtote:[["chocofur",67,72,4.5],"Чёрная кожаная сумка-тоут","Czarna skórzana torba tote","Black leather tote","Schwarze Leder-Tote","Чорна шкіряна сумка-тоут","Cabas en cuir noir","Bolso tote de piel negro","Borsa tote in pelle nera"],
+  bangles:[["chocofur",30,59,6.0],"Золотые браслеты","Złote bransoletki","Gold bangles","Goldene Armreifen","Золоті браслети","Bracelets dorés","Brazaletes dorados","Bracciali dorati"],
   furjacket:[["creamfur",50,23,2.2],"Кремовый меховой жакет с баской","Kremowa futrzana kurtka z baskinką","Cream faux-fur peplum jacket","Cremefarbene Kunstpelzjacke mit Schößchen","Кремовий хутряний жакет з баскою","Veste en fausse fourrure crème à basque","Chaqueta de pelo crema con peplum","Giacca in pelliccia ecologica crema con peplo"],
   cfturtle:[["creamfur",54,12,6.0],"Чёрная водолазка","Czarny golf","Black turtleneck","Schwarzer Rollkragenpullover","Чорна водолазка","Col roulé noir","Jersey de cuello alto negro","Dolcevita nero"],
   skinnyblack:[["creamfur",47,57,2.6],"Узкие чёрные брюки","Wąskie czarne spodnie","Black skinny trousers","Schwarze schmale Hose","Вузькі чорні штани","Pantalon slim noir","Pantalón pitillo negro","Pantaloni skinny neri"],
@@ -622,6 +628,9 @@ const ITEMS = {
 
 /* ---------- looks ---------- */
 const LOOKS = [
+  {id:"chocofur", video:"assets/chocofur.mp4", poster:"assets/chocofur.jpg", items:["curlyfur","chturtle","chskinny","chboots","chtote","bangles"],
+   t:["Шоколадный мех","Czekoladowe futerko","Chocolate Fur","Schokobrauner Pelz","Шоколадне хутро","Fourrure chocolat","Pelo chocolate","Pelliccia cioccolato"],
+   s:["Кудрявый мех, чёрный и золото","Kręcone futerko, czerń i złoto","Curly fur, black and gold","Lockenpelz, Schwarz und Gold","Кучеряве хутро, чорне й золото","Fourrure bouclée, noir et or","Pelo rizado, negro y oro","Pelliccia riccia, nero e oro"]},
   {id:"creamfur", video:"assets/creamfur.mp4", poster:"assets/creamfur.jpg", items:["furjacket","cfturtle","skinnyblack","cfboots","cfgloves","cfbag"],
    t:["Кремовый мех","Kremowe futerko","Cream Fur","Cremefarbener Pelz","Кремове хутро","Fourrure crème","Pelo crema","Pelliccia crema"],
    s:["Мех, чёрная кожа и перчатки","Futerko, czarna skóra i rękawiczki","Fur, black leather and gloves","Pelz, schwarzes Leder und Handschuhe","Хутро, чорна шкіра й рукавички","Fourrure, cuir noir et gants","Pelo, piel negra y guantes","Pelliccia, pelle nera e guanti"]},
