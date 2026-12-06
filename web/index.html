@@ -525,8 +525,14 @@ const UI = {
 };
 
 /* ---------- items: crop [img, x%, y%, zoom] + names in LANGS order ---------- */
-const IMG = {lace:"assets/lace.jpg", navy:"assets/navy.jpg", burgundy:"assets/burgundy.jpg", trench:"assets/trench.jpg", budapest:"assets/budapest.jpg", olive:"assets/olive.jpg", shopping:"assets/shopping.jpg", rose:"assets/rose.jpg", emerald:"assets/emerald.jpg", golden:"assets/golden.jpg", check:"assets/check.jpg", taupe:"assets/taupe.jpg", teddy:"assets/teddy.jpg", denim:"assets/denim.jpg", tweed:"assets/tweed.jpg", mocha:"assets/mocha.jpg", pastel:"assets/pastel.jpg", plaid:"assets/plaid.jpg", knit:"assets/knit.jpg", offshoulder:"assets/offshoulder.jpg", totalblack:"assets/totalblack.jpg", creamfur:"assets/creamfur.jpg", chocofur:"assets/chocofur.jpg"};
+const IMG = {lace:"assets/lace.jpg", navy:"assets/navy.jpg", burgundy:"assets/burgundy.jpg", trench:"assets/trench.jpg", budapest:"assets/budapest.jpg", olive:"assets/olive.jpg", shopping:"assets/shopping.jpg", rose:"assets/rose.jpg", emerald:"assets/emerald.jpg", golden:"assets/golden.jpg", check:"assets/check.jpg", taupe:"assets/taupe.jpg", teddy:"assets/teddy.jpg", denim:"assets/denim.jpg", tweed:"assets/tweed.jpg", mocha:"assets/mocha.jpg", pastel:"assets/pastel.jpg", plaid:"assets/plaid.jpg", knit:"assets/knit.jpg", offshoulder:"assets/offshoulder.jpg", totalblack:"assets/totalblack.jpg", creamfur:"assets/creamfur.jpg", chocofur:"assets/chocofur.jpg", olivewine:"assets/olivewine.jpg"};
 const ITEMS = {
+  owfur:[["olivewine",52,39,2.2],"Оливковая шубка из искусственного меха","Oliwkowe futerko ze sztucznego włosia","Olive faux-fur jacket","Olivgrüne Kunstpelzjacke","Оливкова шубка зі штучного хутра","Veste en fausse fourrure olive","Chaqueta de pelo sintético oliva","Giacca in pelliccia ecologica verde oliva"],
+  owturtle:[["olivewine",51,32,5.0],"Бордовая водолазка","Bordowy golf","Burgundy turtleneck","Bordeauxroter Rollkragenpullover","Бордова водолазка","Col roulé bordeaux","Jersey de cuello alto burdeos","Dolcevita bordeaux"],
+  satinskirt:[["olivewine",55,79,2.4],"Бордовая атласная юбка-миди с разрезом","Bordowa satynowa spódnica midi z rozcięciem","Burgundy satin midi skirt with slit","Bordeauxroter Satin-Midirock mit Schlitz","Бордова атласна спідниця-міді з розрізом","Jupe midi en satin bordeaux fendue","Falda midi de satén burdeos con abertura","Gonna midi in raso bordeaux con spacco"],
+  owboots:[["olivewine",50,100,3.0],"Оливковые замшевые сапоги","Oliwkowe zamszowe kozaki","Olive suede knee boots","Olivgrüne Wildlederstiefel","Оливкові замшеві чоботи","Bottes en daim olive","Botas de ante oliva","Stivali in camoscio verde oliva"],
+  owbag:[["olivewine",30,70,5.0],"Бордовая сумка с ручкой","Bordowa torebka do ręki","Burgundy top-handle bag","Bordeauxrote Henkeltasche","Бордова сумка з ручкою","Sac à main bordeaux","Bolso de mano burdeos","Borsa a mano bordeaux"],
+  owgloves:[["olivewine",75,61,5.0],"Бордовые кожаные перчатки","Bordowe skórzane rękawiczki","Burgundy leather gloves","Bordeauxrote Lederhandschuhe","Бордові шкіряні рукавички","Gants en cuir bordeaux","Guantes de piel burdeos","Guanti in pelle bordeaux"],
   curlyfur:[["chocofur",48,42,2.2],"Шоколадная куртка из кудрявого меха","Czekoladowa kurtka z kręconego futerka","Chocolate curly faux-fur jacket","Schokobraune Jacke aus Lockenpelz","Шоколадна куртка з кучерявого хутра","Veste en fourrure bouclée chocolat","Chaqueta de pelo rizado chocolate","Giacca in pelliccia riccia cioccolato"],
   chturtle:[["chocofur",48,36,6.0],"Чёрная водолазка","Czarny golf","Black turtleneck","Schwarzer Rollkragenpullover","Чорна водолазка","Col roulé noir","Jersey de cuello alto negro","Dolcevita nero"],
   chskinny:[["chocofur",45,68,2.6],"Узкие чёрные брюки","Wąskie czarne spodnie","Black skinny trousers","Schwarze schmale Hose","Вузькі чорні штани","Pantalon slim noir","Pantalón pitillo negro","Pantaloni skinny neri"],
@@ -629,6 +635,9 @@ const ITEMS = {
 
 /* ---------- looks ---------- */
 const LOOKS = [
+  {id:"olivewine", video:"assets/olivewine.mp4", poster:"assets/olivewine.jpg", items:["owfur","owturtle","satinskirt","owboots","owbag","owgloves"],
+   t:["Олива и бордо","Oliwka i bordo","Olive & Burgundy","Oliv & Bordeaux","Олива і бордо","Olive & bordeaux","Oliva y burdeos","Oliva e bordeaux"],
+   s:["Мех, атлас и замша","Futerko, satyna i zamsz","Fur, satin and suede","Pelz, Satin und Wildleder","Хутро, атлас і замша","Fourrure, satin et daim","Pelo, satén y ante","Pelliccia, raso e camoscio"]},
   {id:"chocofur", video:"assets/chocofur.mp4", poster:"assets/chocofur.jpg", items:["curlyfur","chturtle","chskinny","chboots","chtote","bangles"],
    t:["Шоколадный мех","Czekoladowe futerko","Chocolate Fur","Schokobrauner Pelz","Шоколадне хутро","Fourrure chocolat","Pelo chocolate","Pelliccia cioccolato"],
    s:["Кудрявый мех, чёрный и золото","Kręcone futerko, czerń i złoto","Curly fur, black and gold","Lockenpelz, Schwarz und Gold","Кучеряве хутро, чорне й золото","Fourrure bouclée, noir et or","Pelo rizado, negro y oro","Pelliccia riccia, nero e oro"]},
