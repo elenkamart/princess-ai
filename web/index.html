@@ -525,8 +525,13 @@ const UI = {
 };
 
 /* ---------- items: crop [img, x%, y%, zoom] + names in LANGS order ---------- */
-const IMG = {lace:"assets/lace.jpg", navy:"assets/navy.jpg", burgundy:"assets/burgundy.jpg", trench:"assets/trench.jpg", budapest:"assets/budapest.jpg", olive:"assets/olive.jpg", shopping:"assets/shopping.jpg", rose:"assets/rose.jpg", emerald:"assets/emerald.jpg", golden:"assets/golden.jpg", check:"assets/check.jpg", taupe:"assets/taupe.jpg", teddy:"assets/teddy.jpg", denim:"assets/denim.jpg", tweed:"assets/tweed.jpg", mocha:"assets/mocha.jpg", pastel:"assets/pastel.jpg", plaid:"assets/plaid.jpg", knit:"assets/knit.jpg", offshoulder:"assets/offshoulder.jpg", totalblack:"assets/totalblack.jpg", creamfur:"assets/creamfur.jpg", chocofur:"assets/chocofur.jpg", olivewine:"assets/olivewine.jpg"};
+const IMG = {lace:"assets/lace.jpg", navy:"assets/navy.jpg", burgundy:"assets/burgundy.jpg", trench:"assets/trench.jpg", budapest:"assets/budapest.jpg", olive:"assets/olive.jpg", shopping:"assets/shopping.jpg", rose:"assets/rose.jpg", emerald:"assets/emerald.jpg", golden:"assets/golden.jpg", check:"assets/check.jpg", taupe:"assets/taupe.jpg", teddy:"assets/teddy.jpg", denim:"assets/denim.jpg", tweed:"assets/tweed.jpg", mocha:"assets/mocha.jpg", pastel:"assets/pastel.jpg", plaid:"assets/plaid.jpg", knit:"assets/knit.jpg", offshoulder:"assets/offshoulder.jpg", totalblack:"assets/totalblack.jpg", creamfur:"assets/creamfur.jpg", chocofur:"assets/chocofur.jpg", olivewine:"assets/olivewine.jpg", totalchoco:"assets/totalchoco.jpg"};
 const ITEMS = {
+  wrapleather:[["totalchoco",59,35,2.2],"Кожаная куртка-кимоно с поясом-бантом","Skórzana kurtka-kimono z paskiem na kokardę","Leather wrap jacket with bow belt","Leder-Wickeljacke mit Schleifengürtel","Шкіряна куртка-кімоно з поясом-бантом","Veste portefeuille en cuir à nœud","Chaqueta cruzada de piel con lazo","Giacca a portafoglio in pelle con fiocco"],
+  tcturtle:[["totalchoco",54,26,6.0],"Шоколадная водолазка","Czekoladowy golf","Chocolate turtleneck","Schokobrauner Rollkragenpullover","Шоколадна водолазка","Col roulé chocolat","Jersey de cuello alto chocolate","Dolcevita cioccolato"],
+  tcleggings:[["totalchoco",56,64,2.6],"Шоколадные леггинсы","Czekoladowe legginsy","Chocolate leggings","Schokobraune Leggings","Шоколадні легінси","Legging chocolat","Leggings chocolate","Leggings cioccolato"],
+  tcboots:[["totalchoco",55,91,2.6],"Шоколадные кожаные сапоги","Czekoladowe skórzane kozaki","Chocolate leather knee boots","Schokobraune Lederstiefel","Шоколадні шкіряні чоботи","Bottes en cuir chocolat","Botas de piel chocolate","Stivali in pelle cioccolato"],
+  tctote:[["totalchoco",80,69,4.5],"Шоколадная сумка-тоут","Czekoladowa torba tote","Chocolate leather tote","Schokobraune Leder-Tote","Шоколадна сумка-тоут","Cabas en cuir chocolat","Bolso tote de piel chocolate","Borsa tote in pelle cioccolato"],
   owfur:[["olivewine",52,39,2.2],"Оливковая шубка из искусственного меха","Oliwkowe futerko ze sztucznego włosia","Olive faux-fur jacket","Olivgrüne Kunstpelzjacke","Оливкова шубка зі штучного хутра","Veste en fausse fourrure olive","Chaqueta de pelo sintético oliva","Giacca in pelliccia ecologica verde oliva"],
   owturtle:[["olivewine",51,32,5.0],"Бордовая водолазка","Bordowy golf","Burgundy turtleneck","Bordeauxroter Rollkragenpullover","Бордова водолазка","Col roulé bordeaux","Jersey de cuello alto burdeos","Dolcevita bordeaux"],
   satinskirt:[["olivewine",55,79,2.4],"Бордовая атласная юбка-миди с разрезом","Bordowa satynowa spódnica midi z rozcięciem","Burgundy satin midi skirt with slit","Bordeauxroter Satin-Midirock mit Schlitz","Бордова атласна спідниця-міді з розрізом","Jupe midi en satin bordeaux fendue","Falda midi de satén burdeos con abertura","Gonna midi in raso bordeaux con spacco"],
@@ -635,6 +640,9 @@ const ITEMS = {
 
 /* ---------- looks ---------- */
 const LOOKS = [
+  {id:"totalchoco", video:"assets/totalchoco.mp4", poster:"assets/totalchoco.jpg", items:["wrapleather","tcturtle","tcleggings","tcboots","tctote"],
+   t:["Тотал шоколад","Total czekolada","Total Chocolate","Total Schoko","Тотал шоколад","Total chocolat","Total chocolate","Total cioccolato"],
+   s:["Один цвет, разные фактуры","Jeden kolor, różne faktury","One colour, many textures","Eine Farbe, viele Texturen","Один колір, різні фактури","Une couleur, plusieurs matières","Un color, muchas texturas","Un colore, tante texture"]},
   {id:"olivewine", video:"assets/olivewine.mp4", poster:"assets/olivewine.jpg", items:["owfur","owturtle","satinskirt","owboots","owbag","owgloves"],
    t:["Олива и бордо","Oliwka i bordo","Olive & Burgundy","Oliv & Bordeaux","Олива і бордо","Olive & bordeaux","Oliva y burdeos","Oliva e bordeaux"],
    s:["Мех, атлас и замша","Futerko, satyna i zamsz","Fur, satin and suede","Pelz, Satin und Wildleder","Хутро, атлас і замша","Fourrure, satin et daim","Pelo, satén y ante","Pelliccia, raso e camoscio"]},
