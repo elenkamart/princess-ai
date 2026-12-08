@@ -40,6 +40,7 @@ LOOKS = {
     "chocofur": "chocofur.jpg",
     "olivewine": "olivewine.jpg",
     "totalchoco": "totalchoco.jpg",
+    "denimolive": "denimolive.jpg",
 }
 ALLOWED_TYPES = {"image/jpeg", "image/png", "image/webp"}
 MAX_PHOTO_BYTES = 8 * 1024 * 1024
