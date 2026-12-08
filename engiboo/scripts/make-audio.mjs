@@ -70,7 +70,13 @@ async function tts(text, kind) {
     const data = await res.json().catch(() => ({}));
     const b64 = data.candidates?.[0]?.content?.parts?.find((p) => p.inlineData)?.inlineData?.data;
     if (res.ok && b64) return Buffer.from(b64, "base64");
-    console.error(`  TTS ${res.status}: ${(data.error?.message || "no audio").slice(0, 120)}`);
+    const msg = data.error?.message || "no audio";
+    if (/per day/i.test(msg)) {
+      writeManifest();
+      console.log("Daily quota reached – run the script again tomorrow (it continues where it stopped).");
+      process.exit(0);
+    }
+    console.error(`  TTS ${res.status}: ${msg.slice(0, 120)}`);
     await new Promise((r) => setTimeout(r, res.status === 429 ? 30000 : 5000));
   }
   throw new Error("TTS failed: " + text.slice(0, 40));
