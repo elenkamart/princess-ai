@@ -140,8 +140,8 @@ for (const [kind, list] of Object.entries(groups)) {
   for (let i = 0; i < list.length; i += size[kind]) {
     const chunk = list.slice(i, i + size[kind]);
     try {
-      const ok = chunk.length > 1 && (await batch(chunk));
-      if (!ok) for (const it of chunk) await single(it);
+      const ok = chunk.length > 1 && (await batch(chunk).catch((e) => { if (e.message === "no audio") return false; throw e; }));
+      if (!ok) for (const it of chunk) await single(it).catch((e) => { if (e.message !== "no audio") throw e; console.error("  skipped (no audio):", it.text); });
       done += chunk.length;
       console.log(`[${done}/${todo.length}] ${kind}: ${chunk.map((x) => x.text).join(" | ").slice(0, 90)}${ok ? "" : " (one by one)"}`);
     } catch (e) {
