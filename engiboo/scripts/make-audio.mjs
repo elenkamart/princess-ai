@@ -55,6 +55,7 @@ const STYLE = {
 let lastCall = 0;
 async function tts(text, kind) {
   text = `${STYLE[kind] || STYLE.sentence}\n${text}`;
+  let empty = 0;
   for (let attempt = 0; attempt < 8; attempt++) {
     const waitMs = lastCall + GAP_MS - Date.now();
     if (waitMs > 0) await new Promise((r) => setTimeout(r, waitMs));
@@ -77,6 +78,8 @@ async function tts(text, kind) {
       process.exit(0);
     }
     console.error(`  TTS ${res.status}: ${msg.slice(0, 120)}`);
+    // An answer without audio uses up daily quota too: give up on this request quickly.
+    if (res.ok && ++empty >= 2) throw new Error("no audio");
     await new Promise((r) => setTimeout(r, res.status === 429 ? 30000 : 5000));
   }
   throw new Error("TTS failed: " + text.slice(0, 40));
