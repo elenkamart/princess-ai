@@ -43,6 +43,7 @@ LOOKS = {
     "denimolive": "denimolive.jpg",
     "argyle": "argyle.jpg",
     "bluecoat": "bluecoat.jpg",
+    "longfur": "longfur.jpg",
 }
 ALLOWED_TYPES = {"image/jpeg", "image/png", "image/webp"}
 MAX_PHOTO_BYTES = 8 * 1024 * 1024
