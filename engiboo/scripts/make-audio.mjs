@@ -79,6 +79,7 @@ async function tts(text, kind) {
     }
     console.error(`  TTS ${res.status}: ${msg.slice(0, 120)}`);
     // An answer without audio uses up daily quota too: give up on this request quickly.
+    if (res.status === 400 && /generate text/i.test(msg)) throw new Error("no audio");
     if (res.ok && ++empty >= 2) throw new Error("no audio");
     await new Promise((r) => setTimeout(r, res.status === 429 ? 30000 : 5000));
   }
@@ -135,6 +136,13 @@ console.log(`${items.size} clips, ${todo.length} to generate (model ${MODEL}, vo
 const size = { word: 8, letter: 9, phrase: 4, sentence: 4, pl: 1 };
 const groups = {};
 for (const it of todo) (groups[it.kind] ||= []).push(it);
+// Long runs of similar words (e.g. numbers only) make the model answer with text instead of audio,
+// so mix words from different topics inside each batch.
+if (groups.word) {
+  const w = groups.word, half = Math.ceil(w.length / 2), mixed = [];
+  for (let i = 0; i < half; i++) { mixed.push(w[i]); if (w[half + i]) mixed.push(w[half + i]); }
+  groups.word = mixed;
+}
 let done = 0;
 for (const [kind, list] of Object.entries(groups)) {
   for (let i = 0; i < list.length; i += size[kind]) {
